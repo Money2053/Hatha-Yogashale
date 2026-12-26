@@ -1,0 +1,4 @@
+---
+const { refs } = Astro.props;
+---
+{refs.length > 0 && <section class="refs"><h2>References</h2><ul>{refs.map((r: any) => <li>{r.text} {r.url && <a href={r.url} rel="noopener">{r.url.replace('https://', '')}</a>}</li>)}</ul></section>}

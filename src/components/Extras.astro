@@ -1,0 +1,6 @@
+---
+// Shared end-of-page area: where this fits on a learning thread, actions and related learning.
+import { catalogue, pathways } from '../lib/site'; import Thread from './Thread.astro';
+const { item } = Astro.props; const paths = pathways.filter((p) => p.stations.some((s) => `${s.kind}:${s.ref}` === item.key));
+---
+{paths.map((p) => <section class="band sand"><div class="wrap"><div class="shead"><h2>{p.title}</h2><p class="soft">{p.summary}</p></div><Thread path={p} here={item.key} /></div></section>)}

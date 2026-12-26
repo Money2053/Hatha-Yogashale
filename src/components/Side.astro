@@ -1,0 +1,12 @@
+---
+import { catalogue } from '../lib/site';
+const { item, mark = 'Mark as completed', on = 'Completed' } = Astro.props; const d = item.entry.data; const { find, all } = await catalogue();
+const les = (d.lessons ?? []).map((s: string) => find('lesson', s)), pra = (d.practices ?? []).map((s: string) => find('practice', s));
+const courses = all.filter((c) => c.kind === 'course' && c.entry.data.modules.some((m: any) => m.items.some((i: any) => `${i.kind}:${i.ref}` === item.key)));
+const seqs = item.kind === 'practice' ? all.filter((c) => c.kind === 'sequence' && c.entry.data.steps.some((x: any) => x.practice === item.slug)).slice(0, 3) : [];
+const groups = [['Study the theory', les], ['Practise it', pra], ['Guided sessions', seqs], ['Check your understanding', d.quiz ? [find('quiz', d.quiz)] : []], ['Part of a course', courses]].filter(([, l]) => l.length);
+---
+<aside class="side" aria-label="Related learning">
+  <div class="row"><button class="btn" data-toggle="done" data-key={item.key} data-off={mark} data-on={on} aria-pressed="false">{mark}</button><button class="btn line" data-toggle="saved" data-key={item.key} data-off="Save" data-on="Saved" aria-pressed="false">Save</button></div>
+  {groups.map(([h, l]: any) => <div><h3>{h}</h3><ul>{l.map((i: any) => <li><a href={i.url}>{i.title}</a><small>{i.sub || i.format}</small></li>)}</ul></div>)}
+</aside>

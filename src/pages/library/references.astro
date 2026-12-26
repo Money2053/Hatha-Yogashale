@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Refs from '../../components/Refs.astro'; import { catalogue } from '../../lib/site'; const { all } = await catalogue(); const refs = [...new Map(all.flatMap((i) => i.entry.data.references ?? []).map((r: any) => [r.text, r])).values()].sort((a: any, b: any) => a.text.localeCompare(b.text));
+---
+<Base title="References" description="Editions, translations and studies used in our lessons."><Head title="References" lead="The editions, translations and studies named in our lessons." crumbs={[['Learning Library', '/library/']]} /><div class="wrap" style="padding-bottom:90px"><Refs refs={refs} /></div></Base>

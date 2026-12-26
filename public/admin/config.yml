@@ -1,0 +1,671 @@
+backend:
+  name: github
+  repo: Money2053/Hatha-Yogashale
+  branch: main
+media_folder: public/media
+public_folder: /media
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: practices
+  label: Practices
+  label_singular: Practice
+  folder: src/content/practices/en
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  slug: '{{title}}'
+  summary: '{{title}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: sanskrit
+    label: Sanskrit name (IAST)
+    widget: string
+  - name: devanagari
+    label: Devanagari
+    widget: string
+    required: false
+  - name: category
+    label: Category
+    widget: select
+    options:
+    - asana
+    - pranayama
+    - meditation
+    - mudra
+    - bandha
+  - name: level
+    label: Level
+    widget: select
+    options:
+    - beginner
+    - intermediate
+    - advanced
+  - name: order
+    label: Order in lists
+    widget: number
+    value_type: int
+    required: false
+  - name: minutes
+    label: Minutes
+    widget: number
+    value_type: int
+  - name: summary
+    label: Short summary
+    widget: text
+  - name: draft
+    label: Draft (not shown on the website)
+    widget: boolean
+    default: true
+    required: false
+  - name: image
+    label: Photo
+    widget: image
+    required: false
+  - name: video
+    label: YouTube video ID
+    widget: string
+    required: false
+  - name: figure
+    label: Built-in illustration (for example tadasana)
+    widget: string
+    required: false
+  - name: figure2
+    label: Second illustration
+    widget: string
+    required: false
+  - name: position
+    label: Starting position
+    widget: string
+    required: false
+  - name: steps
+    label: Instructions
+    widget: list
+    required: false
+    field:
+      name: step
+      label: Step
+      widget: string
+  - name: breathing
+    label: Breathing
+    widget: text
+    required: false
+  - name: duration
+    label: Practice duration
+    widget: string
+    required: false
+  - name: pattern
+    label: Breathing pacer
+    widget: list
+    required: false
+    fields:
+    - name: label
+      label: Phase
+      widget: string
+    - name: seconds
+      label: Seconds
+      widget: number
+      value_type: int
+  - name: rounds
+    label: Pacer rounds
+    widget: number
+    value_type: int
+    required: false
+  - name: alignment
+    label: Alignment
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: benefits
+    label: Benefits
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: precautions
+    label: Precautions
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: modifications
+    label: Modifications
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: mistakes
+    label: Common mistakes
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: lessons
+    label: Related lessons
+    widget: relation
+    collection: lessons
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: true
+    required: false
+  - name: practices
+    label: Related practices
+    widget: relation
+    collection: practices
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: true
+    required: false
+  - name: quiz
+    label: Quiz
+    widget: relation
+    collection: quizzes
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: false
+    required: false
+  - name: references
+    label: References
+    widget: list
+    required: false
+    fields:
+    - name: text
+      label: Source
+      widget: string
+    - name: url
+      label: Link
+      widget: string
+      required: false
+  - name: body
+    label: Main text
+    widget: markdown
+    required: false
+- name: lessons
+  label: Lessons and verses
+  label_singular: Lesson
+  folder: src/content/lessons/en
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  slug: '{{title}}'
+  summary: '{{title}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: subject
+    label: Subject
+    widget: select
+    options:
+    - foundations
+    - yoga-sutras
+    - hatha-pradipika
+    - bhagavad-gita
+    - other-texts
+    - anatomy
+    - lifestyle
+    - sanskrit
+  - name: type
+    label: Type
+    widget: select
+    options:
+    - article
+    - verse
+  - name: chapter
+    label: Chapter (verses only)
+    widget: number
+    value_type: int
+    required: false
+  - name: level
+    label: Level
+    widget: select
+    options:
+    - beginner
+    - intermediate
+    - advanced
+  - name: order
+    label: Order in lists
+    widget: number
+    value_type: int
+    required: false
+  - name: minutes
+    label: Reading minutes
+    widget: number
+    value_type: int
+  - name: summary
+    label: Short summary
+    widget: text
+  - name: draft
+    label: Draft (not shown on the website)
+    widget: boolean
+    default: true
+    required: false
+  - name: verse
+    label: Sanskrit verse
+    widget: object
+    required: false
+    collapsed: true
+    fields:
+    - name: ref
+      label: Reference
+      widget: string
+    - name: devanagari
+      label: Devanagari
+      widget: text
+    - name: iast
+      label: IAST transliteration
+      widget: text
+    - name: pronunciation
+      label: Pronunciation
+      widget: text
+    - name: words
+      label: Word by word
+      widget: list
+      fields:
+      - name: s
+        label: Word
+        widget: string
+      - name: m
+        label: Meaning
+        widget: string
+    - name: translation
+      label: Translation
+      widget: text
+    - name: note
+      label: Note on the text
+      widget: text
+      required: false
+  - name: body
+    label: Main text
+    widget: markdown
+    required: false
+  - name: practical
+    label: In practice
+    widget: text
+    required: false
+  - name: example
+    label: In everyday life
+    widget: text
+    required: false
+  - name: image
+    label: Photo
+    widget: image
+    required: false
+  - name: video
+    label: YouTube video ID
+    widget: string
+    required: false
+  - name: audio
+    label: Audio file
+    widget: file
+    required: false
+  - name: pdf
+    label: PDF notes
+    widget: file
+    required: false
+  - name: diagram
+    label: Built-in diagram (breath or spine)
+    widget: string
+    required: false
+  - name: practices
+    label: Related practices
+    widget: relation
+    collection: practices
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: true
+    required: false
+  - name: lessons
+    label: Related lessons
+    widget: relation
+    collection: lessons
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: true
+    required: false
+  - name: quiz
+    label: Quiz
+    widget: relation
+    collection: quizzes
+    value_field: '{{slug}}'
+    search_fields:
+    - title
+    display_fields:
+    - title
+    multiple: false
+    required: false
+  - name: references
+    label: References
+    widget: list
+    required: false
+    fields:
+    - name: text
+      label: Source
+      widget: string
+    - name: url
+      label: Link
+      widget: string
+      required: false
+- name: sequences
+  label: Guided sessions
+  label_singular: Session
+  folder: src/content/sequences/en
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  slug: '{{title}}'
+  summary: '{{title}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: minutes
+    label: Total minutes
+    widget: number
+    value_type: int
+  - name: level
+    label: Level
+    widget: select
+    options:
+    - beginner
+    - intermediate
+    - advanced
+  - name: focus
+    label: Focus
+    widget: string
+  - name: summary
+    label: Short summary
+    widget: text
+  - name: draft
+    label: Draft (not shown on the website)
+    widget: boolean
+    default: true
+    required: false
+  - name: steps
+    label: Steps
+    widget: list
+    summary: '{{label}}'
+    fields:
+    - name: practice
+      label: Practice
+      widget: relation
+      collection: practices
+      value_field: '{{slug}}'
+      search_fields:
+      - title
+      display_fields:
+      - title
+      multiple: false
+      required: false
+    - name: label
+      label: Name shown
+      widget: string
+    - name: seconds
+      label: Seconds
+      widget: number
+      value_type: int
+    - name: cue
+      label: Cue
+      widget: text
+    - name: figure
+      label: Built-in illustration (for example tadasana)
+      widget: string
+      required: false
+- name: courses
+  label: Courses
+  label_singular: Course
+  folder: src/content/courses/en
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  slug: '{{title}}'
+  summary: '{{title}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: category
+    label: Category
+    widget: select
+    options:
+    - beginner
+    - intermediate
+    - advanced
+    - specialised
+  - name: summary
+    label: Short summary
+    widget: text
+  - name: draft
+    label: Draft (not shown on the website)
+    widget: boolean
+    default: true
+    required: false
+  - name: duration
+    label: Duration
+    widget: string
+  - name: format
+    label: Format
+    widget: string
+    default: Self-paced
+  - name: price
+    label: Price in SEK (0 is free)
+    widget: number
+    value_type: int
+    default: 0
+  - name: objectives
+    label: Learning objectives
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: prerequisites
+    label: Prerequisites
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: modules
+    label: Modules
+    widget: list
+    summary: '{{title}}'
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: items
+      label: Lessons and practices
+      widget: list
+      summary: '{{kind}}: {{ref}}'
+      fields:
+      - name: kind
+        label: Kind
+        widget: select
+        options:
+        - lesson
+        - practice
+        - sequence
+        - quiz
+      - name: ref
+        label: Page name (the last part of its address)
+        widget: string
+  - name: body
+    label: Main text
+    widget: markdown
+    required: false
+- name: quizzes
+  label: Quizzes
+  label_singular: Quiz
+  folder: src/content/quizzes/en
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  slug: '{{title}}'
+  summary: '{{title}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: topic
+    label: Subject
+    widget: select
+    options:
+    - foundations
+    - yoga-sutras
+    - hatha-pradipika
+    - bhagavad-gita
+    - other-texts
+    - anatomy
+    - lifestyle
+    - sanskrit
+    - pranayama
+  - name: level
+    label: Level
+    widget: select
+    options:
+    - beginner
+    - intermediate
+    - advanced
+  - name: draft
+    label: Draft (not shown on the website)
+    widget: boolean
+    default: true
+    required: false
+  - name: questions
+    label: Questions
+    widget: list
+    summary: '{{q}}'
+    fields:
+    - name: q
+      label: Question
+      widget: string
+    - name: options
+      label: Answers
+      widget: list
+      required: false
+      field:
+        name: answer
+        label: Answer
+        widget: string
+    - name: answer
+      label: Correct answer (first is 0)
+      widget: number
+      value_type: int
+    - name: why
+      label: Explanation
+      widget: text
+- name: site
+  label: Website settings
+  files:
+  - name: settings
+    label: School details
+    file: src/data/settings.json
+    fields:
+    - name: siteName
+      label: School name
+      widget: string
+    - name: tagline
+      label: Tagline
+      widget: string
+    - name: siteUrl
+      label: Website address (https://...)
+      widget: string
+      required: false
+    - name: contactEmail
+      label: Contact email
+      widget: string
+      required: false
+    - name: instructorName
+      label: Instructor name
+      widget: string
+      required: false
+    - name: instructorBio
+      label: Instructor introduction
+      widget: text
+      required: false
+    - name: instructorPhoto
+      label: Instructor photo
+      widget: image
+      required: false
+    - name: businessName
+      label: Business name
+      widget: string
+      required: false
+    - name: businessAddress
+      label: Business address
+      widget: string
+      required: false
+    - name: organisationNumber
+      label: Organisation number
+      widget: string
+      required: false
+    - name: newsletterUrl
+      label: Newsletter sign-up link
+      widget: string
+      required: false
+    - name: youtubeUrl
+      label: YouTube
+      widget: string
+      required: false
+    - name: instagramUrl
+      label: Instagram
+      widget: string
+      required: false
+  - name: events
+    label: Events
+    file: src/data/events.json
+    fields:
+    - name: events
+      label: Events
+      widget: list
+      required: false
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Date, time and time zone
+        widget: string
+      - name: summary
+        label: Short summary
+        widget: text
+      - name: url
+        label: Link to join
+        widget: string

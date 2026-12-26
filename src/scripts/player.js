@@ -1,0 +1,13 @@
+import { bell, wake, write, today } from './store.js';
+const P = document.getElementById('player'), $ = (q) => P.querySelector(q), btns = [...P.querySelectorAll('ol button')], play = $('#play'), voice = $('#voice');
+let i = 0, left = +btns[0].dataset.s, end = 0, timer, on = false, release;
+const total = btns.reduce((a, b) => a + +b.dataset.s, 0), f = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+if (!('speechSynthesis' in window)) $('#voicel').hidden = true;
+const say = (t) => { if (!voice.checked) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.88; speechSynthesis.speak(u); };
+function paint() { const b = btns[i]; $('.nm').textContent = b.dataset.l; $('.cue').textContent = b.dataset.cue; $('.time').textContent = f(left); P.querySelectorAll('[data-fig]').forEach((d) => (d.hidden = d.dataset.fig !== b.dataset.f)); btns.forEach((x, k) => { x.parentElement.className = k === i ? 'on' : k < i ? 'past' : ''; k === i ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current'); }); bar(); }
+function bar() { $('.bar i').style.width = ((btns.slice(0, i).reduce((a, b) => a + +b.dataset.s, 0) + (+btns[i].dataset.s - left)) / total) * 100 + '%'; }
+function go(k) { i = Math.max(0, Math.min(btns.length - 1, k)); left = +btns[i].dataset.s; end = Date.now() + left * 1000; paint(); if (on) { $('.sr').classList.add('vh'); bell(); $('.sr').textContent = btns[i].dataset.l; setTimeout(() => say(btns[i].dataset.l + '. ' + btns[i].dataset.cue), 900); } }
+function tick() { left = Math.max(0, Math.round((end - Date.now()) / 1000)); $('.time').textContent = f(left); bar(); if (left) return; if (i < btns.length - 1) return go(i + 1); bell(true); pause(); play.textContent = 'Start again'; $('.sr').classList.remove('vh'); $('.sr').textContent = 'Session complete. It has been added to My learning.'; write((s) => { s.done[P.dataset.key] = Date.now(); s.sessions.push({ d: today(), m: +P.dataset.min, k: P.dataset.key }); }); i = 0; left = +btns[0].dataset.s; }
+function pause() { on = false; clearInterval(timer); release?.(); try { speechSynthesis.cancel(); } catch {} play.textContent = 'Continue'; }
+play.addEventListener('click', () => { if (on) return pause(); const fresh = play.textContent !== 'Continue'; on = true; release = wake(); play.textContent = 'Pause'; if (fresh) go(i); else { end = Date.now() + left * 1000; } timer = setInterval(tick, 250); });
+$('#next').addEventListener('click', () => go(i + 1)); $('#prev').addEventListener('click', () => go(i - 1)); btns.forEach((b, k) => b.addEventListener('click', () => go(k)));

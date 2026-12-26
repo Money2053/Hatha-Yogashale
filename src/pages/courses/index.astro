@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Card from '../../components/Card.astro'; import { catalogue, t } from '../../lib/site'; const { all } = await catalogue(); const cs = all.filter((i) => i.kind === 'course');
+const cats = [['beginner', 'No earlier experience needed.'], ['intermediate', 'For students with a regular practice.'], ['advanced', 'Close study, with practices that call for care.'], ['specialised', 'One subject in depth.']].map(([c, s]) => [c, s, cs.filter((i) => i.level === c)] as const).filter((x) => x[2].length);
+---
+<Base title="Courses" description="Free, self-paced courses that combine classical theory with practice."><Head title="Courses" lead="Structured, self-paced and free. Each module joins theory to practice and ends with a short test." /><div class="wrap" style="padding-bottom:90px">{cats.map(([c, s, l]) => <section id={c} class="cs"><div><h2>{t(c)}</h2><p class="soft">{s}</p></div><ul class="grid two">{l.map((i) => <li><Card item={i} /></li>)}</ul></section>)}</div></Base>
+<style>.cs{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px 40px;border-top:1px solid var(--line);padding:32px 0}@media(max-width:760px){.cs{grid-template-columns:minmax(0,1fr)}}.cs :global(.card){background:var(--sand)}</style>

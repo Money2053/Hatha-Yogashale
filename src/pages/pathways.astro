@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Thread from '../components/Thread.astro'; import { pathways } from '../lib/site';
+---
+<Base title="Learning pathways" description="Four pathways that connect theory, classical text, technique, guided practice, safety and assessment."><Head title="Learning pathways" lead="A sūtra is a thread. Follow one from theory through text and technique to practice, then check what you have understood. Completed stations fill in as you go." />
+{pathways.map((p, i) => <section class:list={['band', { sand: i % 2 === 0 }]} id={p.id}><div class="wrap"><div class="shead"><h2>{p.title}</h2><p class="soft">{p.summary}</p></div><Thread path={p} /></div></section>)}</Base>

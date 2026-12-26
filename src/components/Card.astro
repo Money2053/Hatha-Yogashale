@@ -1,0 +1,10 @@
+---
+import { figure, hasFigure } from '../lib/figure.js'; import { t } from '../lib/site';
+const { item } = Astro.props; const d = item.entry.data;
+const first = item.kind === 'sequence' ? { 10: 'vrksasana', 20: 'virabhadrasana-2', 30: 'trikonasana', 45: 'bhujangasana', 60: 'dhyana' }[d.minutes] ?? 'sukhasana' : item.figure;
+---
+<a class="card" href={item.url}>
+  {item.kind !== 'course' && <div class="pic">{d.image ? <img src={d.image} alt="" loading="lazy" /> : hasFigure(first) ? <Fragment set:html={figure(first)} /> : <span class="deva" lang="sa">{(item.devanagari ?? '').split('\n')[0]}</span>}</div>}
+  <div class="in"><h3>{item.title}</h3>{item.sub && <div class="sa">{item.sub}</div>}<p>{item.summary}</p>
+  <div class="meta">{item.kind === 'course' ? `${t(item.level)} course, free` : `${t(item.level)}, ${item.minutes} min`}</div></div>
+</a>

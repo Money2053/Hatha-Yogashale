@@ -1,0 +1,44 @@
+---
+title: Throat Lock
+sanskrit: Jālandhara Bandha
+devanagari: जालन्धरबन्ध
+category: bandha
+level: intermediate
+order: 25
+minutes: 4
+summary: Lowering the chin toward a lifted chest, traditionally used with breath retention.
+figure: sukhasana
+position: Seated with a straight spine.
+steps:
+- Sit tall with the hands on the knees.
+- Inhale and lift the breastbone.
+- Lengthen the back of the neck and lower the chin toward the chest.
+- Stop where the neck is comfortable.
+- Take two easy breaths.
+- Raise the head slowly on an inhalation. Repeat three times.
+breathing: Continue breathing. Add retention only with a teacher.
+duration: 3 gentle repetitions
+benefits:
+- Lengthens the back of the neck
+- Prepares for classical prāṇāyāma with a teacher
+precautions:
+- Avoid with neck injury or cervical disc problems.
+- Do not practise during pregnancy.
+- Avoid with high blood pressure, heart disease, glaucoma, hernia, ulcer or recent surgery unless a clinician agrees.
+- Learn bandhas with an experienced teacher. This page is an introduction.
+mistakes:
+- Pushing the head forward
+- Collapsing the chest to meet the chin
+lessons:
+- hatha-pradipika-3-2
+- spine-and-posture
+practices:
+- mula-bandha
+- ujjayi
+references:
+- text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
+- text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
+draft: false
+---
+
+In the *Haṭha Pradīpikā*, the throat is contracted and the chin placed firmly on the chest. It is said to hold back the nectar that drips from the head. Here it is taught as a shape on its own, without retention.

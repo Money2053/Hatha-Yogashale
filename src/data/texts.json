@@ -1,0 +1,205 @@
+{
+ "yoga-sutras": {
+  "unit": "Pāda",
+  "verse": "sutras",
+  "note": "Editions count either 195 or 196 sutras. The difference lies in the third pāda, where some editions include one additional sutra. This site follows the 196-sutra count.",
+  "chapters": [
+   {
+    "n": 1,
+    "sanskrit": "Samādhi Pāda",
+    "title": "On absorption",
+    "verses": 51,
+    "summary": "Defines yoga, describes the movements of the mind, and sets out practice, dispassion, obstacles and kinds of samādhi."
+   },
+   {
+    "n": 2,
+    "sanskrit": "Sādhana Pāda",
+    "title": "On practice",
+    "verses": 55,
+    "summary": "Kriyā yoga, the five afflictions, and the first five of the eight limbs."
+   },
+   {
+    "n": 3,
+    "sanskrit": "Vibhūti Pāda",
+    "title": "On attainments",
+    "verses": 56,
+    "summary": "The three inner limbs, their combined practice, and the powers said to result."
+   },
+   {
+    "n": 4,
+    "sanskrit": "Kaivalya Pāda",
+    "title": "On freedom",
+    "verses": 34,
+    "summary": "Change, impressions, the nature of mind, and final independence."
+   }
+  ]
+ },
+ "hatha-pradipika": {
+  "unit": "Upadeśa",
+  "verse": "verses",
+  "note": "Verse counts and numbers vary slightly between editions, so they are not listed here.",
+  "chapters": [
+   {
+    "n": 1,
+    "sanskrit": "Prathamopadeśaḥ",
+    "title": "Āsana",
+    "verses": null,
+    "summary": "Place and conditions for practice, conduct, postures and measured diet."
+   },
+   {
+    "n": 2,
+    "sanskrit": "Dvitīyopadeśaḥ",
+    "title": "Prāṇāyāma",
+    "verses": null,
+    "summary": "Purifying the channels, the six cleansing acts and the eight kumbhakas."
+   },
+   {
+    "n": 3,
+    "sanskrit": "Tṛtīyopadeśaḥ",
+    "title": "Mudrā",
+    "verses": null,
+    "summary": "Ten mudrās, including the three bandhas, and the awakening of Kuṇḍalinī."
+   },
+   {
+    "n": 4,
+    "sanskrit": "Caturthopadeśaḥ",
+    "title": "Samādhi",
+    "verses": null,
+    "summary": "Absorption, the dissolving of the mind and attention to inner sound."
+   }
+  ]
+ },
+ "bhagavad-gita": {
+  "unit": "Chapter",
+  "verse": "verses",
+  "note": "The common text has 700 verses. Some editions add one verse to chapter 13.",
+  "chapters": [
+   {
+    "n": 1,
+    "sanskrit": "Arjunaviṣādayoga",
+    "title": "Arjuna’s despair",
+    "verses": 47,
+    "summary": "Arjuna sees his family on both sides and lays down his bow."
+   },
+   {
+    "n": 2,
+    "sanskrit": "Sāṅkhyayoga",
+    "title": "Knowledge and steady wisdom",
+    "verses": 72,
+    "summary": "The undying self, action without clinging, and the person of steady mind."
+   },
+   {
+    "n": 3,
+    "sanskrit": "Karmayoga",
+    "title": "Action",
+    "verses": 43,
+    "summary": "Why no one can avoid acting, and how to act as an offering."
+   },
+   {
+    "n": 4,
+    "sanskrit": "Jñānakarmasannyāsayoga",
+    "title": "Knowledge and renunciation of action",
+    "verses": 42,
+    "summary": "The lineage of the teaching, and action burned clean by knowledge."
+   },
+   {
+    "n": 5,
+    "sanskrit": "Karmasannyāsayoga",
+    "title": "Renunciation",
+    "verses": 29,
+    "summary": "Renunciation and the yoga of action lead to the same place."
+   },
+   {
+    "n": 6,
+    "sanskrit": "Dhyānayoga",
+    "title": "Meditation",
+    "verses": 47,
+    "summary": "Seat, posture, balance in living and the restless mind."
+   },
+   {
+    "n": 7,
+    "sanskrit": "Jñānavijñānayoga",
+    "title": "Knowledge and realisation",
+    "verses": 30,
+    "summary": "Kṛṣṇa’s higher and lower nature."
+   },
+   {
+    "n": 8,
+    "sanskrit": "Akṣarabrahmayoga",
+    "title": "The imperishable",
+    "verses": 28,
+    "summary": "Brahman, the time of death and what lies beyond return."
+   },
+   {
+    "n": 9,
+    "sanskrit": "Rājavidyārājaguhyayoga",
+    "title": "The royal knowledge",
+    "verses": 34,
+    "summary": "A direct and easy path: devotion offered in simple things."
+   },
+   {
+    "n": 10,
+    "sanskrit": "Vibhūtiyoga",
+    "title": "Divine manifestations",
+    "verses": 42,
+    "summary": "Where the divine can be recognised in the world."
+   },
+   {
+    "n": 11,
+    "sanskrit": "Viśvarūpadarśanayoga",
+    "title": "The vision of the universal form",
+    "verses": 55,
+    "summary": "Arjuna sees the whole and is overwhelmed."
+   },
+   {
+    "n": 12,
+    "sanskrit": "Bhaktiyoga",
+    "title": "Devotion",
+    "verses": 20,
+    "summary": "The qualities of one who is dear to Kṛṣṇa."
+   },
+   {
+    "n": 13,
+    "sanskrit": "Kṣetrakṣetrajñavibhāgayoga",
+    "title": "The field and its knower",
+    "verses": 34,
+    "summary": "Body and nature as the field, awareness as the knower."
+   },
+   {
+    "n": 14,
+    "sanskrit": "Guṇatrayavibhāgayoga",
+    "title": "The three guṇas",
+    "verses": 27,
+    "summary": "Sattva, rajas and tamas, and going beyond them."
+   },
+   {
+    "n": 15,
+    "sanskrit": "Puruṣottamayoga",
+    "title": "The supreme person",
+    "verses": 20,
+    "summary": "The upside-down fig tree and the highest self."
+   },
+   {
+    "n": 16,
+    "sanskrit": "Daivāsurasampadvibhāgayoga",
+    "title": "Divine and demonic qualities",
+    "verses": 24,
+    "summary": "Two directions of human character."
+   },
+   {
+    "n": 17,
+    "sanskrit": "Śraddhātrayavibhāgayoga",
+    "title": "Three kinds of faith",
+    "verses": 28,
+    "summary": "Faith, food, sacrifice and discipline according to the guṇas."
+   },
+   {
+    "n": 18,
+    "sanskrit": "Mokṣasannyāsayoga",
+    "title": "Freedom through renunciation",
+    "verses": 78,
+    "summary": "A summary of the teaching, and Arjuna’s decision."
+   }
+  ]
+ }
+}

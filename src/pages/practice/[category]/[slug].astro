@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content'; import Base from '../../../layouts/Base.astro'; import Head from '../../../components/Head.astro'; import Side from '../../../components/Side.astro'; import Refs from '../../../components/Refs.astro'; import Extras from '../../../components/Extras.astro'; import { catalogue, t } from '../../../lib/site'; import { figure, hasFigure } from '../../../lib/figure.js';
+export async function getStaticPaths() { const { all } = await catalogue(); return all.filter((i) => i.kind === 'practice').map((i) => ({ params: { category: i.entry.data.category, slug: i.slug }, props: { item: i } })); }
+const { item } = Astro.props as any; const d = item.entry.data; const { Content } = await render(item.entry); const asana = d.category === 'asana';
+const alt = asana ? `Illustration of ${d.title} (${d.sanskrit})` : d.category === 'mudra' ? 'Illustration of the seated position for this gesture' : 'Illustration of the body position for this practice';
+---
+<Base title={`${d.title}${d.devanagari ? ` (${d.sanskrit})` : ''}`} description={d.summary}>
+<Head title={d.title} lead={d.summary} crumbs={[['Yoga Practice', '/practice/'], [t(d.category), `/practice/${d.category}/`]]}><p class="names"><i>{d.sanskrit}</i>{d.devanagari && <span class="deva" lang="sa">{d.devanagari}</span>}</p></Head>
+<div class="wrap cols" style="padding-bottom:80px"><div>
+{d.video ? <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${d.video}`} title={`Video: ${d.title}`} loading="lazy" allowfullscreen></iframe> : d.image ? <img class="stage" src={d.image} alt={d.title} /> : hasFigure(d.figure) && <div class="stage" set:html={figure(d.figure, { label: alt }) + (d.figure2 ? figure(d.figure2, { label: alt }) : '')} />}
+<dl class="facts"><div><dt>Level</dt><dd>{t(d.level)}</dd></div><div><dt>Time</dt><dd>{d.duration ?? `about ${d.minutes} minutes`}</dd></div>{d.position && <div><dt>Start</dt><dd>{d.position}</dd></div>}</dl>
+<div class="prose"><Content /></div>
+{d.precautions.length > 0 && <section class="care"><h2>Precautions</h2><ul>{d.precautions.map((x: string) => <li>{x}</li>)}</ul></section>}
+<section class="sec"><h2>Instructions</h2><ol class="steps">{d.steps.map((x: string) => <li>{x}</li>)}</ol></section>
+{d.breathing && <section class="sec prose"><h2>Breathing</h2><p>{d.breathing}</p></section>}
+{d.pattern.length > 0 && <section class="tool" id="pacer" data-pattern={JSON.stringify(d.pattern)} data-rounds={d.rounds}><h2>Breathe along</h2><p class="soft">{d.rounds} rounds: {d.pattern.map((x: any) => `${x.label.toLowerCase()} ${x.seconds} s`).join(', ')}. If the pace is too slow, choose a shorter one. Your comfort sets the count.</p><div class="pacer"><div class="orb"></div><b aria-live="off">Ready</b></div><div class="row" style="justify-content:center"><label style="width:180px">Pace<select id="pace"><option value="0.75">Shorter</option><option value="1" selected>Standard</option><option value="1.25">Longer</option></select></label><button class="btn" id="pacego" style="align-self:end">Start</button></div><p class="rc soft" role="status" style="text-align:center;margin:14px 0 0"></p></section>}
+<div class="pair">{[['Alignment', d.alignment], ['Common mistakes', d.mistakes], ['Benefits', d.benefits], ['Modifications', d.modifications]].filter(([, l]: any) => l.length).map(([h, l]: any) => <section><h2>{h}</h2><ul>{l.map((x: string) => <li>{x}</li>)}</ul></section>)}</div>
+<Refs refs={d.references} /></div><Side item={item} mark="Mark as practised" on="Practised" /></div><Extras item={item} />
+{d.pattern.length > 0 && <script>import '../../../scripts/pacer.js';</script>}</Base>
+

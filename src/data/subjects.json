@@ -1,0 +1,45 @@
+[
+ {
+  "id": "foundations",
+  "title": "Foundations of Yoga",
+  "summary": "What yoga means, where it comes from and how to begin safely."
+ },
+ {
+  "id": "yoga-sutras",
+  "title": "Patañjali’s Yoga Sūtras",
+  "summary": "The classical text on the mind and its stilling, in four chapters.",
+  "text": true
+ },
+ {
+  "id": "hatha-pradipika",
+  "title": "Haṭha Yoga Pradīpikā",
+  "summary": "Svātmārāma’s guide to posture, breath, mudrā and inner sound.",
+  "text": true
+ },
+ {
+  "id": "bhagavad-gita",
+  "title": "Bhagavad Gītā",
+  "summary": "Yoga in the middle of life: action, knowledge and devotion.",
+  "text": true
+ },
+ {
+  "id": "other-texts",
+  "title": "Other Classical Texts",
+  "summary": "The Upaniṣads and the wider haṭha literature."
+ },
+ {
+  "id": "anatomy",
+  "title": "Anatomy and Physiology",
+  "summary": "How the body moves and breathes in practice."
+ },
+ {
+  "id": "lifestyle",
+  "title": "Yogic Lifestyle and Diet",
+  "summary": "Ethics, food, rest and proportion."
+ },
+ {
+  "id": "sanskrit",
+  "title": "Sanskrit and Terminology",
+  "summary": "Sounds, script and the words of yoga."
+ }
+]

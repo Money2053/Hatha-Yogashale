@@ -1,0 +1,39 @@
+# Hatha Yoga Shala
+
+Online school of haṭha yoga. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
+
+```sh
+npm install
+npm run dev      # work locally
+npm run build    # checks the Sanskrit, then builds into dist/
+```
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Lessons, practices, sessions, courses, quizzes | `src/content/<type>/en/` |
+| School details, events, pathways, glossary, chapters | `src/data/` |
+| Page templates | `src/pages/`, `src/components/`, `src/layouts/` |
+| Design | `src/styles/global.css` |
+| Interface text | `src/i18n/en.json` |
+| Content editor | `/admin/` (configured in `public/admin/config.yml`) |
+
+Content and presentation are separate: a new content file gets its page, cards, search entry and sitemap line from the templates.
+
+- `draft: true` keeps an item off the site. The build stops if a published item links to a missing or draft one.
+- `scripts/check-sanskrit.mjs` compares Devanagari with IAST letter by letter. It finds typing errors, not wrong readings. Proofread against a printed edition.
+
+## Going live
+
+1. In Cloudflare, create a Worker from this repository. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+2. Fill in `src/data/settings.json`: `siteUrl`, `contactEmail`, business details, instructor.
+3. `siteUrl` switches on canonical links, the RSS link and the sitemap.
+
+## Translations
+
+English is at the root. Swedish (`/sv/`) and Kannada (`/kn/`) are reserved in `astro.config.mjs`. To add one: translate `src/i18n/en.json`, add content in `src/content/<type>/<locale>/`, and add localised routes that pass the locale to `catalogue()`. Kannada also needs a Kannada font.
+
+## Later phases
+
+Student accounts replace `src/scripts/store.js`, the one place that reads and writes progress. Payments come after that.

@@ -1,0 +1,4 @@
+---
+import Base from '../../../layouts/Base.astro'; import Head from '../../../components/Head.astro'; import { catalogue } from '../../../lib/site'; const { all } = await catalogue();
+---
+<Base title="Quizzes" description="Short quizzes with explanations."><Head title="Quizzes" lead="Five questions each, with an explanation for every answer." crumbs={[['Learning Library', '/library/']]} /><div class="wrap" style="padding-bottom:90px"><ul class="res">{all.filter((i) => i.kind === 'quiz').map((q) => <li><a href={q.url}>{q.title}</a><small>5 questions</small></li>)}</ul></div></Base>

@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Card from '../../components/Card.astro'; import { catalogue, CATS, t } from '../../lib/site';
+const { all } = await catalogue(); const seq = all.filter((i) => i.kind === 'sequence');
+---
+<Base title="Yoga Practice" description="Āsana, prāṇāyāma, meditation, mudrā, bandha and guided sessions from 10 to 60 minutes.">
+<Head title="Yoga practice" lead="Choose a guided session, or study one practice closely. If you are new, begin with ten minutes."><div class="row" style="margin-top:20px">{[...CATS, 'sequences'].map((c) => <a class="btn line" href={`/practice/${c}/`}>{t(c)}</a>)}</div></Head>
+<section class="band sand"><div class="wrap"><div class="shead"><h2>Guided sessions</h2><a href="/practice/sequences/">About the sessions</a></div><ul class="grid">{seq.map((i) => <li><Card item={i} /></li>)}</ul></div></section>
+{CATS.map((c) => <section class="band" style="padding-bottom:0"><div class="wrap"><div class="shead"><h2>{t(c)}</h2><a href={`/practice/${c}/`}>All {t(c)}</a></div><ul class="grid">{all.filter((i) => i.kind === 'practice' && i.entry.data.category === c).slice(0, 4).map((i) => <li><Card item={i} /></li>)}</ul></div></section>)}<div class="band"></div></Base>

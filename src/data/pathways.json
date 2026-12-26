@@ -1,0 +1,159 @@
+[
+ {
+  "id": "pranayama",
+  "title": "The thread of breath",
+  "topic": "Prāṇāyāma",
+  "summary": "From mechanics to a guided Nāḍī Śodhana.",
+  "stations": [
+   {
+    "label": "Theory",
+    "kind": "lesson",
+    "ref": "breathing-mechanics"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "yoga-sutra-2-49"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "hatha-pradipika-2-2"
+   },
+   {
+    "label": "Safety",
+    "kind": "lesson",
+    "ref": "practising-safely"
+   },
+   {
+    "label": "Technique and guided practice",
+    "kind": "practice",
+    "ref": "nadi-shodhana"
+   },
+   {
+    "label": "Assessment",
+    "kind": "quiz",
+    "ref": "pranayama"
+   }
+  ]
+ },
+ {
+  "id": "asana",
+  "title": "The thread of posture",
+  "topic": "Āsana",
+  "summary": "What makes a posture yoga, tested on the mat.",
+  "stations": [
+   {
+    "label": "Theory",
+    "kind": "lesson",
+    "ref": "spine-and-posture"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "yoga-sutra-2-46"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "hatha-pradipika-1-17"
+   },
+   {
+    "label": "Safety",
+    "kind": "lesson",
+    "ref": "practising-safely"
+   },
+   {
+    "label": "Technique",
+    "kind": "practice",
+    "ref": "virabhadrasana-2"
+   },
+   {
+    "label": "Guided practice",
+    "kind": "sequence",
+    "ref": "grounding-20"
+   },
+   {
+    "label": "Assessment",
+    "kind": "quiz",
+    "ref": "anatomy"
+   }
+  ]
+ },
+ {
+  "id": "meditation",
+  "title": "The thread of attention",
+  "topic": "Meditation",
+  "summary": "From the definition of yoga to sitting still.",
+  "stations": [
+   {
+    "label": "Theory",
+    "kind": "lesson",
+    "ref": "eight-limbs"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "yoga-sutra-1-2"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "yoga-sutra-3-2"
+   },
+   {
+    "label": "Technique",
+    "kind": "practice",
+    "ref": "sukhasana"
+   },
+   {
+    "label": "Guided practice",
+    "kind": "practice",
+    "ref": "breath-awareness"
+   },
+   {
+    "label": "Assessment",
+    "kind": "quiz",
+    "ref": "sutras"
+   }
+  ]
+ },
+ {
+  "id": "mudra-bandha",
+  "title": "The thread of energy",
+  "topic": "Mudrā and Bandha",
+  "summary": "What the texts mean by seals and locks, and how to begin gently.",
+  "stations": [
+   {
+    "label": "Theory",
+    "kind": "lesson",
+    "ref": "breathing-mechanics"
+   },
+   {
+    "label": "Classical text",
+    "kind": "lesson",
+    "ref": "hatha-pradipika-3-2"
+   },
+   {
+    "label": "Safety",
+    "kind": "lesson",
+    "ref": "practising-safely"
+   },
+   {
+    "label": "Mudrā",
+    "kind": "practice",
+    "ref": "jnana-mudra"
+   },
+   {
+    "label": "Bandha",
+    "kind": "practice",
+    "ref": "mula-bandha"
+   },
+   {
+    "label": "Assessment",
+    "kind": "quiz",
+    "ref": "hatha"
+   }
+  ]
+ }
+]

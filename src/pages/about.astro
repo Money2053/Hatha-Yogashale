@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import s from '../data/settings.json'; import { figure } from '../lib/figure.js';
+---
+<Base title="About" description="Who we are, how we teach and how we handle sources."><Head title="A school, not a studio" lead="Hatha Yoga Shala is an online school of yoga operating from Sweden. There is no room to visit. The work happens where you are." />
+<div class="wrap cols" style="padding-bottom:80px"><div class="prose"><p>Śālā is the Sanskrit word for a hall or house, and by extension a place of learning. We use it for a school that brings three things together: the classical texts, practical instruction and a modern understanding of the body.</p>
+{s.instructorName && <><h2>{s.instructorName}</h2><p>{s.instructorBio}</p></>}
+<h2>How we teach</h2><ul><li><b>Theory meets practice.</b> Every lesson leads to something you can do, and every practice leads back to a source.</li><li><b>Safety comes before depth.</b> We leave out forceful breathing and long retention, and we say why.</li><li><b>There is no ideal body.</b> Alignment is a starting point. Props and chairs are normal.</li></ul>
+<h2>How we handle sources</h2><p>We keep three kinds of statement apart: what a text says, how tradition has interpreted it, and what research has found. When the evidence is thin, we say so. Translations on this site are our own working versions, and each lesson names published editions so that you can compare.</p><p>Verse numbers and dates of texts vary between scholars. We mention this where it matters.</p>
+<h2>Found an error?</h2><p>Sanskrit deserves careful proofreading. If you find a mistake, please <a href="/contact/">let us know</a>.</p></div><div class="stage" set:html={figure('anjali', { label: 'Illustration of a seated person with palms together' }).replace('class="fig"', 'class="fig" style="width:100%"')} /></div></Base>

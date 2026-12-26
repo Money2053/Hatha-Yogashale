@@ -1,0 +1,338 @@
+[
+ {
+  "term": "abhyāsa",
+  "devanagari": "अभ्यास",
+  "topic": "Practice",
+  "meaning": "Steady, repeated effort over time."
+ },
+ {
+  "term": "ahiṃsā",
+  "devanagari": "अहिंसा",
+  "topic": "Ethics",
+  "meaning": "Non-harming, the first yama."
+ },
+ {
+  "term": "antaraṅga",
+  "devanagari": "अन्तरङ्ग",
+  "topic": "Philosophy",
+  "meaning": "The inner limbs: concentration, meditation, absorption."
+ },
+ {
+  "term": "apāna",
+  "devanagari": "अपान",
+  "topic": "Subtle body",
+  "meaning": "The downward-moving vital air."
+ },
+ {
+  "term": "aparigraha",
+  "devanagari": "अपरिग्रह",
+  "topic": "Ethics",
+  "meaning": "Non-grasping."
+ },
+ {
+  "term": "āsana",
+  "devanagari": "आसन",
+  "topic": "Practice",
+  "meaning": "Seat or posture."
+ },
+ {
+  "term": "asteya",
+  "devanagari": "अस्तेय",
+  "topic": "Ethics",
+  "meaning": "Not stealing."
+ },
+ {
+  "term": "aṣṭāṅga",
+  "devanagari": "अष्टाङ्ग",
+  "topic": "Philosophy",
+  "meaning": "Eight-limbed. Patañjali’s path."
+ },
+ {
+  "term": "bahiraṅga",
+  "devanagari": "बहिरङ्ग",
+  "topic": "Philosophy",
+  "meaning": "The outer limbs, from yama to pratyāhāra."
+ },
+ {
+  "term": "bandha",
+  "devanagari": "बन्ध",
+  "topic": "Practice",
+  "meaning": "Lock or binding."
+ },
+ {
+  "term": "bhakti",
+  "devanagari": "भक्ति",
+  "topic": "Philosophy",
+  "meaning": "Devotion."
+ },
+ {
+  "term": "brahmacarya",
+  "devanagari": "ब्रह्मचर्य",
+  "topic": "Ethics",
+  "meaning": "Celibacy, also understood as sexual responsibility."
+ },
+ {
+  "term": "cakra",
+  "devanagari": "चक्र",
+  "topic": "Subtle body",
+  "meaning": "Wheel. A centre in the subtle body."
+ },
+ {
+  "term": "citta",
+  "devanagari": "चित्त",
+  "topic": "Philosophy",
+  "meaning": "Mind in the widest sense."
+ },
+ {
+  "term": "dhāraṇā",
+  "devanagari": "धारणा",
+  "topic": "Meditation",
+  "meaning": "Concentration, holding attention in one place."
+ },
+ {
+  "term": "dhyāna",
+  "devanagari": "ध्यान",
+  "topic": "Meditation",
+  "meaning": "Meditation, an unbroken flow of attention."
+ },
+ {
+  "term": "duḥkha",
+  "devanagari": "दुःख",
+  "topic": "Philosophy",
+  "meaning": "Suffering, unease."
+ },
+ {
+  "term": "granthi",
+  "devanagari": "ग्रन्थि",
+  "topic": "Subtle body",
+  "meaning": "Knot."
+ },
+ {
+  "term": "guṇa",
+  "devanagari": "गुण",
+  "topic": "Philosophy",
+  "meaning": "Quality or strand of nature: sattva, rajas, tamas."
+ },
+ {
+  "term": "haṭha",
+  "devanagari": "हठ",
+  "topic": "Practice",
+  "meaning": "Force. The yoga that works through body and breath."
+ },
+ {
+  "term": "īśvara",
+  "devanagari": "ईश्वर",
+  "topic": "Philosophy",
+  "meaning": "The Lord, a special consciousness untouched by affliction."
+ },
+ {
+  "term": "jñāna",
+  "devanagari": "ज्ञान",
+  "topic": "Philosophy",
+  "meaning": "Knowledge."
+ },
+ {
+  "term": "kaivalya",
+  "devanagari": "कैवल्य",
+  "topic": "Philosophy",
+  "meaning": "Aloneness, the freedom of the seer."
+ },
+ {
+  "term": "karma",
+  "devanagari": "कर्म",
+  "topic": "Philosophy",
+  "meaning": "Action and its effects."
+ },
+ {
+  "term": "kleśa",
+  "devanagari": "क्लेश",
+  "topic": "Philosophy",
+  "meaning": "Affliction. There are five in the Yoga Sūtras."
+ },
+ {
+  "term": "kumbhaka",
+  "devanagari": "कुम्भक",
+  "topic": "Breath",
+  "meaning": "Breath retention."
+ },
+ {
+  "term": "kuṇḍalinī",
+  "devanagari": "कुण्डलिनी",
+  "topic": "Subtle body",
+  "meaning": "The coiled power at the base of the subtle body."
+ },
+ {
+  "term": "laya",
+  "devanagari": "लय",
+  "topic": "Meditation",
+  "meaning": "Dissolution, absorption."
+ },
+ {
+  "term": "mantra",
+  "devanagari": "मन्त्र",
+  "topic": "Practice",
+  "meaning": "Sacred sound or formula."
+ },
+ {
+  "term": "mitāhāra",
+  "devanagari": "मिताहार",
+  "topic": "Lifestyle",
+  "meaning": "Measured eating."
+ },
+ {
+  "term": "mudrā",
+  "devanagari": "मुद्रा",
+  "topic": "Practice",
+  "meaning": "Seal. A hand gesture or whole-body technique."
+ },
+ {
+  "term": "nāda",
+  "devanagari": "नाद",
+  "topic": "Meditation",
+  "meaning": "Inner sound."
+ },
+ {
+  "term": "nāḍī",
+  "devanagari": "नाडी",
+  "topic": "Subtle body",
+  "meaning": "Channel of the vital air."
+ },
+ {
+  "term": "nirodha",
+  "devanagari": "निरोध",
+  "topic": "Philosophy",
+  "meaning": "Stilling, restraint."
+ },
+ {
+  "term": "niyama",
+  "devanagari": "नियम",
+  "topic": "Ethics",
+  "meaning": "Personal observance."
+ },
+ {
+  "term": "pāda",
+  "devanagari": "पाद",
+  "topic": "Language",
+  "meaning": "Foot, quarter, chapter."
+ },
+ {
+  "term": "prāṇa",
+  "devanagari": "प्राण",
+  "topic": "Subtle body",
+  "meaning": "Vital air, life force."
+ },
+ {
+  "term": "prāṇāyāma",
+  "devanagari": "प्राणायाम",
+  "topic": "Breath",
+  "meaning": "Regulation of the breath."
+ },
+ {
+  "term": "pratyāhāra",
+  "devanagari": "प्रत्याहार",
+  "topic": "Meditation",
+  "meaning": "Withdrawal of the senses."
+ },
+ {
+  "term": "samādhi",
+  "devanagari": "समाधि",
+  "topic": "Meditation",
+  "meaning": "Absorption."
+ },
+ {
+  "term": "saṃskāra",
+  "devanagari": "संस्कार",
+  "topic": "Philosophy",
+  "meaning": "Impression left in the mind."
+ },
+ {
+  "term": "samatva",
+  "devanagari": "समत्व",
+  "topic": "Philosophy",
+  "meaning": "Evenness of mind."
+ },
+ {
+  "term": "sandhi",
+  "devanagari": "सन्धि",
+  "topic": "Language",
+  "meaning": "The joining of sounds."
+ },
+ {
+  "term": "santoṣa",
+  "devanagari": "सन्तोष",
+  "topic": "Ethics",
+  "meaning": "Contentment."
+ },
+ {
+  "term": "satya",
+  "devanagari": "सत्य",
+  "topic": "Ethics",
+  "meaning": "Truthfulness."
+ },
+ {
+  "term": "śauca",
+  "devanagari": "शौच",
+  "topic": "Ethics",
+  "meaning": "Cleanliness."
+ },
+ {
+  "term": "siddhi",
+  "devanagari": "सिद्धि",
+  "topic": "Philosophy",
+  "meaning": "Attainment or power."
+ },
+ {
+  "term": "sthira",
+  "devanagari": "स्थिर",
+  "topic": "Practice",
+  "meaning": "Steady."
+ },
+ {
+  "term": "sukha",
+  "devanagari": "सुख",
+  "topic": "Practice",
+  "meaning": "Ease, comfort."
+ },
+ {
+  "term": "sūtra",
+  "devanagari": "सूत्र",
+  "topic": "Language",
+  "meaning": "Thread. A concise aphorism."
+ },
+ {
+  "term": "svādhyāya",
+  "devanagari": "स्वाध्याय",
+  "topic": "Ethics",
+  "meaning": "Self-study and recitation."
+ },
+ {
+  "term": "tapas",
+  "devanagari": "तपस्",
+  "topic": "Ethics",
+  "meaning": "Heat, discipline."
+ },
+ {
+  "term": "vairāgya",
+  "devanagari": "वैराग्य",
+  "topic": "Practice",
+  "meaning": "Dispassion."
+ },
+ {
+  "term": "vṛtti",
+  "devanagari": "वृत्ति",
+  "topic": "Philosophy",
+  "meaning": "Movement of the mind."
+ },
+ {
+  "term": "yama",
+  "devanagari": "यम",
+  "topic": "Ethics",
+  "meaning": "Restraint in relation to others."
+ },
+ {
+  "term": "yoga",
+  "devanagari": "योग",
+  "topic": "Philosophy",
+  "meaning": "Joining, concentration. See the first lesson."
+ }
+]

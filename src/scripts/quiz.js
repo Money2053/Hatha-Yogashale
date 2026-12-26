@@ -1,0 +1,7 @@
+import { write } from './store.js';
+const f = document.getElementById('quiz'), out = document.getElementById('out'), sets = [...f.querySelectorAll('fieldset')], reset = f.querySelector('[type=reset]'), chk = document.getElementById('chk');
+f.addEventListener('submit', (e) => { e.preventDefault(); const miss = sets.find((s) => !s.querySelector(':checked')); if (miss) { out.textContent = 'Answer every question first.'; miss.querySelector('input').focus(); return; }
+  let n = 0; sets.forEach((s) => { const c = s.querySelector(':checked'), a = +s.dataset.a; s.querySelectorAll('label').forEach((l, k) => { l.classList.toggle('right', k === a); l.classList.toggle('wrong', l.contains(c) && k !== a); l.querySelector('input').disabled = true; }); if (+c.value === a) n++; });
+  f.classList.add('done'); chk.hidden = true; reset.hidden = false; out.textContent = `${n} of ${sets.length} correct. ${n === sets.length ? 'Well studied.' : 'Read the explanations above, then try again.'}`;
+  write((s) => { const o = s.quiz[f.dataset.key]; s.quiz[f.dataset.key] = { best: Math.max(n, o?.best ?? 0), of: sets.length, at: Date.now() }; if (n >= sets.length - 1) s.done[f.dataset.key] = Date.now(); }); });
+f.addEventListener('reset', () => { f.classList.remove('done'); f.querySelectorAll('label').forEach((l) => { l.className = ''; l.querySelector('input').disabled = false; }); chk.hidden = false; reset.hidden = true; out.textContent = ''; f.scrollIntoView(); });

@@ -1,0 +1,5 @@
+---
+import { catalogue } from '../lib/site';
+const { path, here } = Astro.props; const { find } = await catalogue();
+---
+<ol class="thread">{path.stations.map((s: any) => { const i = find(s.kind, s.ref); return <li class:list={{ here: i.key === here }} data-item={i.key}><small>{s.label}</small><a href={i.url} aria-current={i.key === here ? 'page' : undefined}>{i.title}</a></li>; })}</ol>

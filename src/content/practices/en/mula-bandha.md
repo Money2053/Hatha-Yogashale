@@ -1,0 +1,44 @@
+---
+title: Root Lock
+sanskrit: Mūla Bandha
+devanagari: मूलबन्ध
+category: bandha
+level: intermediate
+order: 23
+minutes: 5
+summary: A gentle, deliberate lift of the pelvic floor.
+figure: sukhasana
+position: Seated, or lying on the back with knees bent.
+steps:
+- Sit comfortably and breathe out.
+- Lift the pelvic floor gently, as if stopping the flow of urine.
+- Keep the buttocks, thighs and belly relaxed.
+- Hold for one or two natural breaths, at about a third of full effort.
+- Release completely and rest for two breaths.
+- Repeat five times.
+breathing: Keep breathing. Retention is not needed.
+duration: 5 gentle repetitions
+benefits:
+- Develops awareness of the pelvic floor
+- Traditionally said to turn apāna upward
+precautions:
+- With pelvic pain or an overactive pelvic floor, contraction can make symptoms worse. See a pelvic health physiotherapist.
+- Do not practise while actually urinating.
+- Avoid forceful holding during pregnancy.
+mistakes:
+- Gripping the buttocks
+- Holding the breath
+- Never releasing fully
+lessons:
+- hatha-pradipika-3-2
+- breathing-mechanics
+practices:
+- uddiyana-bandha
+- jalandhara-bandha
+references:
+- text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
+- text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
+draft: false
+---
+
+*Mūla* means root. In the *Haṭha Pradīpikā* it belongs to the third chapter, where the yogin draws *apāna*, the downward-moving vital air, upward. A modern description is a light contraction of the pelvic floor muscles.
