@@ -24,6 +24,10 @@ Content and presentation are separate: a new content file gets its page, cards, 
 - `draft: true` keeps an item off the site. The build stops if a published item links to a missing or draft one.
 - `scripts/check-sanskrit.mjs` compares Devanagari with IAST letter by letter. It finds typing errors, not wrong readings. Proofread against a printed edition.
 
+## Voice guidance
+
+Spoken by the visitor's own device (Web Speech API), so there are no audio files and no cost. Scripts live in each practice under `guide`. `{r}` and `{l}` become right and left and swap on the second side. Code: `src/scripts/voice.js`, `coach.js`, `player.js`.
+
 ## Going live
 
 1. In Cloudflare, create a Worker from this repository. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.

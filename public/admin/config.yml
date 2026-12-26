@@ -115,6 +115,65 @@ collections:
     widget: number
     value_type: int
     required: false
+  - name: guide
+    label: Voice guidance
+    widget: object
+    required: false
+    collapsed: true
+    hint: Write {r} and {l} for right and left. They swap on the second side.
+    fields:
+    - name: care
+      label: Safety line spoken first
+      widget: text
+    - name: setup
+      label: Spoken instructions
+      widget: list
+      summary: '{{say}}'
+      fields:
+      - name: say
+        label: Say
+        widget: text
+      - name: wait
+        label: Pause after (seconds)
+        widget: number
+        value_type: int
+    - name: cues
+      label: Reminders during the hold
+      widget: list
+      required: false
+      field:
+        name: cue
+        label: Cue
+        widget: string
+    - name: exit
+      label: Coming out
+      widget: list
+      required: false
+      field:
+        name: line
+        label: Line
+        widget: string
+    - name: breaths
+      label: Breaths to hold
+      widget: number
+      value_type: int
+    - name: sides
+      label: Repeat on the other side
+      widget: boolean
+      default: false
+      required: false
+    - name: loop
+      label: Moving with the breath
+      widget: list
+      required: false
+      fields:
+      - name: label
+        label: Phase
+        widget: string
+      - name: seconds
+        label: Seconds
+        widget: number
+        value_type: int
   - name: alignment
     label: Alignment
     widget: list

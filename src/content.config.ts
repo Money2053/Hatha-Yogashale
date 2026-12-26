@@ -12,6 +12,7 @@ export const collections = {
     level, order: z.number().default(999), minutes: z.number(), figure: z.string().optional(), figure2: z.string().optional(), image: z.string().optional(), video: z.string().optional(),
     position: z.string().optional(), steps: list, breathing: z.string().optional(), duration: z.string().optional(),
     pattern: z.array(z.object({ label: z.string(), seconds: z.number() })).default([]), rounds: z.number().optional(),
+    guide: z.object({ care: z.string(), setup: z.array(z.object({ say: z.string(), wait: z.number() })), cues: list, exit: list, breaths: z.number(), sides: z.boolean().default(false), loop: z.array(z.object({ label: z.string(), seconds: z.number() })).optional() }).optional(),
     alignment: list, benefits: list, precautions: list, modifications: list, mistakes: list,
     lessons: list, practices: list, references: refs, quiz: z.string().optional() }) }),
   lessons: defineCollection({ loader: load('lessons'), schema: z.object({ ...base,

@@ -48,6 +48,29 @@ references:
   url: https://doi.org/10.1371/journal.pone.0144505
 - text: B. K. S. Iyengar, Light on Yoga. George Allen & Unwin, 1966.
 draft: false
+guide:
+  care: Leave this one out if you have glaucoma or another eye condition. Use a wall if your wrists hurt.
+  setup:
+  - say: Come onto your hands and knees, with your hands slightly in front of your shoulders.
+    wait: 5
+  - say: Spread your fingers wide, and press your palms down.
+    wait: 3
+  - say: Tuck your toes under.
+    wait: 2
+  - say: Breathe out, and lift your knees and hips.
+    wait: 3
+  - say: Keep your knees bent. Send your hips up and back, and make your spine long.
+    wait: 4
+  - say: Straighten your legs only as far as your back stays long.
+    wait: 4
+  cues:
+  - Press the floor away, and let your head hang freely.
+  - It is fine for your heels to stay up.
+  - Move your hips up and back.
+  exit:
+  - Bend your knees, and lower them to the floor. Rest for a moment.
+  breaths: 5
+  sides: false
 ---
 
 *Adhaḥ* means downward, *mukha* face and *śvāna* dog. For most people the useful priority is a long spine. Straight legs and heels on the floor can come later, or not at all.

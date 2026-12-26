@@ -46,6 +46,29 @@ references:
 - text: B. K. S. Iyengar, Light on Yoga. George Allen & Unwin, 1966.
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: With back or neck pain, keep the bend small and look straight ahead.
+  setup:
+  - say: Stand with your feet wide apart.
+    wait: 4
+  - say: Turn your {r} foot out, and your {l} toes slightly in.
+    wait: 4
+  - say: Raise your arms to shoulder height. Breathe in, and lengthen your spine.
+    wait: 4
+  - say: Breathe out, and reach to the {r}, bending from your hip.
+    wait: 4
+  - say: Rest your {r} hand on your shin, or on a block. Not on your knee.
+    wait: 4
+  - say: Raise your {l} arm towards the ceiling. Look wherever your neck is comfortable.
+    wait: 4
+  cues:
+  - Keep both sides of your waist long.
+  - Both legs are straight, but not locked.
+  - Turn your chest gently open.
+  exit:
+  - Press through your feet. Breathe in, and come up slowly. Lower your arms.
+  breaths: 5
+  sides: true
 ---
 
 *Tri* means three and *koṇa* means angle. The aim is length on both sides of the trunk. How low the hand goes matters very little.

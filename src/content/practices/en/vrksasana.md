@@ -46,6 +46,29 @@ references:
 - text: James Mallinson (trans.), The Gheranda Samhita. YogaVidya.com, 2004.
 - text: B. K. S. Iyengar, Light on Yoga. George Allen & Unwin, 1966.
 draft: false
+guide:
+  care: Stand beside a wall if your balance is uncertain.
+  setup:
+  - say: Stand tall, and move your weight into your {l} foot.
+    wait: 4
+  - say: Look at one point in front of you that does not move.
+    wait: 3
+  - say: Turn your {r} knee out, and place your {r} foot on your inner {l} calf, or your inner thigh. Never against the knee.
+    wait: 6
+  - say: If that is too much, keep your {r} toes on the floor.
+    wait: 3
+  - say: Press your foot and your leg gently into each other.
+    wait: 3
+  - say: Bring your palms together at your chest. If you feel steady, raise your arms overhead.
+    wait: 5
+  cues:
+  - Keep your eyes on your point.
+  - If you wobble, breathe out slowly.
+  - Stand tall through your {l} leg.
+  exit:
+  - Lower your arms. Bring your {r} foot down slowly, with control.
+  breaths: 5
+  sides: true
 ---
 
 *Vṛkṣa* means “tree”. A description of a one-legged tree posture is found in the *Gheraṇḍa Saṃhitā*, which makes this one of the few standing postures named in the older haṭha texts.

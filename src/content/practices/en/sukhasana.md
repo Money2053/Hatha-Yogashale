@@ -42,6 +42,29 @@ practices:
 references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 draft: false
+guide:
+  care: If your knees hurt, sit on a chair instead.
+  setup:
+  - say: Sit on the edge of a folded blanket or cushion.
+    wait: 5
+  - say: Cross your shins, with each foot under the opposite knee.
+    wait: 4
+  - say: If your knees are higher than your hips, sit a little higher.
+    wait: 4
+  - say: Rest your hands on your thighs.
+    wait: 2
+  - say: Rock gently forward and back, and then settle in the middle.
+    wait: 5
+  - say: Grow tall. Relax your shoulders and your jaw.
+    wait: 3
+  cues:
+  - Keep the breath quiet, through your nose.
+  - Let your belly move freely.
+  - If your back rounds, lift gently through the crown of your head.
+  exit:
+  - Stretch out your legs, and shake them gently.
+  breaths: 8
+  sides: false
 ---
 
 *Sukha* means ease. Patañjali asks that a posture be steady and comfortable, and he says nothing about which one. For many people that seat begins with a higher cushion.

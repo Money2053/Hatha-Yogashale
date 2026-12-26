@@ -46,6 +46,27 @@ references:
 - text: James Mallinson (trans.), The Gheranda Samhita. YogaVidya.com, 2004.
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: Leave this one out if you are pregnant or have had recent abdominal surgery. Stop if your lower back hurts.
+  setup:
+  - say: Lie face down, with your legs long and the tops of your feet on the floor.
+    wait: 5
+  - say: Place your hands beside your lower ribs, with your elbows close to your body.
+    wait: 4
+  - say: Press your pubic bone, and the tops of your feet, into the floor.
+    wait: 3
+  - say: Breathe in, and lift your head and chest, using your back muscles.
+    wait: 4
+  - say: Use your hands only lightly. Keep your elbows bent.
+    wait: 3
+  cues:
+  - Draw your shoulders away from your ears.
+  - Keep the back of your neck long.
+  - Come a little lower if your lower back feels pinched.
+  exit:
+  - Breathe out, and lower your chest. Turn your head to one side, and rest.
+  breaths: 4
+  sides: false
 ---
 
 *Bhujaṅga* means serpent. The *Gheraṇḍa Saṃhitā* describes a posture of this name: the lower body stays on the ground while the head rises like a snake.

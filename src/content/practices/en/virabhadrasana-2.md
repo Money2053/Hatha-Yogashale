@@ -47,6 +47,27 @@ references:
 - text: B. K. S. Iyengar, Light on Yoga. George Allen & Unwin, 1966.
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: If your front knee hurts, bend it less.
+  setup:
+  - say: Step your feet wide apart, about the length of one leg.
+    wait: 5
+  - say: Turn your {r} foot out fully. Turn your {l} toes slightly in.
+    wait: 4
+  - say: Raise your arms to shoulder height, palms facing down.
+    wait: 4
+  - say: Breathe out, and bend your {r} knee until it is above your ankle.
+    wait: 4
+  - say: Keep your body upright, and turn your head to look over your {r} hand.
+    wait: 4
+  cues:
+  - Keep your {r} knee pointing the same way as your toes.
+  - Press the outer edge of your back foot down.
+  - Let your shoulders drop. Keep the legs strong.
+  exit:
+  - Breathe in, and straighten your {r} leg. Lower your arms, and turn your feet forward.
+  breaths: 5
+  sides: true
 ---
 
 The posture is named after Vīrabhadra, the fierce warrior of Śaiva mythology. It belongs to the modern standing repertoire popularised in the twentieth century, rather than to the medieval haṭha texts.

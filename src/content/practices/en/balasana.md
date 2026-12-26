@@ -42,6 +42,25 @@ practices:
 references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: If your knees hurt, place a cushion behind them, or lie on your back instead.
+  setup:
+  - say: Kneel, with your big toes together and your knees as wide as is comfortable.
+    wait: 5
+  - say: Sit back towards your heels.
+    wait: 3
+  - say: Fold forward, and rest your forehead on the mat, or on your hands.
+    wait: 4
+  - say: Stretch your arms forward, or lay them beside your legs.
+    wait: 3
+  cues:
+  - Feel your back widen as you breathe in.
+  - Let your shoulders grow heavy.
+  - There is nothing to achieve here. Just rest.
+  exit:
+  - Place your hands under your shoulders, and come up slowly.
+  breaths: 8
+  sides: false
 ---
 
 *Bāla* means child. Resting is a skill, and choosing to rest before you are exhausted is part of the discipline of practice.

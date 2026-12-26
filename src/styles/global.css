@@ -73,3 +73,6 @@ h1,h2,h3,h4,.steps li::before,.chap .n,.sa,.names i{font-variant-numeric:lining-
 .names{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:0}.names i{font:italic 500 1.7rem/1.3 var(--head);color:var(--rust);font-variant-numeric:lining-nums}.names .deva{font-size:1.5rem}
 .grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.sec,.pair{margin-top:30px}.pair section{margin-bottom:12px}.refs{margin-top:30px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#coach p.line{font:600 clamp(1.5rem,3.6vw,2.05rem)/1.25 var(--head);min-height:5em;margin:0;max-width:32em}#coach .btn{min-height:54px;padding-inline:26px}#coach .ctl .btn{min-height:46px;padding-inline:18px}.ctl[hidden],label[hidden]{display:none!important}.vset{margin-top:16px}.vset summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--rust)}.vset label{flex:1 1 170px}
+.chk{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:400;margin-top:14px}.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--olive)}
+.cfig{height:170px;display:flex;justify-content:center;margin-bottom:14px}.cfig svg{height:100%;width:auto;max-width:50%}#coach p.line{min-height:3.8em}

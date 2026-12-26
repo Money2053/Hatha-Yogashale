@@ -45,6 +45,27 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: B. K. S. Iyengar, Light on Yoga. George Allen & Unwin, 1966.
 draft: false
+guide:
+  care: With a disc problem or sciatica, leave this one out and rest instead.
+  setup:
+  - say: Sit with your legs stretched out in front of you. Sit on a folded blanket if your back rounds.
+    wait: 6
+  - say: Flex your feet, and keep your knees soft.
+    wait: 3
+  - say: Breathe in, and lengthen your spine.
+    wait: 3
+  - say: Breathe out, and tilt forward from your hips.
+    wait: 4
+  - say: Hold your shins, your ankles or your feet. Choose the place where your back can stay long.
+    wait: 4
+  cues:
+  - Breathe in, a little longer. Breathe out, a little softer.
+  - Do not pull with your arms.
+  - Relax your shoulders and your neck.
+  exit:
+  - Breathe in, and come up slowly. Sit quietly for a moment.
+  breaths: 8
+  sides: false
 ---
 
 *Paścima* means west, or the back of the body, and *uttāna* means stretched out. Svātmārāma describes this posture in the first chapter of the *Haṭha Pradīpikā* and places it among the foremost of the āsanas.

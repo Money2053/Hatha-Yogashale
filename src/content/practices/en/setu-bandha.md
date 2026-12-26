@@ -44,6 +44,25 @@ practices:
 references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: Do not turn your head while you are in this posture. With a neck injury, leave it out.
+  setup:
+  - say: Lie on your back. Bend your knees, and place your feet hip-width apart, near your hips.
+    wait: 6
+  - say: Rest your arms beside your body.
+    wait: 3
+  - say: Press down through your feet. Breathe in, and lift your hips.
+    wait: 4
+  - say: Keep your knees above your ankles, pointing forward.
+    wait: 3
+  cues:
+  - Press your heels down.
+  - Keep your throat and face soft.
+  - Keep your feet parallel.
+  exit:
+  - Breathe out, and lower your spine slowly, from the top down. Rest your hips on the floor.
+  breaths: 5
+  sides: false
 ---
 
 *Setu* means bridge or dam and *bandha* means binding. The feet and shoulders are the two banks, and the trunk is the span.

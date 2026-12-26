@@ -45,6 +45,28 @@ practices:
 references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
+guide:
+  care: Pad your knees if they are sore.
+  setup:
+  - say: Come onto your hands and knees. Wrists under your shoulders, knees under your hips.
+    wait: 5
+  - say: Make your back level, and look at the floor.
+    wait: 3
+  - say: We will move with the breath. Let your breath lead.
+    wait: 2
+  cues:
+  - Move as slowly as your breath.
+  - Share the movement through your whole spine.
+  - Soften your elbows.
+  exit:
+  - Come back to a level spine, and rest.
+  breaths: 6
+  sides: false
+  loop:
+  - label: Breathe in. Belly lowers, chest opens
+    seconds: 5
+  - label: Breathe out. Round your back
+    seconds: 5
 ---
 
 *Mārjarī* is a cat and *biṭila* is commonly glossed as cow. The pair is a modern teaching form, and an excellent first lesson in letting the breath lead movement.

@@ -39,6 +39,33 @@ practices:
 references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+guide:
+  care: You can keep your eyes open, and you can stop at any time.
+  setup:
+  - say: Lie on your back, and make yourself warm and comfortable.
+    wait: 6
+  - say: Take three slow breaths.
+    wait: 18
+  - say: Bring your attention to your right foot. Then your calf, your knee and your thigh.
+    wait: 18
+  - say: Now your left foot. Your calf, your knee and your thigh.
+    wait: 18
+  - say: Feel your pelvis and your belly.
+    wait: 14
+  - say: Feel your lower back, your upper back and your chest.
+    wait: 16
+  - say: Feel both hands. Your forearms, your upper arms and your shoulders.
+    wait: 18
+  - say: Feel your neck, your jaw, your eyes and your scalp.
+    wait: 16
+  cues:
+  - Feel your body as a whole.
+  - There is nothing to change.
+  - If you drift away, come back to the feeling of the floor.
+  exit:
+  - Move your fingers and toes. Roll onto one side, and sit up slowly.
+  breaths: 8
+  sides: false
 ---
 
 A systematic relaxation practice in the family of modern yoga relaxation methods. It develops the skill Patañjali calls *pratyāhāra* in a very approachable way: attention rests inside the body instead of following every sound.

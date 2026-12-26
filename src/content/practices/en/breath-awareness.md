@@ -43,6 +43,25 @@ practices:
 references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 draft: false
+guide:
+  care: If watching your breath makes you uneasy, listen to the sounds around you instead.
+  setup:
+  - say: Sit in a comfortable position, with your spine upright.
+    wait: 5
+  - say: Feel the places where your body touches the seat.
+    wait: 6
+  - say: Notice where you feel your breath most clearly. It may be your nose, your chest or your belly.
+    wait: 6
+  - say: Stay with that one place. Do not change your breath.
+    wait: 4
+  cues:
+  - When your mind has wandered, simply come back.
+  - Notice this breath, just as it is.
+  - No need to stop your thoughts. Return to the breath.
+  exit:
+  - Widen your attention to your whole body. When you are ready, open your eyes.
+  breaths: 30
+  sides: false
 ---
 
 Watching the in-breath and out-breath is common to many Indian contemplative traditions. The Sanskrit and Pāli term *ānāpāna* is best known from Buddhist sources. In the Yoga Sūtras, Patañjali also mentions the breath as one way to steady the mind.
