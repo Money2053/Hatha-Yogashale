@@ -66,6 +66,9 @@ guide:
   - Move your fingers and toes. Roll onto one side, and sit up slowly.
   breaths: 8
   sides: false
+objectives:
+- Move attention through the body in order
+- Relate the practice to pratyāhāra
 ---
 
 A systematic relaxation practice in the family of modern yoga relaxation methods. It develops the skill Patañjali calls *pratyāhāra* in a very approachable way: attention rests inside the body instead of following every sound.

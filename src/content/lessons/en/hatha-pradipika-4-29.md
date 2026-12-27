@@ -52,6 +52,9 @@ references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 quiz: hatha
 draft: false
+objectives:
+- Follow the chain from senses to sound
+- Explain laya and nāda
 ---
 
 The last chapter is about *samādhi*. This verse sums up the route in a chain in which each link is governed by the next: senses, mind, breath, absorption, sound.

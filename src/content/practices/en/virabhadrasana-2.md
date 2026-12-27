@@ -68,6 +68,14 @@ guide:
   - Breathe in, and straighten your {r} leg. Lower your arms, and turn your feet forward.
   breaths: 5
   sides: true
+objectives:
+- Hold a wide stance with the front knee aligned
+- Work the legs while the shoulders stay soft
+- Know that this posture is modern, not medieval
+pronunciation: veera-bhud-RAA-sa-na
+phases:
+- 3
+- 2
 ---
 
 The posture is named after Vīrabhadra, the fierce warrior of Śaiva mythology. It belongs to the modern standing repertoire popularised in the twentieth century, rather than to the medieval haṭha texts.

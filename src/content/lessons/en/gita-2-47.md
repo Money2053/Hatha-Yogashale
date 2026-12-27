@@ -55,6 +55,9 @@ references:
 - text: 'Barbara Stoler Miller (trans.), The Bhagavad-Gita: Krishna’s Counsel in Time of War. Bantam, 1986.'
 quiz: gita
 draft: false
+objectives:
+- Explain the four parts of the verse
+- Say why it does not support inaction
 ---
 
 Arjuna stands between two armies and does not want to act. Kṛṣṇa’s answer opens the teaching of *karma yoga*, action as a path.

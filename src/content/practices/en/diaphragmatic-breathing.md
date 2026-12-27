@@ -46,6 +46,10 @@ references:
 - text: 'Zaccaro A, et al. How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Front Hum Neurosci. 2018;12:353. Retrieved via PubMed.'
   url: https://doi.org/10.3389/fnhum.2018.00353
 draft: false
+objectives:
+- Feel the diaphragm move
+- Lengthen the exhalation without strain
+diagram: breath
 ---
 
 This is a modern preparatory exercise, not a classical prāṇāyāma. It is placed first because every later technique depends on a breath that moves without strain.

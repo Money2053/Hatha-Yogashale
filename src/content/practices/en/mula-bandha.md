@@ -39,6 +39,11 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+objectives:
+- Find a light lift of the pelvic floor
+- Release it completely
+- Know when not to practise
+pronunciation: MOO-la BUN-dha
 ---
 
 *Mūla* means root. In the *Haṭha Pradīpikā* it belongs to the third chapter, where the yogin draws *apāna*, the downward-moving vital air, upward. A modern description is a light contraction of the pelvic floor muscles.

@@ -62,6 +62,10 @@ guide:
   - Widen your attention to your whole body. When you are ready, open your eyes.
   breaths: 30
   sides: false
+objectives:
+- Rest attention on the natural breath
+- Return without judging yourself
+pronunciation: aa-naa-PAA-na
 ---
 
 Watching the in-breath and out-breath is common to many Indian contemplative traditions. The Sanskrit and Pāli term *ānāpāna* is best known from Buddhist sources. In the Yoga Sūtras, Patañjali also mentions the breath as one way to steady the mind.

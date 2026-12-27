@@ -65,6 +65,13 @@ guide:
   - Stretch out your legs, and shake them gently.
   breaths: 8
   sides: false
+objectives:
+- Build a seat that is steady and comfortable
+- Decide when a cushion or chair is the better choice
+pronunciation: soo-KHAA-sa-na
+phases:
+- 1
+- 3
 ---
 
 *Sukha* means ease. Patañjali asks that a posture be steady and comfortable, and he says nothing about which one. For many people that seat begins with a higher cushion.

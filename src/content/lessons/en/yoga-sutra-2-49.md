@@ -41,6 +41,9 @@ references:
   url: https://doi.org/10.3389/fnhum.2018.00353
 quiz: pranayama
 draft: false
+objectives:
+- Explain why prāṇāyāma follows posture
+- Distinguish regulated breathing from retention
 ---
 
 The opening words set a condition. *Tasmin sati* means “that being so”: prāṇāyāma comes once the seat is steady.

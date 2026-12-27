@@ -71,6 +71,14 @@ guide:
   - Bend your knees, and lower them to the floor. Rest for a moment.
   breaths: 5
   sides: false
+objectives:
+- Lengthen the spine before straightening the legs
+- Press through the whole hand
+- Know who should choose the wall version
+pronunciation: UH-dho MOOK-ha shvaa-NAA-sa-na
+phases:
+- 2
+- 3
 ---
 
 *Adhaḥ* means downward, *mukha* face and *śvāna* dog. For most people the useful priority is a long spine. Straight legs and heels on the floor can come later, or not at all.

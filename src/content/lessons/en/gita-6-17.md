@@ -51,6 +51,9 @@ references:
 - text: 'Barbara Stoler Miller (trans.), The Bhagavad-Gita: Krishna’s Counsel in Time of War. Bantam, 1986.'
 quiz: gita
 draft: false
+objectives:
+- Explain yukta
+- Look at the balance in your own day
 ---
 
 The verse before it says that yoga is not for one who eats too much or too little, or sleeps too much or too little (6.16). This verse states the positive side.

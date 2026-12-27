@@ -18,6 +18,9 @@ references:
 - text: Jasien JV, Jonas JB, de Moraes CG, Ritch R. Intraocular Pressure Rise in Subjects with and without Glaucoma during Four Common Yoga Positions. PLoS One. 2015;10(12):e0144505. Retrieved via PubMed.
   url: https://doi.org/10.1371/journal.pone.0144505
 draft: false
+objectives:
+- Recognise the signs that mean stop
+- Know which conditions need medical advice first
 ---
 
 Yoga is generally practised without harm, but it is not free of risk. A 2013 systematic review of published case reports found that headstand, shoulder stand, lotus position and forceful breathing were the practices most often named when something went wrong. The authors advise beginners to avoid such extreme practices, and people with medical conditions to adapt with their physician and teacher.

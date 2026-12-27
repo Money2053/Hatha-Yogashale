@@ -1,10 +1,13 @@
 ---
-import { figure, hasFigure } from '../lib/figure.js'; import { t } from '../lib/site';
-const { item } = Astro.props; const d = item.entry.data;
-const first = item.kind === 'sequence' ? { 10: 'vrksasana', 20: 'virabhadrasana-2', 30: 'trikonasana', 45: 'bhujangasana', 60: 'dhyana' }[d.minutes] ?? 'sukhasana' : item.figure;
+import { figure, hasFigure } from '../lib/figure.js'; import { tile, hasTile } from '../lib/art.js'; import { t } from '../lib/site';
+const { item } = Astro.props; const d = item.entry.data; const seq = item.kind === 'sequence', course = item.kind === 'course';
+const fig = seq ? ({ 10: 'vrksasana', 20: 'virabhadrasana-2', 30: 'trikonasana', 45: 'bhujangasana', 60: 'dhyana' } as any)[d.minutes] ?? 'tadasana' : item.figure;
+const flat = course ? d.modules.flatMap((m: any) => m.items) : [];
 ---
-<a class="card" href={item.url}>
-  {item.kind !== 'course' && <div class="pic">{d.image ? <img src={d.image} alt="" loading="lazy" /> : hasFigure(first) ? <Fragment set:html={figure(first)} /> : <span class="deva" lang="sa">{(item.devanagari ?? '').split('\n')[0]}</span>}</div>}
-  <div class="in"><h3>{item.title}</h3>{item.sub && <div class="sa">{item.sub}</div>}<p>{item.summary}</p>
-  <div class="meta">{item.kind === 'course' ? `${t(item.level)} course, free` : `${t(item.level)}, ${item.minutes} min`}</div></div>
+<a class="card" href={item.url} data-coursecard={course ? item.key : undefined}>
+  <div class="pic">{d.image ? <img src={d.image} alt="" loading="lazy" decoding="async" width="640" height="400" /> : hasTile(item.slug) && (course || d.category !== 'asana') ? <Fragment set:html={tile(item.slug)} /> : hasFigure(fig) ? <Fragment set:html={figure(fig)} /> : <span class="deva" lang="sa">{(item.devanagari ?? '').split('\n')[0]}</span>}</div>
+  <div class="in"><h3>{item.title}</h3>{!course && item.sub && <div class="sa">{item.sub}</div>}<p>{item.summary}</p>
+  {course && <ul class="outs">{d.objectives.slice(0, 2).map((o: string) => <li>{o}</li>)}</ul>}
+  <div class="meta">{course ? <>{t(item.level)} · {flat.length} parts in {d.modules.length} modules · {d.duration} · {d.price ? `${d.price} SEK` : 'Free'}<span class="go">Start course</span></> : <>{t(item.level)} · {item.minutes} min</>}</div></div>
 </a>
+<style is:global>.outs{margin:0 0 14px;padding-left:1.1em;font-size:.92rem;line-height:1.5}.card .go{display:block;margin-top:12px;font-weight:600;font-size:.95rem;color:var(--olive);text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:5px}</style>

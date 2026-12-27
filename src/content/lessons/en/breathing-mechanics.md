@@ -20,6 +20,9 @@ references:
   url: https://doi.org/10.1183/20734735.009817
 quiz: anatomy
 draft: false
+objectives:
+- Describe how the diaphragm moves air
+- Explain why the belly moves
 ---
 
 Air moves into the lungs because the space around them grows. The lungs have no muscles of their own to do this.

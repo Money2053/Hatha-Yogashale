@@ -56,6 +56,9 @@ references:
 - text: 'Barbara Stoler Miller (trans.), The Bhagavad-Gita: Krishna’s Counsel in Time of War. Bantam, 1986.'
 quiz: gita
 draft: false
+objectives:
+- Explain samatva
+- Compare it with Yoga Sūtra 1.2
 ---
 
 This verse follows directly from 2.47 and gives the inner attitude that makes it possible.

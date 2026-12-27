@@ -46,6 +46,10 @@ references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 quiz: pranayama
 draft: false
+objectives:
+- Make a soft sound at the throat without tension
+- Tell the classical practice from the modern one
+pronunciation: ooj-JAA-yee
 ---
 
 *Ujjāyī* is usually explained as “victorious”. The *Haṭha Pradīpikā* lists it among the eight *kumbhakas*, or retentions. In modern classes only the soft throat sound is used, often during movement. The two should not be confused.

@@ -67,6 +67,13 @@ guide:
     seconds: 5
   - label: Breathe out. Round your back
     seconds: 5
+objectives:
+- Let the breath start each movement
+- Share the movement through the whole spine
+pronunciation: maar-jaar-YAA-sa-na, bi-ti-LAA-sa-na
+phases:
+- 1
+- 3
 ---
 
 *Mārjarī* is a cat and *biṭila* is commonly glossed as cow. The pair is a modern teaching form, and an excellent first lesson in letting the breath lead movement.

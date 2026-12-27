@@ -67,6 +67,13 @@ guide:
   - Breathe out, and lower your chest. Turn your head to one side, and rest.
   breaths: 4
   sides: false
+objectives:
+- Lift with the back, not the arms
+- Share the curve between upper and lower back
+pronunciation: bhoo-jung-AA-sa-na
+phases:
+- 3
+- 2
 ---
 
 *Bhujaṅga* means serpent. The *Gheraṇḍa Saṃhitā* describes a posture of this name: the lower body stays on the ground while the head rises like a snake.

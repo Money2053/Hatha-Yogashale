@@ -62,6 +62,12 @@ references:
   url: https://doi.org/10.1183/20734735.009817
 quiz: pranayama
 draft: false
+objectives:
+- Follow one full round in the right order
+- Keep the breath silent and even
+- Know why retention is left out here
+pronunciation: NAA-dee SHOH-dha-na
+diagram: nostrils
 ---
 
 *Nāḍī* means channel and *śodhana* means purification. In the second chapter of the *Haṭha Pradīpikā*, the yogin breathes in through one side and out through the other to purify the channels before going further.

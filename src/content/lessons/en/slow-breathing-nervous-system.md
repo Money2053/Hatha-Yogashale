@@ -20,6 +20,9 @@ references:
   url: https://doi.org/10.1183/20734735.009817
 quiz: anatomy
 draft: false
+objectives:
+- Summarise what reviews have found
+- Name claims the evidence does not support
 ---
 
 The autonomic nervous system regulates heart rate, digestion and other functions without conscious control. It has a sympathetic branch, often linked with mobilising the body, and a parasympathetic branch, linked with rest and recovery. Both are active all the time.

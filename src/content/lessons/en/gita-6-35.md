@@ -52,6 +52,9 @@ references:
 - text: 'Barbara Stoler Miller (trans.), The Bhagavad-Gita: Krishna’s Counsel in Time of War. Bantam, 1986.'
 quiz: gita
 draft: false
+objectives:
+- Name the two means
+- See restlessness as a starting point
 ---
 
 Arjuna has just said that the mind is as difficult to hold as the wind (6.34). Kṛṣṇa does not correct him. *Asaṃśayam*: no doubt about it.

@@ -18,6 +18,9 @@ references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 quiz: anatomy
 draft: false
+objectives:
+- Name the regions of the spine
+- Say which regions rotate and bend well
 ---
 
 The spine usually has 24 separate vertebrae above the sacrum and coccyx: 7 in the neck, 12 in the chest and 5 in the lower back.

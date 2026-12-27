@@ -69,6 +69,14 @@ guide:
   - Lower your arms. Bring your {r} foot down slowly, with control.
   breaths: 5
   sides: true
+objectives:
+- Balance on one leg with a steady breath
+- Place the foot safely, away from the knee
+- Notice how the gaze supports balance
+pronunciation: vrik-SHAA-sa-na
+phases:
+- 1
+- 1
 ---
 
 *Vṛkṣa* means “tree”. A description of a one-legged tree posture is found in the *Gheraṇḍa Saṃhitā*, which makes this one of the few standing postures named in the older haṭha texts.

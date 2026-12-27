@@ -42,6 +42,10 @@ references:
 - text: 'Cramer H, Krucoff C, Dobos G. Adverse events associated with yoga: a systematic review of published case reports and case series. PLoS One. 2013;8(10):e75515. Retrieved via PubMed.'
   url: https://doi.org/10.1371/journal.pone.0075515
 draft: false
+objectives:
+- Understand how the abdomen hollows after exhaling
+- Know the conditions that rule this practice out
+pronunciation: ood-dee-YAA-na BUN-dha
 ---
 
 *Uḍḍīyāna* means flying up. The text explains that by it the bound *prāṇa* flies up into the central channel. Mechanically, the ribs expand against a closed airway after a full exhalation, and the abdomen is drawn inward.

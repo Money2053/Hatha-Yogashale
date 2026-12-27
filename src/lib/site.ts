@@ -17,9 +17,9 @@ async function build() {
   const sub = (id: string) => subjects.find((x) => x.id === id)?.title ?? t(id);
   const mk = (kind: string, e: any, o: any): Item => ({ kind, slug: slug(e), key: `${kind}:${slug(e)}`, title: e.data.title, summary: e.data.summary ?? '', level: e.data.level, minutes: e.data.minutes, entry: e, sub: '', ...o });
   const all: Item[] = [
-    ...p.map((e) => mk('practice', e, { url: `/practice/${e.data.category}/${slug(e)}/`, sub: e.data.sanskrit, topic: t(e.data.category), format: 'Practice', figure: e.data.figure, devanagari: e.data.devanagari })),
+    ...p.map((e) => mk('practice', e, { url: `/practice/${e.data.category}/${slug(e)}/`, sub: e.data.sanskrit, topic: t(e.data.category), format: 'Practical lesson', figure: e.data.figure, devanagari: e.data.devanagari })),
     ...s.map((e) => mk('sequence', e, { url: `/practice/sequences/${slug(e)}/`, sub: `${e.data.minutes} minutes`, topic: t('sequences'), format: 'Guided session' })),
-    ...l.map((e) => mk('lesson', e, { url: `/knowledge/${e.data.subject}/${slug(e)}/`, sub: e.data.verse?.ref ?? '', topic: sub(e.data.subject), format: e.data.type === 'verse' ? 'Verse study' : 'Article', devanagari: e.data.verse?.devanagari })),
+    ...l.map((e) => mk('lesson', e, { url: `/knowledge/${e.data.subject}/${slug(e)}/`, sub: e.data.verse?.ref ?? '', topic: sub(e.data.subject), format: e.data.type === 'verse' ? 'Classical verse' : e.data.subject === 'sanskrit' ? 'Sanskrit lesson' : e.data.subject === 'anatomy' || slug(e) === 'practising-safely' ? 'Scientific explanation' : 'Philosophical article', devanagari: e.data.verse?.devanagari })),
     ...q.map((e) => mk('quiz', e, { url: `/library/quizzes/${slug(e)}/`, summary: `${e.data.questions.length} questions with explanations.`, minutes: 4, topic: sub(e.data.topic), format: 'Quiz' })),
     ...c.map((e) => mk('course', e, { url: `/courses/${slug(e)}/`, level: e.data.category, sub: e.data.duration, topic: 'Courses', format: 'Course', minutes: 0 })),
   ];

@@ -34,6 +34,9 @@ references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 quiz: sutras
 draft: false
+objectives:
+- Explain why practice needs dispassion
+- Connect the verse with Gītā 6.35
 ---
 
 Patañjali has said what yoga is. Here he says how. The grammar is worth noticing: the ending *-bhyām* is a dual, “by the two of them together”.

@@ -1,0 +1,5 @@
+---
+import { catalogue } from '../lib/site';
+const { objectives = [], quiz } = Astro.props; const q = quiz ? (await catalogue()).find('quiz', quiz) : null;
+---
+{(objectives.length > 0 || q) && <section class="panel" style="margin-top:34px"><h2>Check yourself</h2>{objectives.length > 0 && <><p class="small" style="margin:0 0 6px">Can you do this now? Tick what you are sure of, and go back to the rest.</p><ul class="chk2">{objectives.map((o: string) => <li><label><input type="checkbox" />{o}</label></li>)}</ul></>}{q && <p style="margin:14px 0 0"><a class="btn" href={q.url}>Take the quiz: {q.title}</a></p>}</section>}

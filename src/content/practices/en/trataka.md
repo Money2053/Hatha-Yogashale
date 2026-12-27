@@ -40,6 +40,10 @@ practices:
 references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 draft: false
+objectives:
+- Rest the gaze without straining
+- Know who should not practise it
+pronunciation: TRAA-ta-ka
 ---
 
 Trāṭaka is one of the six cleansing practices, or *ṣaṭkarma*, in the second chapter of the *Haṭha Pradīpikā*. The text says to look with a steady gaze at a small point until tears come. Here it is used gently as a concentration practice, stopping well before the eyes water.

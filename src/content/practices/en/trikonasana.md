@@ -69,6 +69,13 @@ guide:
   - Press through your feet. Breathe in, and come up slowly. Lower your arms.
   breaths: 5
   sides: true
+objectives:
+- Bend from the hip and keep both sides of the waist long
+- Choose a hand position that suits your body
+pronunciation: tri-kohn-AA-sa-na
+phases:
+- 2
+- 3
 ---
 
 *Tri* means three and *koṇa* means angle. The aim is length on both sides of the trunk. How low the hand goes matters very little.

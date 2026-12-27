@@ -19,6 +19,10 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 quiz: foundations
 draft: false
+objectives:
+- Name three classical definitions of yoga
+- Place haṭha yoga in history
+- Separate traditional from modern practice
 ---
 
 The word *yoga* comes from the Sanskrit root *yuj*. The root can mean to yoke or join, and also to concentrate. Classical authors used both senses, and that is one reason definitions of yoga differ.

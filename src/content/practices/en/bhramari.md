@@ -48,6 +48,10 @@ references:
   url: https://doi.org/10.1164/rccm.200202-138BC
 quiz: pranayama
 draft: false
+objectives:
+- Lengthen the exhalation with a quiet hum
+- Notice the silence that follows
+pronunciation: BHRAA-ma-ree
 ---
 
 *Bhramara* is the large black bee. Bhrāmarī is one of the eight *kumbhakas* of the *Haṭha Pradīpikā*. Here it is practised in its simplest form: a quiet inhalation and a humming exhalation.

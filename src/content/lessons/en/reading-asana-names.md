@@ -17,6 +17,9 @@ references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 quiz: sanskrit
 draft: false
+objectives:
+- Recognise a dozen word parts
+- Work out an unfamiliar name
 ---
 
 Almost every posture name ends in **āsana**. What comes before it tells you what kind of posture it is. When two vowels meet they often merge: *vṛkṣa* + *āsana* = *vṛkṣāsana*. This joining is called *sandhi*.

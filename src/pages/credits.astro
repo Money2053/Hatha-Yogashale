@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import reg from '../data/images.json';
+---
+<Base title="Credits" description="Illustrations, photographs, fonts and voices used on this site."><Head title="Credits" lead="Where the pictures, letters and voices on this site come from." /><div class="wrap" style="padding-bottom:72px"><div class="prose"><h2 style="margin-top:0">Illustrations</h2><p>All illustrations and diagrams are original drawings made for Hatha Yogashale. The manuscript-style shapes are decoration, not pictures of real manuscripts.</p>
+<h2>Photographs</h2>{reg.images.length ? <ul>{reg.images.map((i: any) => <li><a href={i.source} rel="noopener">{i.title}</a>, by {i.creator}. {i.licence}.</li>)}</ul> : <p>No photographs are used at present.</p>}
+<h2>Fonts</h2><ul><li>Cormorant Garamond</li><li>Inter</li><li>Noto Serif Devanagari and Noto Sans Kannada</li></ul><p>All are open fonts under the SIL Open Font License.</p>
+<h2>Voices</h2><p>The guidance voices are computer-generated with Kokoro, an open speech model under the Apache 2.0 licence.</p>
+<h2>Texts and studies</h2><p>Editions, translations and studies are listed under <a href="/library/references/">References</a>. The Sanskrit texts themselves are in the public domain.</p></div></div></Base>

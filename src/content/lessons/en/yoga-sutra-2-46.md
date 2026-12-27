@@ -33,6 +33,9 @@ references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 quiz: sutras
 draft: false
+objectives:
+- Explain sthira and sukha
+- Apply both to any posture
 ---
 
 *Āsana* comes from the root *ās*, “to sit”. In this text it first of all means the seat for meditation. The two qualities apply equally well to any posture.

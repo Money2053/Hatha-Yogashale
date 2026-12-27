@@ -60,6 +60,9 @@ references:
   url: https://doi.org/10.1183/20734735.009817
 quiz: pranayama
 draft: false
+objectives:
+- Explain the link between breath and mind
+- Know the text’s own warning
 ---
 
 This verse gives the logic of the whole chapter. Mind and breath are linked, and the breath is the easier of the two to take hold of.

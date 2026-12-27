@@ -1,0 +1,294 @@
+{
+ "tadasana": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Stand, and let the arms hang"
+   }
+  ],
+  "mistake": {
+   "figure": "tadasana-sway",
+   "text": "The hips push forward and the lower back sinks. Bring the ribs back over the pelvis."
+  },
+  "works": [
+   "quads",
+   "calves"
+  ],
+  "stretches": [],
+  "anatomy": "The calf muscles and small muscles of the feet make constant tiny corrections to keep you upright. In a balanced stance the line of gravity passes slightly in front of the ankle, near the knee and hip, and through the shoulder and ear."
+ },
+ "vrksasana": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Begin in Mountain Pose"
+   },
+   {
+    "figure": "tree-low",
+    "text": "Foot to the inner calf, palms together"
+   },
+   {
+    "figure": "vrksasana",
+    "text": "Raise the arms if steady"
+   }
+  ],
+  "mod": {
+   "figure": "tree-toe",
+   "text": "Keep the toes on the floor for more support."
+  },
+  "works": [
+   "shoulders"
+  ],
+  "stretches": [],
+  "anatomy": "The muscles at the side of the standing hip, mainly gluteus medius, keep the pelvis level. The muscles around the ankle correct every small sway. In the picture, the raised arms work at the shoulders."
+ },
+ "virabhadrasana-2": {
+  "frames": [
+   {
+    "figure": "wide-stand",
+    "text": "Step the feet wide"
+   },
+   {
+    "figure": "wide-arms",
+    "text": "Raise the arms"
+   },
+   {
+    "figure": "virabhadrasana-2",
+    "text": "Bend the front knee"
+   }
+  ],
+  "mistake": {
+   "figure": "warrior-lean",
+   "text": "The trunk tips over the front leg and the knee slides past the ankle. Stack the shoulders above the hips."
+  },
+  "works": [
+   "legs",
+   "shoulders"
+  ],
+  "stretches": [],
+  "anatomy": "The quadriceps of the front thigh hold the bent knee, together with the gluteal muscles. The deltoids hold the arms level. The inner thigh of the back leg lengthens."
+ },
+ "trikonasana": {
+  "frames": [
+   {
+    "figure": "wide-stand",
+    "text": "Step the feet wide"
+   },
+   {
+    "figure": "wide-arms",
+    "text": "Raise the arms and lengthen"
+   },
+   {
+    "figure": "trikonasana",
+    "text": "Reach from the hip"
+   }
+  ],
+  "mistake": {
+   "figure": "trikonasana-drop",
+   "text": "Reaching for the floor collapses the lower waist. Keep the hand higher and the spine long."
+  },
+  "mod": {
+   "figure": "trikonasana-block",
+   "text": "Rest the hand on a block."
+  },
+  "works": [
+   "shoulders"
+  ],
+  "stretches": [
+   "legs"
+  ],
+  "anatomy": "The hamstrings and inner thigh of the front leg lengthen. The muscles at the side of the trunk hold it against gravity, so this is a posture of strength as well as stretch."
+ },
+ "adho-mukha-svanasana": {
+  "frames": [
+   {
+    "figure": "all-fours",
+    "text": "Hands and knees"
+   },
+   {
+    "figure": "dog-low",
+    "text": "Lift the hips, knees bent"
+   },
+   {
+    "figure": "adho-mukha-svanasana",
+    "text": "Lengthen the spine"
+   }
+  ],
+  "mistake": {
+   "figure": "dog-round",
+   "text": "Forcing the legs straight rounds the back. Bend the knees and lengthen the spine first."
+  },
+  "mod": {
+   "figure": "dog-wall",
+   "text": "Hands on a wall, body in an L-shape."
+  },
+  "works": [
+   "shoulders"
+  ],
+  "stretches": [
+   "hamstrings",
+   "calves"
+  ],
+  "anatomy": "The shoulder muscles, including serratus anterior and deltoid, press the floor away. The hamstrings and calves lengthen. Tight hamstrings pull on the pelvis, which is why bending the knees frees the back."
+ },
+ "marjaryasana": {
+  "frames": [
+   {
+    "figure": "all-fours",
+    "text": "Level spine"
+   },
+   {
+    "figure": "bitilasana",
+    "text": "Inhale: belly lowers"
+   },
+   {
+    "figure": "marjaryasana",
+    "text": "Exhale: back rounds"
+   }
+  ],
+  "works": [
+   "back"
+  ],
+  "stretches": [
+   "front"
+  ],
+  "anatomy": "On the inhalation the muscles along the spine extend it. On the exhalation the abdominal muscles help to round it. The joints move through a comfortable range without carrying much load."
+ },
+ "bhujangasana": {
+  "frames": [
+   {
+    "figure": "prone",
+    "text": "Lie face down, hands by the ribs"
+   },
+   {
+    "figure": "sphinx",
+    "text": "Lift the head and chest"
+   },
+   {
+    "figure": "bhujangasana",
+    "text": "Support lightly with the hands"
+   }
+  ],
+  "mistake": {
+   "figure": "cobra-push",
+   "text": "Pushing up with straight arms and throwing the head back loads the lower back and neck."
+  },
+  "mod": {
+   "figure": "sphinx",
+   "text": "Rest on the forearms."
+  },
+  "works": [
+   "back"
+  ],
+  "stretches": [
+   "front"
+  ],
+  "anatomy": "The erector spinae along the spine do the lifting. The abdominal muscles and the front of the chest lengthen. The lower back bends easily and the chest region less so, so share the curve upward."
+ },
+ "setu-bandha": {
+  "frames": [
+   {
+    "figure": "supine-bent",
+    "text": "Lie down, knees bent"
+   },
+   {
+    "figure": "setu-bandha",
+    "text": "Press the feet and lift"
+   }
+  ],
+  "mod": {
+   "figure": "setu-block",
+   "text": "Rest the pelvis on a block."
+  },
+  "works": [
+   "glutes",
+   "hamstrings"
+  ],
+  "stretches": [
+   "front"
+  ],
+  "anatomy": "Gluteus maximus and the hamstrings extend the hips. The hip flexors and the front of the trunk lengthen. The weight rests on the shoulders and feet, not on the neck."
+ },
+ "paschimottanasana": {
+  "frames": [
+   {
+    "figure": "seated-legs",
+    "text": "Sit tall, legs long"
+   },
+   {
+    "figure": "fold-bent",
+    "text": "Tilt from the hips"
+   },
+   {
+    "figure": "paschimottanasana",
+    "text": "Fold as far as the back stays long"
+   }
+  ],
+  "mistake": {
+   "figure": "fold-round",
+   "text": "The pelvis stays upright and only the back bends. Sit higher and bend the knees."
+  },
+  "mod": {
+   "figure": "fold-bent",
+   "text": "Knees bent, sitting on a blanket."
+  },
+  "works": [],
+  "stretches": [
+   "hamstrings",
+   "calves",
+   "back"
+  ],
+  "anatomy": "The hamstrings run from the sitting bones to below the knee. When they are short they hold the pelvis back, and the spine rounds instead. Bending the knees gives them slack."
+ },
+ "balasana": {
+  "frames": [
+   {
+    "figure": "kneel",
+    "text": "Kneel and sit back"
+   },
+   {
+    "figure": "balasana",
+    "text": "Fold and rest"
+   }
+  ],
+  "works": [],
+  "stretches": [
+   "back"
+  ],
+  "anatomy": "The muscles of the back lengthen without effort. With the belly resting on the thighs, the breath moves more clearly into the back and sides of the ribs."
+ },
+ "sukhasana": {
+  "frames": [
+   {
+    "figure": "seated-legs",
+    "text": "Sit on a raised seat"
+   },
+   {
+    "figure": "sukhasana",
+    "text": "Cross the shins and settle"
+   }
+  ],
+  "works": [],
+  "stretches": [],
+  "anatomy": "When the hips are higher than the knees, the pelvis can tilt forward a little and the lower back keeps its natural curve. The muscles along the spine then need less effort."
+ },
+ "savasana": {
+  "frames": [
+   {
+    "figure": "supine-bent",
+    "text": "Lie down"
+   },
+   {
+    "figure": "savasana",
+    "text": "Lengthen the legs and release"
+   }
+  ],
+  "mod": {
+   "figure": "savasana-bolster",
+   "text": "Support under the knees."
+  },
+  "works": [],
+  "stretches": [],
+  "anatomy": "The floor carries the whole body, so the postural muscles can release. Raising the knees reduces the pull of the hip flexors on the lower back."
+ }
+}

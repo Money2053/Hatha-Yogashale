@@ -15,6 +15,10 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: Winthrop Sargeant (trans.), The Bhagavad Gītā. State University of New York Press.
 draft: false
+objectives:
+- Explain measured eating
+- Read historical food lists critically
+diagram: diet
 ---
 
 *Mita* means measured and *āhāra* means food. The *Haṭha Pradīpikā* describes mitāhāra as pleasant, wholesome food, eaten with a quarter of the stomach left empty, and offered to Śiva (1.58 in many editions).

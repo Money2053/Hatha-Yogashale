@@ -32,6 +32,9 @@ practices:
 references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+objectives:
+- Rest the hands so that the shoulders are free
+pronunciation: DHYAA-na moo-DRAA
 ---
 
 *Dhyāna* means meditation. The gesture is widely seen in Buddhist, Jain and Hindu images of seated figures.

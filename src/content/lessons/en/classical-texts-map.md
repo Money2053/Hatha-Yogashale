@@ -18,6 +18,10 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 draft: false
+objectives:
+- Name the main texts and their rough dates
+- Choose a sensible way to read them
+diagram: timeline
 ---
 
 Yoga has no single scripture. Its literature grew over two thousand years, and dates are often uncertain. The dates below are the approximate ranges commonly given by scholars.

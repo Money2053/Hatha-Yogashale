@@ -13,5 +13,5 @@ sequences: 'Each session runs with a timer, a bell and a short cue for every ste
 const p = pathways.find((x) => x.id === (c === 'mudra' || c === 'bandha' ? 'mudra-bandha' : c));
 ---
 <Base title={t(c)} description={t(c + '.about')}><Head title={t(c)} lead={intro[c]} crumbs={[['Yoga Practice', '/practice/']]} />
-<div class="wrap" style="padding-bottom:80px"><ul class="grid">{items.map((i) => <li><Card item={i} /></li>)}</ul></div>
+<div class="wrap" style="padding-bottom:72px"><h2 class="vh">{c === "sequences" ? "All sessions" : "All practices"}</h2><ul class="grid">{items.map((i) => <li><Card item={i} /></li>)}</ul></div>
 {p && <section class="band sand"><div class="wrap"><div class="shead"><h2>{p.title}</h2><p class="soft">{p.summary}</p></div><Thread path={p} /></div></section>}</Base>

@@ -1,4 +1,4 @@
 ---
 import voices from '../data/voices.json';
 ---
-<div class="vset"><label>Voice<select data-voice>{voices.map((v) => <option value={v.id}>{v.label}</option>)}<option value="device">My device’s own voice</option></select></label><label>Speaking pace<select data-rate><option value="0.78">Slow</option><option value="0.9">Calm</option><option value="1">Normal</option></select></label><button class="btn line" type="button" data-hear>Hear the voice</button><p class="small soft">The named voices are computer-generated.</p></div>
+<div class="vset"><label>Voice<select data-voice>{voices.map((v) => <option value={v.id}>{v.label}</option>)}<option value="device">My device’s own voice</option></select></label><label>Speaking pace<select data-rate><option value="0.78">Slow</option><option value="0.9">Calm</option><option value="1">Normal</option></select></label><label data-voll>Volume<input type="range" min="0.1" max="1" step="0.1" value="1" data-vol /></label><button class="btn line" type="button" data-hear>Hear the voice</button><p class="small soft">The named voices are computer-generated.</p></div>

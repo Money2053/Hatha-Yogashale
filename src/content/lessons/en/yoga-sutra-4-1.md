@@ -39,6 +39,9 @@ references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 quiz: sutras
 draft: false
+objectives:
+- Name five sources of attainments
+- Explain why powers are not the goal
 ---
 
 The third chapter lists many extraordinary attainments, *siddhis*. The fourth begins by naming five sources for them. Absorption is only one.

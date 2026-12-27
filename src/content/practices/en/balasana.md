@@ -61,6 +61,13 @@ guide:
   - Place your hands under your shoulders, and come up slowly.
   breaths: 8
   sides: false
+objectives:
+- Rest with full support
+- Feel the breath in the back of the ribs
+pronunciation: baa-LAA-sa-na
+phases:
+- 1
+- 2
 ---
 
 *Bāla* means child. Resting is a skill, and choosing to rest before you are exhausted is part of the discipline of practice.

@@ -66,6 +66,7 @@ collections:
     label: Photo
     widget: image
     required: false
+    hint: Add the creator, source and licence under Website settings, Photo licences. The site will not build without it.
   - name: video
     label: YouTube video ID
     widget: string
@@ -80,6 +81,31 @@ collections:
     required: false
   - name: position
     label: Starting position
+    widget: string
+    required: false
+  - name: pronunciation
+    label: Pronunciation
+    widget: string
+    required: false
+  - name: objectives
+    label: What you will learn
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: phases
+    label: Steps in preparation, then in execution (two numbers)
+    widget: list
+    required: false
+    field:
+      name: n
+      label: Number
+      widget: number
+      value_type: int
+  - name: diagram
+    label: Built-in diagram (breath, nostrils or foot)
     widget: string
     required: false
   - name: steps
@@ -359,6 +385,14 @@ collections:
       label: Note on the text
       widget: text
       required: false
+  - name: objectives
+    label: What you will learn
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
   - name: body
     label: Main text
     widget: markdown
@@ -375,6 +409,7 @@ collections:
     label: Photo
     widget: image
     required: false
+    hint: Add the creator, source and licence under Website settings, Photo licences. The site will not build without it.
   - name: video
     label: YouTube video ID
     widget: string
@@ -388,7 +423,7 @@ collections:
     widget: file
     required: false
   - name: diagram
-    label: Built-in diagram (breath or spine)
+    label: Built-in diagram (breath, spine, limbs, klesas, gunas, kosas, vayus, diet or timeline)
     widget: string
     required: false
   - name: practices
@@ -683,6 +718,7 @@ collections:
       label: Instructor photo
       widget: image
       required: false
+      hint: Add the creator, source and licence under Website settings, Photo licences. The site will not build without it.
     - name: businessName
       label: Business name
       widget: string
@@ -707,6 +743,30 @@ collections:
       label: Instagram
       widget: string
       required: false
+  - name: images
+    label: Photo licences
+    file: src/data/images.json
+    fields:
+    - name: images
+      label: Photos
+      widget: list
+      required: false
+      fields:
+      - name: file
+        label: File path, for example /media/tree.webp
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: creator
+        label: Creator
+        widget: string
+      - name: source
+        label: Source page link
+        widget: string
+      - name: licence
+        label: Licence
+        widget: string
   - name: events
     label: Events
     file: src/data/events.json

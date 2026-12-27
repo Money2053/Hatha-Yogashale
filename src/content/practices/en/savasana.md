@@ -74,6 +74,13 @@ guide:
   - Press yourself up slowly, and sit.
   breaths: 15
   sides: false
+objectives:
+- Rest while staying awake
+- Release the body one area at a time
+pronunciation: shuh-VAA-sa-na
+phases:
+- 1
+- 4
 ---
 
 *Śava* means corpse. The *Haṭha Pradīpikā* says that lying on the back like a corpse removes fatigue and rests the mind. Staying awake is the practice.

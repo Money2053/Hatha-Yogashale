@@ -63,6 +63,13 @@ guide:
   - Breathe out, and lower your spine slowly, from the top down. Rest your hips on the floor.
   breaths: 5
   sides: false
+objectives:
+- Lift by extending the hips
+- Keep the neck free and the feet parallel
+pronunciation: SAY-too bun-DHAA-sa-na
+phases:
+- 2
+- 3
 ---
 
 *Setu* means bridge or dam and *bandha* means binding. The feet and shoulders are the two banks, and the trunk is the span.

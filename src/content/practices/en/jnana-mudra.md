@@ -36,6 +36,10 @@ practices:
 references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+objectives:
+- Form the gesture with light contact
+- Know the two meanings of the word mudrā
+pronunciation: GYAA-na moo-DRAA
 ---
 
 *Jñāna* means knowledge. A common explanation is that the index finger stands for the individual self and the thumb for the universal, so the circle expresses their union. This is a symbolic, traditional reading.

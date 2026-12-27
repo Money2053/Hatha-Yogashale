@@ -20,6 +20,10 @@ references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 quiz: foundations
 draft: false
+objectives:
+- List the eight limbs in order
+- Explain the difference between outer and inner limbs
+diagram: limbs
 ---
 
 In the second chapter of the *Yoga Sūtras*, Patañjali lists eight limbs, *aṣṭāṅga* (2.29). The word is *aṅga*, a limb of one body, so they are usually read as parts that grow together rather than a ladder to be climbed once.

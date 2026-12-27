@@ -24,6 +24,10 @@ Content and presentation are separate: a new content file gets its page, cards, 
 - `draft: true` keeps an item off the site. The build stops if a published item links to a missing or draft one.
 - `scripts/check-sanskrit.mjs` compares Devanagari with IAST letter by letter. It finds typing errors, not wrong readings. Proofread against a printed edition.
 
+## Pictures
+
+Illustrations are drawn in code: postures from joint positions in `src/data/poses.json` (`src/lib/figure.js`), technique pictures and the hero in `src/lib/art.js`, diagrams in `src/components/Diagram.astro`, and movement steps, mistakes and muscle areas in `src/data/asana-visuals.json`. Photos go in `public/assets/yoga/` or `public/media/`, and each needs a licence record in `src/data/images.json`.
+
 ## Voice guidance
 
 Recorded voices are in `public/voice/<voice>/`, one MP3 per line, named by a code made from the words (`src/scripts/lines.js`). `src/data/voices.json` lists them. They were generated with Kokoro (Apache 2.0). A line without a recording, for example after a text was edited, is spoken by the visitor's device. `npm run voices` shows which lines lack a recording. To add a person's own voice, put the MP3s and an `index.json` in a new folder and add it to `voices.json`. Scripts live in each practice under `guide`. `{r}` and `{l}` become right and left and swap on the second side. Code: `src/scripts/voice.js`, `coach.js`, `player.js`.

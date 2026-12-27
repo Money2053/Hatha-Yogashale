@@ -33,6 +33,9 @@ practices:
 references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+objectives:
+- Use the gesture to open and close practice
+pronunciation: UN-ja-lee moo-DRAA
 ---
 
 *Añjali* refers to the hands placed together as an offering or salutation. It is used across South Asia in greeting and worship, and in classes it often opens or closes a session.

@@ -39,6 +39,10 @@ references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 draft: false
+objectives:
+- Lower the chin without strain
+- Understand its place in classical prāṇāyāma
+pronunciation: jaa-lun-DHA-ra BUN-dha
 ---
 
 In the *Haṭha Pradīpikā*, the throat is contracted and the chin placed firmly on the chest. It is said to hold back the nectar that drips from the head. Here it is taught as a shape on its own, without retention.

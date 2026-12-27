@@ -15,6 +15,9 @@ lessons:
 references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 draft: false
+objectives:
+- Name the ten principles
+- Try one in daily life
 ---
 
 The first two limbs concern how we live. Patañjali calls the yamas a great vow when they are practised without exception of birth, place, time or circumstance (2.31).

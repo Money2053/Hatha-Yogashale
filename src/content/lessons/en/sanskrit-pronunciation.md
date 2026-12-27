@@ -15,6 +15,9 @@ references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 quiz: sanskrit
 draft: false
+objectives:
+- Read the diacritics
+- Pronounce common posture names
 ---
 
 Sanskrit is written here in two ways: in Devanāgarī script and in IAST, the International Alphabet of Sanskrit Transliteration. In IAST every sound has one sign, so once you know the marks you can read any word.

@@ -56,6 +56,9 @@ references:
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
 quiz: hatha
 draft: false
+objectives:
+- Explain what mudrā means in this text
+- Read the subtle body as a traditional map
 ---
 
 The third chapter teaches ten mudrās. Three of them are the bandhas: Mūla, Uḍḍīyāna and Jālandhara. They are methods for the whole body and breath, not hand gestures.

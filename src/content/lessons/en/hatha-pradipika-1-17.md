@@ -54,6 +54,9 @@ references:
 - text: Swami Digambarji & Pt. Raghunathashastri Kokaje (eds.), Haṭhapradīpikā of Svātmārāma. Kaivalyadhama, Lonavla, 1970.
 quiz: hatha
 draft: false
+objectives:
+- Explain why the text starts with posture
+- Name its three results
 ---
 
 Patañjali lists āsana third, after the yamas and niyamas. Svātmārāma starts with it, because haṭha approaches the mind through the body.

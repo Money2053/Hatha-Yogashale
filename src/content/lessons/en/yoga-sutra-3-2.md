@@ -35,6 +35,9 @@ references:
 - text: Edwin F. Bryant, The Yoga Sūtras of Patañjali. North Point Press, 2009.
 quiz: sutras
 draft: false
+objectives:
+- Tell concentration from meditation
+- Describe the three inner limbs
 ---
 
 “There” points back to the previous sutra, where *dhāraṇā*, concentration, is binding the mind to one place (3.1). When that contact becomes continuous, it is *dhyāna*.
