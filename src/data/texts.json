@@ -2,7 +2,7 @@
  "yoga-sutras": {
   "unit": "Pāda",
   "verse": "sutras",
-  "note": "Editions count either 195 or 196 sutras. The difference lies in the third pāda, where some editions include one additional sutra. This site follows the 196-sutra count.",
+  "note": "Editions count either 195 or 196 sutras. The difference is one sutra in the third pāda, marked 3.21a here.",
   "chapters": [
    {
     "n": 1,
@@ -37,34 +37,34 @@
  "hatha-pradipika": {
   "unit": "Upadeśa",
   "verse": "verses",
-  "note": "Verse counts and numbers vary slightly between editions, so they are not listed here.",
+  "note": "Verse counts and numbers vary between editions. This text has 392 verses.",
   "chapters": [
    {
     "n": 1,
     "sanskrit": "Prathamopadeśaḥ",
     "title": "Āsana",
-    "verses": null,
+    "verses": 70,
     "summary": "Place and conditions for practice, conduct, postures and measured diet."
    },
    {
     "n": 2,
     "sanskrit": "Dvitīyopadeśaḥ",
     "title": "Prāṇāyāma",
-    "verses": null,
+    "verses": 78,
     "summary": "Purifying the channels, the six cleansing acts and the eight kumbhakas."
    },
    {
     "n": 3,
     "sanskrit": "Tṛtīyopadeśaḥ",
     "title": "Mudrā",
-    "verses": null,
+    "verses": 130,
     "summary": "Ten mudrās, including the three bandhas, and the awakening of Kuṇḍalinī."
    },
    {
     "n": 4,
     "sanskrit": "Caturthopadeśaḥ",
     "title": "Samādhi",
-    "verses": null,
+    "verses": 114,
     "summary": "Absorption, the dissolving of the mind and attention to inner sound."
    }
   ]
