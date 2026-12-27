@@ -2,7 +2,7 @@
 title: The purpose of mudrā
 subject: hatha-pradipika
 type: verse
-order: 12
+order: 3.002
 level: intermediate
 minutes: 6
 summary: What the third chapter means by mudrā and bandha.
@@ -54,7 +54,7 @@ lessons:
 references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
-quiz: hatha
+quiz: hp-chapter-3
 draft: false
 objectives:
 - Explain what mudrā means in this text

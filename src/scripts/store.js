@@ -1,6 +1,6 @@
 // On-device learning record. No account, no server: it stays in this browser.
 const KEY = 'hys-learning-v1';
-const blank = { done: {}, saved: {}, enrolled: {}, quiz: {}, sessions: [] };
+const blank = { done: {}, saved: {}, enrolled: {}, quiz: {}, sessions: [], open: {}, cert: {} };
 let mem = { ...blank };
 export function read() { try { return { ...blank, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return mem; } }
 export function write(fn) { const s = read(); fn(s); mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} return s; }

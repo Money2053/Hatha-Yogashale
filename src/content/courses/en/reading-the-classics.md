@@ -27,8 +27,14 @@ modules:
     ref: yoga-sutra-1-2
   - kind: lesson
     ref: yoga-sutra-1-12
+  - kind: lesson
+    ref: yoga-sutra-1-3
+  - kind: lesson
+    ref: yoga-sutra-1-14
   - kind: practice
     ref: breath-awareness
+  - kind: quiz
+    ref: classics-module-2
 - title: 'Patañjali: the path'
   items:
   - kind: lesson
@@ -39,6 +45,10 @@ modules:
     ref: yoga-sutra-3-2
   - kind: lesson
     ref: yoga-sutra-4-1
+  - kind: lesson
+    ref: yoga-sutra-3-1
+  - kind: lesson
+    ref: yoga-sutra-3-33
   - kind: quiz
     ref: sutras
 - title: 'The Gītā: yoga in action'
@@ -65,6 +75,7 @@ reflection:
 - Which verse would you like to know by heart?
 - Where did a translation surprise you?
 - What changes when you read a verse in its chapter?
+final: classics-final
 ---
 
 A study course in classical philosophy. You will meet the script, the transliteration and the meaning of every word, and then test each idea in practice.

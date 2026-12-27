@@ -35,6 +35,8 @@ modules:
     ref: tadasana
   - kind: practice
     ref: vrksasana
+  - kind: quiz
+    ref: anatomy-module-1
 - title: Breath and blood
   items:
   - kind: lesson
@@ -45,6 +47,8 @@ modules:
     ref: heart-and-circulation
   - kind: practice
     ref: diaphragmatic-breathing
+  - kind: quiz
+    ref: anatomy-module-2
 - title: Regulation
   items:
   - kind: lesson
@@ -55,6 +59,8 @@ modules:
     ref: digestion
   - kind: practice
     ref: marjaryasana
+  - kind: quiz
+    ref: anatomy-module-3
 - title: Stress, rest and assessment
   items:
   - kind: lesson
@@ -70,6 +76,7 @@ modules:
   - kind: quiz
     ref: body-systems
 draft: false
+final: anatomy-final
 ---
 
 This course follows the body system by system. It is general education. It does not train you to diagnose or treat.

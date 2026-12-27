@@ -21,6 +21,7 @@ references:
 draft: false
 quiz: body-systems
 practical: Do Warrior II with a short stance and then a longer one. Name what changed in balance and in effort.
+diagram: levers
 ---
 
 Biomechanics looks at the forces on the body. A few simple ideas explain most adjustments in practice.

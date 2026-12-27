@@ -2,7 +2,7 @@
 title: Sāṅkhya and the nature of the self
 subject: bhagavad-gita
 type: article
-order: 10
+order: 110
 level: intermediate
 minutes: 7
 summary: The self that is not born, the field and its knower.

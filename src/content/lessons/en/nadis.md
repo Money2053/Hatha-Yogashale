@@ -2,7 +2,7 @@
 title: 'Nāḍīs: the channels'
 subject: hatha-pradipika
 type: article
-order: 8
+order: 108
 level: intermediate
 minutes: 6
 summary: Iḍā, piṅgalā and suṣumṇā in the haṭha texts.

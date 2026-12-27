@@ -2,7 +2,7 @@
 title: 'Bhakti yoga: the way of devotion'
 subject: bhagavad-gita
 type: article
-order: 13
+order: 113
 level: beginner
 minutes: 6
 summary: Devotion offered in simple things.

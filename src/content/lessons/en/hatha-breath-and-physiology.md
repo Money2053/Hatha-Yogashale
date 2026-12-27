@@ -2,7 +2,7 @@
 title: The Pradīpikā on breath, beside physiology
 subject: hatha-pradipika
 type: article
-order: 9
+order: 109
 level: intermediate
 minutes: 7
 summary: What chapter 2 says about prāṇāyāma, and what modern physiology can and cannot add.

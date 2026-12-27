@@ -22,28 +22,44 @@ modules:
     ref: paschimottanasana
   - kind: lesson
     ref: classical-texts-map
+  - kind: lesson
+    ref: hatha-pradipika-1-15
+  - kind: quiz
+    ref: hp-chapter-1
 - title: Prāṇāyāma
   items:
   - kind: lesson
     ref: nadis
   - kind: lesson
     ref: hatha-pradipika-2-2
+  - kind: lesson
+    ref: hatha-pradipika-2-15
   - kind: practice
     ref: nadi-shodhana
+  - kind: quiz
+    ref: hp-chapter-2
 - title: Mudrā and bandha
   items:
   - kind: lesson
     ref: hatha-pradipika-3-2
+  - kind: lesson
+    ref: hatha-pradipika-3-1
   - kind: practice
     ref: mula-bandha
   - kind: practice
     ref: jalandhara-bandha
   - kind: practice
     ref: uddiyana-bandha
+  - kind: quiz
+    ref: hp-chapter-3
 - title: Samādhi
   items:
   - kind: lesson
     ref: hatha-pradipika-4-29
+  - kind: lesson
+    ref: hatha-pradipika-4-5
+  - kind: lesson
+    ref: hatha-pradipika-4-66
   - kind: practice
     ref: bhramari
   - kind: practice
@@ -52,6 +68,8 @@ modules:
     ref: full-60
   - kind: quiz
     ref: hatha
+  - kind: quiz
+    ref: hp-chapter-4
 draft: false
 audience:
 - Students who already practise prāṇāyāma without retention
@@ -64,6 +82,7 @@ reflection:
 - What does the text ask of a student before practice begins?
 - Which claims in the text would you call praise rather than fact?
 - Where do Svātmārāma and Patañjali differ?
+final: pradipika-final
 ---
 
 For students who want to know what the best-known haṭha text says, what it asks of the reader, and which of its practices need a teacher.

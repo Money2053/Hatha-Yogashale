@@ -21,6 +21,7 @@ references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
 quiz: body-systems
+diagram: digestive
 ---
 
 Food passes from the mouth through the oesophagus to the stomach. Most nutrients are absorbed in the small intestine. Water is taken up in the large intestine. The liver and pancreas supply fluids and enzymes that make this possible.

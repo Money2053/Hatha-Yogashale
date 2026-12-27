@@ -24,6 +24,7 @@ references:
 draft: false
 quiz: body-systems
 practical: After your next session, lie still for five minutes. Note your breath before and after. Write one sentence without judging it.
+diagram: stress
 ---
 
 Stress is the body’s response to a demand. The heart beats faster, muscles tense and energy is released. For a short time this is useful. Problems tend to come when there is no recovery.

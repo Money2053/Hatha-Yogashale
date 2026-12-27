@@ -25,6 +25,7 @@ references:
 draft: false
 quiz: body-systems
 practical: Hold a standing posture at about two thirds of your full range. Notice which muscles work to keep you there.
+diagram: joint
 ---
 
 The adult skeleton has about 206 bones. They meet at joints. Muscles pull on bones through tendons, and ligaments join bone to bone and limit how far a joint can go.

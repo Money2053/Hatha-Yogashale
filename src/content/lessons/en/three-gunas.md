@@ -2,7 +2,7 @@
 title: The three guṇas
 subject: bhagavad-gita
 type: article
-order: 5
+order: 105
 level: beginner
 minutes: 6
 summary: 'Sattva, rajas and tamas: the strands of nature in Sāṅkhya, Yoga and the Gītā.'

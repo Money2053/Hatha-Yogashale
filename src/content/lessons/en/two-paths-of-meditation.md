@@ -2,7 +2,7 @@
 title: Meditation in Patañjali and in the Gītā
 subject: yoga-sutras
 type: article
-order: 8
+order: 108
 level: intermediate
 minutes: 7
 summary: 'Dhyāna in two texts: what they share and where they part.'

@@ -2,7 +2,7 @@
 title: From breath to sound
 subject: hatha-pradipika
 type: verse
-order: 13
+order: 4.029
 level: advanced
 minutes: 6
 summary: A chain that leads from the senses to silence.
@@ -50,7 +50,7 @@ lessons:
 references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: James Mallinson & Mark Singleton, Roots of Yoga. Penguin Classics, 2017.
-quiz: hatha
+quiz: hp-chapter-4
 draft: false
 objectives:
 - Follow the chain from senses to sound

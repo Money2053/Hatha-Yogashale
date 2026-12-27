@@ -2,7 +2,7 @@
 title: 'Karma yoga: the way of action'
 subject: bhagavad-gita
 type: article
-order: 11
+order: 111
 level: beginner
 minutes: 6
 summary: Acting fully without clinging to the result.

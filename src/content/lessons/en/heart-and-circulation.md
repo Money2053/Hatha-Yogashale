@@ -21,6 +21,7 @@ references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
 quiz: body-systems
+diagram: circulation
 ---
 
 The heart pumps blood through two circuits: one through the lungs and one through the rest of the body. Veins bring blood back, helped by valves, by breathing and by the muscles of the legs.

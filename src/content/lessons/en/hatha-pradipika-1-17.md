@@ -2,7 +2,7 @@
 title: Why āsana comes first
 subject: hatha-pradipika
 type: verse
-order: 10
+order: 1.017
 level: beginner
 minutes: 6
 summary: Svātmārāma’s reason for beginning with the body.
@@ -52,7 +52,7 @@ lessons:
 references:
 - text: Brian Dana Akers (trans.), The Hatha Yoga Pradipika. YogaVidya.com, 2002.
 - text: Swami Digambarji & Pt. Raghunathashastri Kokaje (eds.), Haṭhapradīpikā of Svātmārāma. Kaivalyadhama, Lonavla, 1970.
-quiz: hatha
+quiz: hp-chapter-1
 draft: false
 objectives:
 - Explain why the text starts with posture

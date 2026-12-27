@@ -23,6 +23,7 @@ references:
   url: https://doi.org/10.1183/20734735.009817
 draft: false
 quiz: body-systems
+diagram: nerves
 ---
 
 The brain and spinal cord form the central nervous system. Nerves connect them with the rest of the body. Some nerves carry signals in, from skin, muscles and organs. Others carry signals out.

@@ -2,7 +2,7 @@
 title: 'Dharma: what is right to do'
 subject: bhagavad-gita
 type: article
-order: 15
+order: 115
 level: intermediate
 minutes: 7
 summary: A key word with many meanings, and a difficult part of the text.

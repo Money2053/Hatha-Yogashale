@@ -56,6 +56,7 @@ modifications:
 - Practise on hands and knees.
 - Leave it out if any precaution applies to you. Nothing essential is lost.
 quiz: hatha
+diagram: canister
 ---
 
 *Uḍḍīyāna* means flying up. The text explains that by it the bound *prāṇa* flies up into the central channel. Mechanically, the ribs expand against a closed airway after a full exhalation, and the abdomen is drawn inward.

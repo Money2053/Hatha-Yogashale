@@ -8,5 +8,6 @@ const groups = [['Study the theory', les], ['Practise it', pra], ['Guided sessio
 ---
 <aside class="side" aria-label="Related learning">
   <div class="row"><button class="btn" data-toggle="done" data-key={item.key} data-off={mark} data-on={on} aria-pressed="false">{mark}</button><button class="btn line" data-toggle="saved" data-key={item.key} data-off="Save" data-on="Saved" aria-pressed="false">Save</button></div>
+  <p class="small" style="margin:0"><a href={`/library/?topic=${encodeURIComponent(item.topic)}`}>All material on {item.topic}</a></p>
   {groups.map(([h, l]: any) => <div><h2>{h}</h2><ul>{l.map((i: any) => <li><a href={i.url}>{i.title}</a><small>{i.sub || i.format}</small></li>)}</ul></div>)}
 </aside>

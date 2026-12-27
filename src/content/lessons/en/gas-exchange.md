@@ -23,7 +23,7 @@ references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
 quiz: body-systems
-diagram: breath
+diagram: gas
 ---
 
 Air passes through the nose or mouth, the throat and the windpipe into two main airways, one for each lung. These divide again and again and end in tiny air sacs, the *alveoli*.

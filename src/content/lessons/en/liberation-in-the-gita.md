@@ -2,7 +2,7 @@
 title: Liberation in the Gītā
 subject: bhagavad-gita
 type: article
-order: 16
+order: 116
 level: intermediate
 minutes: 6
 summary: Mokṣa, brahmanirvāṇa and life after insight.

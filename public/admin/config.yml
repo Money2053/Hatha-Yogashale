@@ -48,7 +48,7 @@ collections:
   - name: order
     label: Order in lists
     widget: number
-    value_type: int
+    value_type: float
     required: false
   - name: minutes
     label: Minutes
@@ -340,7 +340,7 @@ collections:
   - name: order
     label: Order in lists
     widget: number
-    value_type: int
+    value_type: float
     required: false
   - name: minutes
     label: Reading minutes
@@ -372,6 +372,28 @@ collections:
     - name: pronunciation
       label: Pronunciation
       widget: text
+      required: false
+    - name: commentary
+      label: Traditional commentary (quote exactly)
+      widget: object
+      required: false
+      collapsed: true
+      fields:
+      - name: author
+        label: Author
+        widget: string
+      - name: work
+        label: Work and verse
+        widget: string
+      - name: iast
+        label: Quotation, IAST
+        widget: text
+      - name: devanagari
+        label: Quotation, Devanagari
+        widget: text
+      - name: summary
+        label: Our summary
+        widget: text
     - name: words
       label: Word by word
       widget: list
@@ -427,7 +449,7 @@ collections:
     widget: file
     required: false
   - name: diagram
-    label: Built-in diagram (breath, spine, limbs, klesas, gunas, kosas, vayus, diet or timeline)
+    label: Built-in diagram (breath, spine, limbs, klesas, gunas, kosas, vayus, diet, timeline, gas, nerves, circulation, digestive, glands, stress, levers, joint or canister)
     widget: string
     required: false
   - name: practices
@@ -583,6 +605,10 @@ collections:
     widget: number
     value_type: int
     default: 0
+  - name: final
+    label: Final assessment (file name of the quiz)
+    widget: string
+    required: false
   - name: objectives
     label: Learning objectives
     widget: list
@@ -685,6 +711,15 @@ collections:
     - beginner
     - intermediate
     - advanced
+  - name: kind
+    label: Kind
+    widget: select
+    options:
+    - quiz
+    - chapter
+    - module
+    - final
+    default: quiz
   - name: draft
     label: Draft (not shown on the website)
     widget: boolean

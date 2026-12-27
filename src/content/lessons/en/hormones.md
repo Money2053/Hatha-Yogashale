@@ -21,6 +21,7 @@ references:
 - text: Leslie Kaminoff & Amy Matthews, Yoga Anatomy. Human Kinetics.
 draft: false
 quiz: body-systems
+diagram: glands
 ---
 
 Hormones are chemical messengers. Glands release them into the blood, and they act on organs that have matching receptors. The main glands include the pituitary, thyroid, adrenals and pancreas, and the ovaries or testes.

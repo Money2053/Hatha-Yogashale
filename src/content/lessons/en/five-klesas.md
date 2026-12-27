@@ -2,7 +2,7 @@
 title: The five kleśas
 subject: yoga-sutras
 type: article
-order: 4
+order: 104
 level: intermediate
 minutes: 6
 summary: What troubles the mind, according to Patañjali.

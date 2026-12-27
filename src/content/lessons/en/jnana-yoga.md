@@ -2,7 +2,7 @@
 title: 'Jñāna yoga: the way of knowledge'
 subject: bhagavad-gita
 type: article
-order: 12
+order: 112
 level: intermediate
 minutes: 6
 summary: Knowledge that frees, and how it is prepared.

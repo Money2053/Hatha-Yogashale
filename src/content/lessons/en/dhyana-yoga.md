@@ -2,7 +2,7 @@
 title: 'Dhyāna yoga: meditation in chapter 6'
 subject: bhagavad-gita
 type: article
-order: 14
+order: 114
 level: beginner
 minutes: 6
 summary: Kṛṣṇa’s practical instructions for sitting.

@@ -59,3 +59,11 @@ Sources:
 - ISKCON’s “Bhagavad-gītā As It Is” and other modern translations are under copyright. Do not copy them here without written permission.
 
 **Never change a verse silently.** The Sanskrit and the translations stay as the sources give them. Possible slips are stored in `slip` as [language, reading, proposal], shown beside the verse and listed at `/knowledge/text-sources/`. Change a verse only after a check against a printed edition, and record which one. Our own words belong only in `mean`, shown as “Additional explanation”.
+
+## Learning, assessments and certificates
+- **Record:** `src/scripts/store.js` keeps everything in the browser (localStorage). Nothing is sent. `open` holds the time a lesson, practice or quiz was last opened, `done` what is completed or passed, `cert` the certificates issued.
+- **Dashboard:** `/my-learning/` (`src/scripts/me.js`) uses only that record. It never estimates.
+- **Assessments:** quizzes have `kind`: `quiz`, `chapter`, `module` or `final`. 80 percent is needed to pass (`passMark`). Answer order is shuffled.
+- **Courses:** `final` names the final assessment. A certificate opens only when the student is enrolled, every part is completed and every assessment passed (`standing` in `src/scripts/course.js`).
+- **Certificate:** it states that identity and practice are not checked and that it is not a qualification. Anyone can edit their own browser data, so do not treat it as proof. Verified certificates need accounts.
+- **Chapter guides:** `src/data/guides.json`. **Commentary quotations:** `verse.commentary` in a lesson. Quote exactly and keep the summary separate.

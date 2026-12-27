@@ -2,7 +2,7 @@
 title: Patañjali’s eight limbs and haṭha yoga
 subject: yoga-sutras
 type: article
-order: 9
+order: 109
 level: intermediate
 minutes: 7
 summary: How two systems overlap, and why they are not one.

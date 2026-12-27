@@ -29,8 +29,14 @@ modules:
     ref: dharma
   - kind: lesson
     ref: sankhya-and-the-self
+  - kind: lesson
+    ref: gita-1-47
+  - kind: lesson
+    ref: gita-2-20
   - kind: practice
     ref: body-scan
+  - kind: quiz
+    ref: paths-module-1
 - title: Action
   items:
   - kind: lesson
@@ -39,8 +45,12 @@ modules:
     ref: gita-2-47
   - kind: lesson
     ref: gita-2-48
+  - kind: lesson
+    ref: gita-3-19
   - kind: practice
     ref: virabhadrasana-2
+  - kind: quiz
+    ref: paths-module-2
 - title: Meditation
   items:
   - kind: lesson
@@ -53,20 +63,36 @@ modules:
     ref: breath-awareness
   - kind: lesson
     ref: two-paths-of-meditation
+  - kind: lesson
+    ref: gita-6-26
+  - kind: quiz
+    ref: paths-module-3
 - title: Knowledge and devotion
   items:
   - kind: lesson
     ref: jnana-yoga
   - kind: lesson
     ref: bhakti-yoga
+  - kind: lesson
+    ref: gita-4-34
+  - kind: lesson
+    ref: gita-9-26
+  - kind: lesson
+    ref: gita-12-13
   - kind: practice
     ref: anjali-mudra
+  - kind: quiz
+    ref: paths-module-4
 - title: Guṇas, freedom and assessment
   items:
   - kind: lesson
     ref: three-gunas
   - kind: lesson
     ref: liberation-in-the-gita
+  - kind: lesson
+    ref: gita-14-26
+  - kind: lesson
+    ref: gita-18-66
   - kind: sequence
     ref: grounding-20
   - kind: quiz
@@ -74,6 +100,7 @@ modules:
   - kind: quiz
     ref: gita-themes
 draft: false
+final: paths-final
 ---
 
 A thematic course. The full Sanskrit text of all 18 chapters is open beside it, so you can always check a statement against the verse.

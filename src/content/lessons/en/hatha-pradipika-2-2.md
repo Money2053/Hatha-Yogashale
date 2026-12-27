@@ -2,7 +2,7 @@
 title: Breath and mind move together
 subject: hatha-pradipika
 type: verse
-order: 11
+order: 2.002
 level: beginner
 minutes: 6
 summary: The central idea behind haṭha breathing practice.
@@ -58,7 +58,7 @@ references:
 - text: Swami Digambarji & Pt. Raghunathashastri Kokaje (eds.), Haṭhapradīpikā of Svātmārāma. Kaivalyadhama, Lonavla, 1970.
 - text: Russo MA, Santarelli DM, O’Rourke D. The physiological effects of slow breathing in the healthy human. Breathe. 2017;13(4):298–309. Retrieved via PubMed.
   url: https://doi.org/10.1183/20734735.009817
-quiz: pranayama
+quiz: hp-chapter-2
 draft: false
 objectives:
 - Explain the link between breath and mind

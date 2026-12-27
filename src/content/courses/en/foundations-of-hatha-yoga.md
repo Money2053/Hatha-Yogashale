@@ -23,6 +23,8 @@ modules:
     ref: tadasana
   - kind: practice
     ref: sukhasana
+  - kind: quiz
+    ref: foundations-module-1
 - title: Steady and comfortable
   items:
   - kind: lesson
@@ -37,6 +39,8 @@ modules:
     ref: bhujangasana
   - kind: sequence
     ref: morning-10
+  - kind: quiz
+    ref: foundations-module-2
 - title: The breath
   items:
   - kind: lesson
@@ -47,6 +51,8 @@ modules:
     ref: vrksasana
   - kind: practice
     ref: setu-bandha
+  - kind: quiz
+    ref: foundations-module-3
 - title: A practice of your own
   items:
   - kind: lesson
@@ -69,6 +75,7 @@ reflection:
 - Which of the three definitions of yoga speaks to you, and why?
 - In which posture did you find steadiness without strain?
 - What will you change in your practice after this course?
+final: foundations-final
 ---
 
 A first course for people new to yoga, and for experienced students who never learned the background. Each module pairs a lesson with something to practise.

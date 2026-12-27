@@ -2,7 +2,7 @@
 title: Prāṇa and the five vāyus
 subject: hatha-pradipika
 type: article
-order: 7
+order: 107
 level: intermediate
 minutes: 7
 summary: How the texts divide the vital air, and how that differs from breathing.
