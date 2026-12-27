@@ -4,3 +4,4 @@ dist/
 .wrangler/
 public/admin/sveltia-cms.js
 preview/
+public/photos/

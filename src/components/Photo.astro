@@ -1,0 +1,4 @@
+---
+const { p, sizes = '(max-width: 700px) 100vw, 800px', eager = false, decorative = false } = Astro.props;
+---
+<img src={p.file} srcset={`${p.small} 700w, ${p.file} 1400w`} sizes={sizes} alt={decorative ? '' : p.alt} style={`object-position:${p.position}`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" width="1400" height="934" />
