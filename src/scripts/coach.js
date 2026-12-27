@@ -1,9 +1,9 @@
 // The spoken coach on a single practice page.
-import { say, hush, swap, settings, heard } from './voice.js'; import { bell, wake, write } from './store.js';
+import { say, hush, swap, settings, heard, unlock, prepare } from './voice.js'; import { bell, wake, write } from './store.js';
 const el = document.getElementById('coach');
 if (el) {
   const g = JSON.parse(el.dataset.guide), name = el.dataset.name, $ = (q) => el.querySelector(q), go = $('#cgo'), line = $('.line'), sub = $('.phase'), bar = $('.bar i'), breaths = $('#cbr');
-  let plan = [], at = 0, run = 0, on = false, release; settings(el);
+  let plan = [], at = 0, run = 0, on = false, release; settings(el, () => on);
   function build() {
     const n = +breaths.value, p = [{ say: `${name}. ${g.care} Move slowly, and stop if anything hurts.`, wait: 2, phase: 'Before you begin' }];
     for (const second of g.sides ? [false, true] : [false]) {
@@ -34,7 +34,7 @@ if (el) {
     bar.style.width = '100%'; write((s) => { s.done[el.dataset.key] = Date.now(); }); const m = document.querySelector('[data-toggle=done]'); if (m) { m.setAttribute('aria-pressed', 'true'); m.textContent = m.dataset.on; } at = 0; stop('Start again');
   }
   function stop(label) { on = false; run++; hush(); release?.(); go.textContent = label; breaths.disabled = at > 0; }
-  function start() { if (at === 0) plan = build(); on = true; release = wake(); go.textContent = 'Pause'; breaths.disabled = true; $('.ctl').hidden = false; play(); }
+  function start() { unlock(); if (at === 0) { plan = build(); prepare(plan.map((s) => s.say).filter(Boolean)); } on = true; release = wake(); go.textContent = 'Pause'; breaths.disabled = true; $('.ctl').hidden = false; play(); }
   const jump = (n) => { at = Math.max(0, Math.min(plan.length - 1, n)); hush(); if (on) play(); else { line.textContent = plan[at].say || line.textContent; sub.textContent = plan[at].phase; } };
   const next = () => { let k = at + 1; while (k < plan.length - 1 && !plan[k].say) k++; return k; }, prev = () => { let k = at; while (k > 0 && !plan[k].say) k--; return k; };
   go.addEventListener('click', () => (on ? stop('Continue') : start())); $('#crep').addEventListener('click', () => jump(prev())); $('#cskip').addEventListener('click', () => jump(next()));

@@ -26,7 +26,7 @@ Content and presentation are separate: a new content file gets its page, cards, 
 
 ## Voice guidance
 
-Spoken by the visitor's own device (Web Speech API), so there are no audio files and no cost. Scripts live in each practice under `guide`. `{r}` and `{l}` become right and left and swap on the second side. Code: `src/scripts/voice.js`, `coach.js`, `player.js`.
+Recorded voices are in `public/voice/<voice>/`, one MP3 per line, named by a code made from the words (`src/scripts/lines.js`). `src/data/voices.json` lists them. They were generated with Kokoro (Apache 2.0). A line without a recording, for example after a text was edited, is spoken by the visitor's device. `npm run voices` shows which lines lack a recording. To add a person's own voice, put the MP3s and an `index.json` in a new folder and add it to `voices.json`. Scripts live in each practice under `guide`. `{r}` and `{l}` become right and left and swap on the second side. Code: `src/scripts/voice.js`, `coach.js`, `player.js`.
 
 ## Going live
 

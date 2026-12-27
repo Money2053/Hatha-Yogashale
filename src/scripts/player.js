@@ -1,9 +1,9 @@
 // Guided session: figure, clock, bell and spoken instructions.
-import { bell, wake, write, today } from './store.js'; import { say, hush, swap, settings } from './voice.js';
+import { bell, wake, write, today } from './store.js'; import { say, hush, swap, settings, unlock, prepare } from './voice.js';
 const P = document.getElementById('player'), $ = (q) => P.querySelector(q), btns = [...P.querySelectorAll('ol button')], play = $('#play'), mode = $('#mode'), sr = $('.sr');
 const total = btns.reduce((a, b) => a + +b.dataset.s, 0), f = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`, MK = 'hys-guidance-v1';
 let i = 0, left = +btns[0].dataset.s, line = 0, phase = 'setup', on = false, run = 0, release;
-settings(P); try { mode.value = localStorage.getItem(MK) || 'full'; if (!mode.value) mode.value = 'full'; } catch {}
+settings(P, () => on); try { mode.value = localStorage.getItem(MK) || 'full'; if (!mode.value) mode.value = 'full'; } catch {}
 const parse = (s) => (s ? JSON.parse(s) : null), second = () => /second side/.test(btns[i].dataset.l);
 const sleep = (s, id) => new Promise((r) => { const end = Date.now() + s * 1000; const t = setInterval(() => { if (id !== run || Date.now() >= end) { clearInterval(t); r(); } }, 100); });
 function bar() { $('.bar i').style.width = ((btns.slice(0, i).reduce((a, b) => a + +b.dataset.s, 0) + (+btns[i].dataset.s - left)) / total) * 100 + '%'; $('.time').textContent = f(left); }
@@ -33,13 +33,15 @@ async function go() {
     }
     hush(); if (full && g) for (; line < g.exit.length; line++) { if (!(await talk(swap(g.exit[line], second()), id))) return; await sleep(3, id); if (id !== run) return; }
     if (i === btns.length - 1) return finish(id);
-    set(i + 1); paint();
+    set(i + 1); paint(); ahead();
   }
 }
+/** Loads the recordings for this step and the next. */
+function ahead() { if (mode.value === 'off') return; const t = []; for (const b of btns.slice(i, i + 2)) { const g = parse(b.dataset.g), two = /second side/.test(b.dataset.l); if (mode.value === 'full' && g) t.push(`${b.dataset.l}. ${two ? '' : g.care}`, ...[...g.setup.map((x) => x.say), ...g.cues, ...g.exit].map((x) => swap(x, two))); else t.push(`${b.dataset.l}. ${b.dataset.cue}`); if (mode.value === 'full') (parse(b.dataset.loop) ?? []).forEach((l) => t.push(l.label + '.')); } prepare(t); }
 function set(k) { i = Math.max(0, Math.min(btns.length - 1, k)); left = +btns[i].dataset.s; line = 0; phase = 'setup'; }
 async function finish() { bell(true); pause(); play.textContent = 'Start again'; sr.classList.remove('vh'); sr.textContent = 'Session complete. It has been added to My learning.'; write((s) => { s.done[P.dataset.key] = Date.now(); s.sessions.push({ d: today(), m: +P.dataset.min, k: P.dataset.key }); }); set(0); if (mode.value !== 'off') setTimeout(() => { if (!on) say('Your session is complete. Take your time before you move on.'); }, 1500); }
 function pause() { on = false; run++; hush(); release?.(); play.textContent = 'Continue'; }
-play.addEventListener('click', () => { if (on) return pause(); on = true; release = wake(); play.textContent = 'Pause'; sr.classList.add('vh'); go(); });
-const jump = (k) => { hush(); set(k); on ? go() : paint(); };
+play.addEventListener('click', () => { if (on) return pause(); unlock(); on = true; ahead(); release = wake(); play.textContent = 'Pause'; sr.classList.add('vh'); go(); });
+const jump = (k) => { hush(); set(k); if (on) { ahead(); go(); } else paint(); };
 $('#next').addEventListener('click', () => jump(i + 1)); $('#prev').addEventListener('click', () => jump(i - 1)); btns.forEach((b, k) => b.addEventListener('click', () => jump(k)));
 mode.addEventListener('change', () => { try { localStorage.setItem(MK, mode.value); } catch {} if (mode.value === 'off') hush(); }); addEventListener('pagehide', hush);

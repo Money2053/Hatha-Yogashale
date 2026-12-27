@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "prebuild": "node scripts/check-sanskrit.mjs && node scripts/copy-editor.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "voices": "node scripts/voice-lines.mjs"
   },
   "repository": {
     "type": "git",

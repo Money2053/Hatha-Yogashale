@@ -1,1 +1,4 @@
-<details class="vset"><summary>Voice settings</summary><div class="row" style="align-items:end;margin-top:10px"><label>Voice<select data-voice></select></label><label>Speaking pace<select data-rate><option value="0.78">Slow</option><option value="0.9">Calm</option><option value="1">Normal</option></select></label></div><p class="small soft" style="margin:12px 0 0">The voice comes from your own phone or computer, so it sounds different on each device. Some devices need an internet connection for it.</p></details>
+---
+import voices from '../data/voices.json';
+---
+<div class="vset"><label>Voice<select data-voice>{voices.map((v) => <option value={v.id}>{v.label}</option>)}<option value="device">My device’s own voice</option></select></label><label>Speaking pace<select data-rate><option value="0.78">Slow</option><option value="0.9">Calm</option><option value="1">Normal</option></select></label><button class="btn line" type="button" data-hear>Hear the voice</button><p class="small soft">The named voices are computer-generated.</p></div>
