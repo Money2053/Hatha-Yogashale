@@ -45,3 +45,4 @@ English is at the root. Swedish (`/sv/`) and Kannada (`/kn/`) are reserved in `a
 ## Later phases
 
 Student accounts replace `src/scripts/store.js`, the one place that reads and writes progress. Payments come after that.
+
