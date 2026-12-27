@@ -1,4 +1,4 @@
-# Hatha Yoga Shala
+# Hatha Yogashale
 
 Online school of haṭha yoga. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
 
