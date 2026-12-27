@@ -43,6 +43,16 @@ objectives:
 - Lower the chin without strain
 - Understand its place in classical prāṇāyāma
 pronunciation: jaa-lun-DHA-ra BUN-dha
+anatomy: The neck bends forward and lengthens at the back while the breastbone lifts. The large vessels and nerves of the neck are close by, so the movement is light and never forced.
+alignment:
+- Lift the breastbone to meet the chin
+- Keep the shoulders down and wide
+- Lengthen the back of the neck before the chin lowers
+modifications:
+- Lower the chin only as far as is comfortable. It does not have to touch the chest.
+- Use a small rolled cloth between chin and chest.
+- Leave it out if you have neck pain.
+quiz: hatha
 ---
 
 In the *Haṭha Pradīpikā*, the throat is contracted and the chin placed firmly on the chest. It is said to hold back the nectar that drips from the head. Here it is taught as a shape on its own, without retention.

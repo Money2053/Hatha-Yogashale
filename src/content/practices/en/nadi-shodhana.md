@@ -68,6 +68,7 @@ objectives:
 - Know why retention is left out here
 pronunciation: NAA-dee SHOH-dha-na
 diagram: nostrils
+anatomy: Air passes through one nostril at a time, which adds resistance and slows the breath. One side is often more open than the other, and this changes during the day. It has not been shown that one nostril controls one side of the brain.
 ---
 
 *Nāḍī* means channel and *śodhana* means purification. In the second chapter of the *Haṭha Pradīpikā*, the yogin breathes in through one side and out through the other to purify the channels before going further.

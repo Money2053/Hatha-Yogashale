@@ -69,6 +69,12 @@ guide:
 objectives:
 - Move attention through the body in order
 - Relate the practice to pratyāhāra
+anatomy: Attention moves through signals from skin, muscles and joints. When a muscle is noticed, it can often let go of effort it did not need.
+alignment:
+- Lie on the back with the legs a little apart
+- Place a folded blanket under the head and a cushion under the knees
+- Let the arms rest away from the body
+quiz: sutras
 ---
 
 A systematic relaxation practice in the family of modern yoga relaxation methods. It develops the skill Patañjali calls *pratyāhāra* in a very approachable way: attention rests inside the body instead of following every sound.

@@ -74,6 +74,7 @@ pronunciation: push-chee-moh-taa-NAA-sa-na
 phases:
 - 2
 - 3
+quiz: anatomy
 ---
 
 *Paścima* means west, or the back of the body, and *uttāna* means stretched out. Svātmārāma describes this posture in the first chapter of the *Haṭha Pradīpikā* and places it among the foremost of the āsanas.

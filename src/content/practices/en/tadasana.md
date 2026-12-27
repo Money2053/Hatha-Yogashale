@@ -79,6 +79,7 @@ phases:
 - 1
 - 2
 diagram: foot
+quiz: anatomy
 ---
 
 *Tāḍa* means “mountain” in the usual teaching gloss (the word also names a palm tree). It looks like simply standing. The work is in noticing how you stand, and in organising the body with as little effort as possible.

@@ -81,6 +81,7 @@ pronunciation: shuh-VAA-sa-na
 phases:
 - 1
 - 4
+quiz: foundations
 ---
 
 *Śava* means corpse. The *Haṭha Pradīpikā* says that lying on the back like a corpse removes fatigue and rests the mind. Staying awake is the practice.

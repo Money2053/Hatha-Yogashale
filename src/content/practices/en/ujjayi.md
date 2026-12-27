@@ -50,6 +50,11 @@ objectives:
 - Make a soft sound at the throat without tension
 - Tell the classical practice from the modern one
 pronunciation: ooj-JAA-yee
+anatomy: The sound comes from slightly narrowing the space at the larynx. The extra resistance slows the air. The effort should be small, with neck muscles at rest.
+alignment:
+- Sit tall on a cushion, block or chair
+- Let the shoulders rest and the jaw soften
+- Keep the head balanced over the pelvis
 ---
 
 *Ujjāyī* is usually explained as “victorious”. The *Haṭha Pradīpikā* lists it among the eight *kumbhakas*, or retentions. In modern classes only the soft throat sound is used, often during movement. The two should not be confused.

@@ -79,6 +79,7 @@ pronunciation: UH-dho MOOK-ha shvaa-NAA-sa-na
 phases:
 - 2
 - 3
+quiz: anatomy
 ---
 
 *Adhaḥ* means downward, *mukha* face and *śvāna* dog. For most people the useful priority is a long spine. Straight legs and heels on the floor can come later, or not at all.

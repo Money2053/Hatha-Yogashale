@@ -77,6 +77,7 @@ pronunciation: vrik-SHAA-sa-na
 phases:
 - 1
 - 1
+quiz: anatomy
 ---
 
 *Vṛkṣa* means “tree”. A description of a one-legged tree posture is found in the *Gheraṇḍa Saṃhitā*, which makes this one of the few standing postures named in the older haṭha texts.

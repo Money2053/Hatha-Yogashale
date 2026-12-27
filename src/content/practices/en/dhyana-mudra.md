@@ -35,6 +35,15 @@ draft: false
 objectives:
 - Rest the hands so that the shoulders are free
 pronunciation: DHYAA-na moo-DRAA
+anatomy: The hands rest without effort, so the arms and shoulders can let go. No special effect on the brain has been shown for this gesture.
+alignment:
+- Rest the hands in the lap, close to the belly
+- Support them with a folded cloth if the shoulders pull forward
+- Let the thumbs touch as lightly as paper
+modifications:
+- Rest the hands on the thighs instead.
+- Place a cushion in the lap.
+quiz: hatha
 ---
 
 *Dhyāna* means meditation. The gesture is widely seen in Buddhist, Jain and Hindu images of seated figures.

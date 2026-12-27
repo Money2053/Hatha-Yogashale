@@ -40,6 +40,12 @@ objectives:
 - Form the gesture with light contact
 - Know the two meanings of the word mudrā
 pronunciation: GYAA-na moo-DRAA
+anatomy: The thumb and index finger meet lightly while the other fingers rest. A light touch gives the attention a simple point to return to.
+alignment:
+- Rest the back of the hands or the palms on the thighs
+- Keep the elbows heavy
+- Touch without pressing
+quiz: hatha
 ---
 
 *Jñāna* means knowledge. A common explanation is that the index finger stands for the individual self and the thumb for the universal, so the circle expresses their union. This is a symbolic, traditional reading.

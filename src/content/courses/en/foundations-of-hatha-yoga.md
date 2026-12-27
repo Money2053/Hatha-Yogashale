@@ -58,6 +58,17 @@ modules:
   - kind: quiz
     ref: foundations
 draft: false
+audience:
+- People who are new to yoga
+- Experienced students who never learned the background
+outcomes:
+- You can practise a twenty-minute session on your own
+- You can adapt eight postures to your body
+- You know when to stop and when to ask a clinician
+reflection:
+- Which of the three definitions of yoga speaks to you, and why?
+- In which posture did you find steadiness without strain?
+- What will you change in your practice after this course?
 ---
 
 A first course for people new to yoga, and for experienced students who never learned the background. Each module pairs a lesson with something to practise.

@@ -74,6 +74,7 @@ pronunciation: bhoo-jung-AA-sa-na
 phases:
 - 3
 - 2
+quiz: anatomy
 ---
 
 *Bhujaṅga* means serpent. The *Gheraṇḍa Saṃhitā* describes a posture of this name: the lower body stays on the ground while the head rises like a snake.

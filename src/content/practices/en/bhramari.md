@@ -52,6 +52,11 @@ objectives:
 - Lengthen the exhalation with a quiet hum
 - Notice the silence that follows
 pronunciation: BHRAA-ma-ree
+anatomy: A hum lengthens the exhalation, because the vocal folds slow the air. The abdominal muscles help gently towards the end. You may feel vibration in the lips, face and chest.
+alignment:
+- Sit tall on a cushion, block or chair
+- Let the shoulders rest and the jaw soften
+- Keep the head balanced over the pelvis
 ---
 
 *Bhramara* is the large black bee. Bhrāmarī is one of the eight *kumbhakas* of the *Haṭha Pradīpikā*. Here it is practised in its simplest form: a quiet inhalation and a humming exhalation.

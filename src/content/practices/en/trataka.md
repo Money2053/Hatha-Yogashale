@@ -44,6 +44,12 @@ objectives:
 - Rest the gaze without straining
 - Know who should not practise it
 pronunciation: TRAA-ta-ka
+anatomy: Small muscles hold both eyes on one point. We blink less when we stare, so the eyes dry out. That is why this version is short and ends before the eyes water.
+alignment:
+- Place the object at eye level, about an arm’s length away
+- Keep the head still and the brow soft
+- Sit upright without stiffness
+quiz: sutras
 ---
 
 Trāṭaka is one of the six cleansing practices, or *ṣaṭkarma*, in the second chapter of the *Haṭha Pradīpikā*. The text says to look with a steady gaze at a small point until tears come. Here it is used gently as a concentration practice, stopping well before the eyes water.

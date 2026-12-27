@@ -70,6 +70,7 @@ pronunciation: SAY-too bun-DHAA-sa-na
 phases:
 - 2
 - 3
+quiz: anatomy
 ---
 
 *Setu* means bridge or dam and *bandha* means binding. The feet and shoulders are the two banks, and the trunk is the span.

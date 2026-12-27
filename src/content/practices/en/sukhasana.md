@@ -72,6 +72,7 @@ pronunciation: soo-KHAA-sa-na
 phases:
 - 1
 - 3
+quiz: foundations
 ---
 
 *Sukha* means ease. Patañjali asks that a posture be steady and comfortable, and he says nothing about which one. For many people that seat begins with a higher cushion.

@@ -49,6 +49,8 @@ const T = {
   'foundations-of-hatha-yoga': () => wrap(L, ground() + place('tadasana', -24, 14, 200, 177) + place('sukhasana', 122, 40, 190, 150)),
   'breath-and-pranayama': () => T['nadi-shodhana'](),
   'hatha-pradipika-study': () => wrap('#33493E', `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="#E5D3A3">हठ</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
+  'anatomy-for-yoga': () => T['diaphragmatic-breathing'](),
+  'paths-of-the-gita': () => wrap(L, `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="${G}">गीता</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
   'reading-the-classics': () => wrap('#EFE6D4', `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="${G}">सूत्र</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
 };
 T.pranayama = T['nadi-shodhana']; T.meditation = T['breath-awareness']; T.mudra = T['jnana-mudra']; T.bandha = T['mula-bandha'];

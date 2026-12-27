@@ -37,12 +37,25 @@ modules:
 - title: Evidence and assessment
   items:
   - kind: lesson
+    ref: hatha-breath-and-physiology
+  - kind: lesson
     ref: slow-breathing-nervous-system
   - kind: sequence
     ref: balanced-30
   - kind: quiz
     ref: pranayama
 draft: false
+audience:
+- Students with a few months of regular practice
+- Teachers who want to explain breathing correctly
+outcomes:
+- You can explain a breath from diaphragm to exhalation
+- You can lead yourself through four techniques without retention
+- You can tell a traditional claim from a research finding
+reflection:
+- When during the day does your breath become short?
+- What does the text mean by taming the breath like a lion?
+- Which technique suits you, and what tells you so?
 ---
 
 This course follows one thread from anatomy to classical text to technique. Retention is explained, and deliberately not practised.

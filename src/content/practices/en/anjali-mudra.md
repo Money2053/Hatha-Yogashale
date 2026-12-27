@@ -36,6 +36,16 @@ draft: false
 objectives:
 - Use the gesture to open and close practice
 pronunciation: UN-ja-lee moo-DRAA
+anatomy: The palms press evenly while the wrists bend back a little. The muscles of the forearms and chest work lightly.
+alignment:
+- Keep the elbows relaxed and slightly away from the body
+- Press the palms evenly, with soft fingers
+- Let the shoulders rest
+modifications:
+- Leave a small space between the palms if the wrists are sore.
+- Rest the hands lower, in front of the belly.
+- Bring the fingertips together only.
+quiz: hatha
 ---
 
 *Añjali* refers to the hands placed together as an offering or salutation. It is used across South Asia in greeting and worship, and in classes it often opens or closes a session.

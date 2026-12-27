@@ -50,6 +50,16 @@ objectives:
 - Feel the diaphragm move
 - Lengthen the exhalation without strain
 diagram: breath
+anatomy: The diaphragm contracts and moves down, the lower ribs widen, and the belly moves out as the organs make room. Quiet exhalation is mostly elastic recoil.
+alignment:
+- Support the head so that the throat is free
+- Bend the knees if the lower back is tense
+- Let the hand on the belly move without pushing it
+modifications:
+- Sit in a chair if lying down is uncomfortable.
+- Lie on the side, with a cushion between the knees.
+- Practise for one minute at first.
+quiz: pranayama
 ---
 
 This is a modern preparatory exercise, not a classical prāṇāyāma. It is placed first because every later technique depends on a breath that moves without strain.

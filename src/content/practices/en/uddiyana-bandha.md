@@ -46,6 +46,16 @@ objectives:
 - Understand how the abdomen hollows after exhaling
 - Know the conditions that rule this practice out
 pronunciation: ood-dee-YAA-na BUN-dha
+anatomy: After a full exhalation the airway is closed and the ribs widen. Pressure in the chest falls, the diaphragm is drawn up and the abdomen moves inward. The abdominal muscles stay relaxed.
+alignment:
+- Bend the knees and rest the hands on the thighs
+- Round the spine slightly
+- Keep the abdomen soft while the ribs widen
+modifications:
+- Learn the rib movement first, without holding the breath out.
+- Practise on hands and knees.
+- Leave it out if any precaution applies to you. Nothing essential is lost.
+quiz: hatha
 ---
 
 *Uḍḍīyāna* means flying up. The text explains that by it the bound *prāṇa* flies up into the central channel. Mechanically, the ribs expand against a closed airway after a full exhalation, and the abdomen is drawn inward.

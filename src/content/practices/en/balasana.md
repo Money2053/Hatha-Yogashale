@@ -68,6 +68,7 @@ pronunciation: baa-LAA-sa-na
 phases:
 - 1
 - 2
+quiz: foundations
 ---
 
 *Bāla* means child. Resting is a skill, and choosing to rest before you are exhausted is part of the discipline of practice.

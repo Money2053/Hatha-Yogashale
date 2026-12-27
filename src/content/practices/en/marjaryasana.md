@@ -74,6 +74,7 @@ pronunciation: maar-jaar-YAA-sa-na, bi-ti-LAA-sa-na
 phases:
 - 1
 - 3
+quiz: anatomy
 ---
 
 *Mārjarī* is a cat and *biṭila* is commonly glossed as cow. The pair is a modern teaching form, and an excellent first lesson in letting the breath lead movement.

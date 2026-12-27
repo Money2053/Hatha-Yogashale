@@ -25,6 +25,8 @@ modules:
 - title: Prāṇāyāma
   items:
   - kind: lesson
+    ref: nadis
+  - kind: lesson
     ref: hatha-pradipika-2-2
   - kind: practice
     ref: nadi-shodhana
@@ -51,6 +53,17 @@ modules:
   - kind: quiz
     ref: hatha
 draft: false
+audience:
+- Students who already practise prāṇāyāma without retention
+- Readers who want to meet the text itself
+outcomes:
+- You can place each chapter in the plan of the text
+- You can explain why several practices need a teacher
+- You can read a haṭha verse with its translation and notes
+reflection:
+- What does the text ask of a student before practice begins?
+- Which claims in the text would you call praise rather than fact?
+- Where do Svātmārāma and Patañjali differ?
 ---
 
 For students who want to know what the best-known haṭha text says, what it asks of the reader, and which of its practices need a teacher.

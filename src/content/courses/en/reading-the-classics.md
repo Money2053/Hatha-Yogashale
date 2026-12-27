@@ -54,6 +54,17 @@ modules:
   - kind: quiz
     ref: gita
 draft: false
+audience:
+- Anyone curious about the sources
+- Yoga students and teachers who quote these texts
+outcomes:
+- You can read transliterated verses aloud
+- You can separate translation, commentary and modern interpretation
+- You can find any verse and compare translations
+reflection:
+- Which verse would you like to know by heart?
+- Where did a translation surprise you?
+- What changes when you read a verse in its chapter?
 ---
 
 A study course in classical philosophy. You will meet the script, the transliteration and the meaning of every word, and then test each idea in practice.

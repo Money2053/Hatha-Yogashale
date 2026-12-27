@@ -1,6 +1,6 @@
 # Hatha Yogashale
 
-Website of a school that teaches haṭha yoga in person. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
+Website of Hatha Yogashale, an online yoga school based in Sweden. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
 
 ```sh
 npm install
@@ -49,49 +49,13 @@ Student accounts replace `src/scripts/store.js`, the one place that reads and wr
 ## Classical texts
 The complete texts are in `src/data/verses/`: Yoga Sūtras (195 sutras plus the extra one some editions have, as 3.21a), Haṭha Pradīpikā (392 verses) and Bhagavad Gītā (700). Pages: `src/pages/knowledge/[subject]/chapter-[n].astro`. Search index: `/verses.json`.
 
-Fields: `id`, `dev` and `iast` (lines), `tr` (older published translation), `mean` (plain meaning), `words`, `sp` (speaker), `head`, `note`, `risk` (safety note), `with` (translated together with another verse). Every build checks the Devanāgarī against the IAST letter by letter and stops on a mismatch.
+Fields: `id`, `dev` and `iast` (lines), `tr` (older published translation), `mean` (additional explanation), `words`, `sp` (speaker), `head`, `note`, `risk` (safety note), `with` (translated together with another verse). Every build checks the Devanāgarī against the IAST letter by letter and stops on a mismatch.
 
 Sources:
 - Gītā: Bhagavad Gita verse data from readgita.com (https://readgita.com), CC BY 4.0. The credit must stay on the Credits page. Annie Besant’s 1922 translation is in the public domain.
-- Yoga Sūtras: Charles Johnston, 1912, public domain (Project Gutenberg 2526). The plain meanings are our own working version.
-- Haṭha Pradīpikā: Pancham Sinh, 1914, public domain. 2.22, 2.42, 3.43, 3.48 and 4.33 are our own working version. The translation is left out for 3.33–3.36 (injury risk) and 3.83–3.103 (sexual practices).
-- The Sanskrit of the last two was compared with GRETIL e-texts. GRETIL’s own files carry a non-commercial licence, so do not republish those files. The Sanskrit wording itself is ancient and free.
+- Yoga Sūtras: Charles Johnston, 1912, public domain (Project Gutenberg 2526). The additional explanations are ours.
+- Haṭha Pradīpikā: Pancham Sinh, 1914, public domain. The translation is left out for 3.33–3.36 (injury risk) and 3.83–3.103 (sexual practices).
+- The Sanskrit of the last two follows GRETIL e-texts. GRETIL’s own files carry a non-commercial licence, so do not republish those files. The Sanskrit wording itself is ancient and free.
 - ISKCON’s “Bhagavad-gītā As It Is” and other modern translations are under copyright. Do not copy them here without written permission.
 
-Slips in the electronic copy of the Haṭha Pradīpikā that we corrected. A Sanskrit reader should confirm them against a printed edition:
-- 1.13: niḥśesa → niḥśeṣa
-- 1.16: jñānāś ca → jñānāc ca
-- 1.26: sambadya → sambadhya
-- 1.26: bhaved kūrma → bhavet kūrma
-- 1.28: śrīmatysa → śrīmatsya
-- 1.44: tathaikāsminn → tathaikasminn
-- 1.48: utthāpy → utthāpya
-- 1.65: navanītasiddhā → navanītasitā
-- 1.67: yuvo → yuvā
-- 2.1: dṛdhe → dṛḍhe
-- 2.4: malākalāsu → malākulāsu
-- 2.12: bhaved sveda kampo → bhavet svedaḥ kampo
-- 2.17: vividhāḥ rogāḥ → vividhā rogāḥ
-- 2.28: dhāntvadriyā → dhātvindriyā
-- 2.39: antakabhyāt → antakabhayāt
-- 2.43: vicitra kumbhakā → vicitrakumbhakā
-- 2.47: āpānam → apānam
-- 2.69: mūrcchākhyeyaṃ → mūrcchanākhyeyaṃ
-- 3.4: brahmarandhraḥ → brahmarandhraṃ
-- 3.20: niṣpīḍyaṃ → niṣpīḍya
-- 3.27: sanāḍayec → saṃtāḍayec
-- 3.51: ūrdvhāsyo → ūrdhvāsyo
-- 3.56: tava bandho → tatra bandho
-- 3.69: brahmanāḍyaṃ taraṃ → brahmanāḍyantaraṃ
-- 3.79: viparītākhā → viparītākhyā
-- 3.88: binduṃ jayati → binduṃ mṛtyuṃ jayati
-- 3.106: tad vāraṃ → tad dvāraṃ
-- 4.10: kubhair → kumbhair
-- 4.17: suṣumnā → suṣumṇā
-- 4.45: sūrcyā → sūryā
-- 4.61: naivolabhyate → naivopalabhyate
-- 4.67: antāstham → antaḥstham
-- 4.97: vismṛtaya → vismṛtya
-- 4.101: paramāteti → paramātmeti
-- 4.106: dundhubhi → dundubhi
-- 4.114: vidur → bindur
+**Never change a verse silently.** The Sanskrit and the translations stay as the sources give them. Possible slips are stored in `slip` as [language, reading, proposal], shown beside the verse and listed at `/knowledge/text-sources/`. Change a verse only after a check against a printed edition, and record which one. Our own words belong only in `mean`, shown as “Additional explanation”.

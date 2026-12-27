@@ -76,6 +76,7 @@ pronunciation: veera-bhud-RAA-sa-na
 phases:
 - 3
 - 2
+quiz: anatomy
 ---
 
 The posture is named after Vīrabhadra, the fierce warrior of Śaiva mythology. It belongs to the modern standing repertoire popularised in the twentieth century, rather than to the medieval haṭha texts.

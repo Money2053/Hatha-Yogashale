@@ -30,7 +30,7 @@ const cur = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'pa
 <div class="acct"><a class="login" href="/account/">{t('nav.login')}</a><a class="btn" href="/account/#start">{t('nav.signup')}</a></div>
 <button class="burger" aria-expanded="false" aria-controls="nav">{t('nav.menu')}</button></div></header>
 <main id="main"><slot /></main>
-<footer><div class="wrap"><div class="cols4"><div><a class="brand" href="/">{settings.siteName}</a><p style="max-width:34ch">{settings.tagline}</p><p class="small">Authentic yoga, taught in person. Based in Sweden.</p></div>
+<footer><div class="wrap"><div class="cols4"><div><a class="brand" href="/">{settings.siteName}</a><p style="max-width:34ch">{settings.tagline}</p><p class="small">Online yoga school, based in Sweden.</p></div>
 <div><h2>Learn</h2><ul>{nav.slice(2, 6).map(([k, h]) => <li><a href={h}>{t('nav.' + k)}</a></li>)}<li><a href="/pathways/">Learning pathways</a></li></ul></div>
 <div><h2>School</h2><ul>{[nav[1], ...nav.slice(6)].map(([k, h]) => <li><a href={h}>{t('nav.' + k)}</a></li>)}<li><a href="/my-learning/">My learning</a></li>{[['YouTube', settings.youtubeUrl], ['Instagram', settings.instagramUrl]].filter(([, u]) => u).map(([l, u]) => <li><a href={u} rel="noopener">{l}</a></li>)}</ul></div>
 <div><h2>Resources</h2><ul><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/flashcards/">Flashcards</a></li><li><a href="/library/quizzes/">Quizzes</a></li><li><a href="/library/references/">References</a></li><li><a href="/credits/">Credits</a></li></ul></div>

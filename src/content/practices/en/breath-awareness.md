@@ -66,6 +66,12 @@ objectives:
 - Rest attention on the natural breath
 - Return without judging yourself
 pronunciation: aa-naa-PAA-na
+anatomy: Nothing needs to be done to the breath. Touch in the nostrils and movement in the ribs and belly give the attention something to rest on. The breath often slows by itself.
+alignment:
+- Sit tall on a cushion, block or chair
+- Let the shoulders rest and the jaw soften
+- Keep the head balanced over the pelvis
+quiz: sutras
 ---
 
 Watching the in-breath and out-breath is common to many Indian contemplative traditions. The Sanskrit and Pāli term *ānāpāna* is best known from Buddhist sources. In the Yoga Sūtras, Patañjali also mentions the breath as one way to steady the mind.

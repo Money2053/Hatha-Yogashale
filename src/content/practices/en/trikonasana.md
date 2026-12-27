@@ -76,6 +76,7 @@ pronunciation: tri-kohn-AA-sa-na
 phases:
 - 2
 - 3
+quiz: anatomy
 ---
 
 *Tri* means three and *koṇa* means angle. The aim is length on both sides of the trunk. How low the hand goes matters very little.

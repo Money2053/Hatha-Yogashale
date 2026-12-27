@@ -120,6 +120,10 @@ collections:
     label: Breathing
     widget: text
     required: false
+  - name: anatomy
+    label: Understanding the body
+    widget: text
+    required: false
   - name: duration
     label: Practice duration
     widget: string
@@ -594,6 +598,30 @@ collections:
     field:
       name: item
       label: Item
+      widget: string
+  - name: audience
+    label: Who the course is for
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: outcomes
+    label: Learning outcomes
+    widget: list
+    required: false
+    field:
+      name: item
+      label: Item
+      widget: string
+  - name: reflection
+    label: Questions for reflection
+    widget: list
+    required: false
+    field:
+      name: question
+      label: Question
       widget: string
   - name: modules
     label: Modules
