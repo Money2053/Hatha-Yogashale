@@ -1,6 +1,6 @@
 # Hatha Yogashale
 
-Online school of haṭha yoga. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
+Website of a school that teaches haṭha yoga in person. Static site built with [Astro](https://astro.build), made to be hosted on Cloudflare.
 
 ```sh
 npm install
