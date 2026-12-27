@@ -11,4 +11,4 @@ const flat = course ? d.modules.flatMap((m: any) => m.items) : [];
   {course && <ul class="outs">{d.objectives.slice(0, 2).map((o: string) => <li>{o}</li>)}</ul>}
   <div class="meta">{course ? <>{t(item.level)} · {flat.length} parts in {d.modules.length} modules · {d.duration} · {d.price ? `${d.price} SEK` : 'Free'}<span class="go">Start course</span></> : <>{t(item.level)} · {item.minutes} min</>}</div></div>
 </a>
-<style is:global>.outs{margin:0 0 14px;padding-left:1.1em;font-size:.92rem;line-height:1.5}.card .go{display:block;margin-top:12px;font-weight:600;font-size:.95rem;color:var(--olive);text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:5px}</style>
+<style is:global>.outs{margin:0 0 14px;padding-left:1.1em;font-size:var(--fs-sup);line-height:1.5}.card .go{display:block;margin-top:12px;font-weight:600;font-size:var(--fs-sup);color:var(--olive);text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:5px}</style>

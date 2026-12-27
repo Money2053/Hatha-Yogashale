@@ -1,4 +1,4 @@
 ---
-const { title, lead, crumbs = [] } = Astro.props;
+const { title, lead, crumbs = [], text, deva } = Astro.props;
 ---
-<div class="ph"><div class="wrap">{crumbs.length > 0 && <nav class="crumb" aria-label="Breadcrumb">{crumbs.map(([l, u]: any, i: number) => <>{i > 0 && ' / '}<a href={u}>{l}</a></>)}</nav>}<h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div></div>
+<div class:list={['ph', text && 'txh', text && `txt-${text}`]}><div class="wrap">{crumbs.length > 0 && <nav class="crumb" aria-label="Breadcrumb">{crumbs.map(([l, u]: any, i: number) => <>{i > 0 && ' / '}<a href={u}>{l}</a></>)}</nav>}{text ? <><div><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div><p class="deva tdeva" lang="sa">{deva}</p></> : <><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></>}</div></div>
