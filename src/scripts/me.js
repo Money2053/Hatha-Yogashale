@@ -49,3 +49,6 @@ function paint() {
   $('empty').hidden = any > 0; $('wipe').hidden = !any; const secs = [...document.querySelectorAll('.me section:not([hidden])')]; $('toc').hidden = secs.length < 3; $('toc').replaceChildren(...secs.map((g) => el('a', { href: '#' + g.id, textContent: g.querySelector('h2').textContent })));
 }
 const ask = (on) => { $('sure').hidden = !on; $('del').hidden = on; }; $('del').onclick = () => ask(true); $('no').onclick = () => ask(false); $('yes').onclick = () => { clear(); ask(false); paint(); }; paint(); addEventListener('pageshow', (e) => e.persisted && paint());
+document.addEventListener('hys:loaded', paint);
+let acc = null; try { acc = localStorage.getItem('hys-account'); } catch {}
+if (acc) { document.querySelector('.ph .lead')?.replaceChildren('Your own record, saved in your account. Everything here comes from what you have really done.'); $('sure').firstChild.textContent = 'Delete everything on this device and in your account, certificates included?'; }

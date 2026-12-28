@@ -1,0 +1,15 @@
+---
+// The questions about a student. Used on sign-up and in My account. The lists live in worker/options.js, which the server reads too.
+import { OPTIONS as O } from '../../worker/options.js'; const { p } = Astro.props;
+const pick = [['background', 'Work or background', O.background], ['heard', 'How did you come to know about yoga?', O.heard], ['known', 'How long have you known about yoga?', O.known], ['practising', 'How long have you been practising?', O.practising]] as const;
+---
+<div class="two"><label class="f">First name<input name="first" autocomplete="given-name" maxlength="60" required /></label><label class="f">Last name<input name="last" autocomplete="family-name" maxlength="60" required /></label></div>
+<label class="f">Age group<small>Accounts are for adults, 18 or older.</small><select name="age" required><option value="">Choose</option>{O.age.map((x) => <option>{x}</option>)}</select></label>
+<h2>You and yoga</h2>
+<div class="two">{pick.map(([n, l, o]) => <label class="f">{l}<select name={n} required><option value="">Choose</option>{o.map((x) => <option>{x}</option>)}</select></label>)}</div>
+<fieldset data-group="styles"><legend>What kind of yoga do you practise?</legend><div class="ch">{O.styles.map((x) => <label><input type="checkbox" name="styles" value={x} />{x}</label>)}</div></fieldset>
+<h2>Injuries</h2>
+<p style="margin:0" class="small">You choose whether to answer. It helps the school and Yogi to give you more careful guidance. It does not replace advice from your doctor.</p>
+<fieldset data-group="injuries"><legend>Do you have an injury or a sensitive area? <span class="soft">(optional)</span></legend><div class="ch">{O.injuries.map((x) => <label><input type="checkbox" name="injuries" value={x} />{x}</label>)}</div></fieldset>
+<label class="f">Anything we should know about it? <small>Optional. Please keep it short.</small><textarea name="injuryNote" rows="3" maxlength="500"></textarea></label>
+<label class="ok" data-health hidden><input type="checkbox" name="healthConsent" /><span>I agree that Hatha Yogashale stores my answers about injuries, so that the teacher can read them. Yogi, the AI assistant, is told only the body areas I ticked. I can change or remove them at any time in My account.</span></label>

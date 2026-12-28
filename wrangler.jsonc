@@ -1,5 +1,12 @@
 {
   "name": "hatha-yogashale",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+  // keep variables that were added in the Cloudflare dashboard
+  "keep_vars": true,
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ACCOUNTS", "class_name": "AccountStore" }, { "name": "YOGI", "class_name": "YogiStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AccountStore", "YogiStore"] }],
+  // Yogi writes its answers with Cloudflare Workers AI (free daily allowance, no key needed)
+  "ai": { "binding": "AI" }
 }

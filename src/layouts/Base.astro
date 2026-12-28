@@ -7,7 +7,7 @@ const path = Astro.url.pathname; const url = Astro.site ? new URL(path, Astro.si
 const mark = settings.siteName.split(' ');
 const nav = [['home', '/'], ['about', '/about/'], ['practice', '/practice/', [...CATS, 'sequences'].map((c) => [t(c), `/practice/${c}/`])], ['knowledge', '/knowledge/', subjects.map((s) => [s.title, `/knowledge/${s.id}/`])],
   ['courses', '/courses/', ['beginner', 'intermediate', 'advanced', 'specialised'].map((c) => [t(c), `/courses/#${c}`])],
-  ['library', '/library/', [['Search everything', '/library/'], ['Learning pathways', '/pathways/'], ['Quizzes', '/library/quizzes/'], ['Flashcards', '/library/flashcards/'], ['Glossary', '/library/glossary/'], ['References', '/library/references/']]],
+  ['library', '/library/', [['Search everything', '/library/'], ['Learning pathways', '/pathways/'], ['Quizzes', '/library/quizzes/'], ['Flashcards', '/library/flashcards/'], ['Glossary', '/library/glossary/'], ['References', '/library/references/'], ['Ask Yogi', '/yogi/']]],
   ['community', '/community/'], ['contact', '/contact/']] as any[];
 const crumbs = path.split('/').filter(Boolean);
 const data = [schema, Astro.site && crumbs.length > 1 && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site.href }, { '@type': 'ListItem', position: 2, name: t('nav.' + crumbs[0]), item: new URL(`/${crumbs[0]}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: title }] }].filter(Boolean);
@@ -25,18 +25,20 @@ const cur = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'pa
 <link rel="preload" as="font" type="font/woff2" href={headFont} crossorigin /><link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
 </head>
 <body>
+<script is:inline>try { if (localStorage.getItem('hys-account')) document.documentElement.classList.add('member'); } catch {}</script>
 <a class="skip" href="#main">{t('skip')}</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label={settings.siteName}>{mark.map((w) => <span>{w}</span>)}</a>
-<nav class="nav" id="nav" aria-label="Main"><ul>{nav.map(([k, h, sub]) => <li><a href={h} aria-current={cur(h)}>{t('nav.' + k)}</a>{sub && <><button class="dd" aria-expanded="false" aria-label={`Show ${t('nav.' + k)} menu`}><svg width="12" height="8" viewBox="0 0 12 8" style="margin:auto" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></button><ul class="sub">{sub.map(([l, u]: any) => <li><a href={u}>{l}</a></li>)}</ul></>}</li>)}<li class="mlog"><a href="/account/">{t('nav.login')}</a></li><li class="mlog"><a href="/account/#start">{t('nav.signup')}</a></li></ul></nav>
-<div class="acct"><a class="login" href="/account/">{t('nav.login')}</a><a class="btn" href="/account/#start">{t('nav.signup')}</a></div>
+<nav class="nav" id="nav" aria-label="Main"><ul>{nav.map(([k, h, sub]) => <li><a href={h} aria-current={cur(h)}>{t('nav.' + k)}</a>{sub && <><button class="dd" aria-expanded="false" aria-label={`Show ${t('nav.' + k)} menu`}><svg width="12" height="8" viewBox="0 0 12 8" style="margin:auto" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></button><ul class="sub">{sub.map(([l, u]: any) => <li><a href={u}>{l}</a></li>)}</ul></>}</li>)}<li class="mlog a-out"><a href="/account/">{t('nav.login')}</a></li><li class="mlog a-out"><a href="/account/#start">{t('nav.signup')}</a></li><li class="mlog a-in"><a href="/account/">{t('nav.account')}</a></li></ul></nav>
+<div class="acct"><a class="login a-out" href="/account/">{t('nav.login')}</a><a class="btn a-out" href="/account/#start">{t('nav.signup')}</a><a class="btn a-in" href="/account/">{t('nav.account')}</a></div>
 <button class="burger" aria-expanded="false" aria-controls="nav">{t('nav.menu')}</button></div></header>
 <main id="main"><slot /></main>
 <footer><div class="wrap"><div class="fbrand"><a class="brand" href="/" aria-label={settings.siteName}>{mark.map((w) => <span>{w}</span>)}</a><p>{settings.tagline} Online yoga school, based in Sweden.</p></div><div class="cols4">
 <div><h2>Learn</h2><ul>{nav.slice(2, 6).map(([k, h]) => <li><a href={h}>{t('nav.' + k)}</a></li>)}<li><a href="/pathways/">Learning pathways</a></li></ul></div>
 <div><h2>School</h2><ul>{[nav[1], ...nav.slice(6)].map(([k, h]) => <li><a href={h}>{t('nav.' + k)}</a></li>)}<li><a href="/my-learning/">My learning</a></li>{[['YouTube', settings.youtubeUrl], ['Instagram', settings.instagramUrl]].filter(([, u]) => u).map(([l, u]) => <li><a href={u} rel="noopener">{l}</a></li>)}</ul></div>
-<div><h2>Resources</h2><ul><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/flashcards/">Flashcards</a></li><li><a href="/library/quizzes/">Quizzes</a></li><li><a href="/library/references/">References</a></li><li><a href="/credits/">Credits</a></li></ul></div>
+<div><h2>Resources</h2><ul><li><a href="/yogi/">Ask Yogi</a></li><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/flashcards/">Flashcards</a></li><li><a href="/library/quizzes/">Quizzes</a></li><li><a href="/library/references/">References</a></li><li><a href="/credits/">Credits</a></li></ul></div>
 <div><h2>Good to know</h2><ul><li><a href="/health/">Health and safety</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></div></div>
 <div class="end"><span>© {new Date().getFullYear()} {settings.businessName || settings.siteName}</span><span>Educational content. Not medical advice.</span></div></div></footer>
 <script>import '../scripts/app.js';</script>
 </body></html>
-<style is:global>.mlog{display:none!important}@media(max-width:640px){.mlog{display:flex!important}}</style>
+<style is:global>.mlog{display:none!important}@media(max-width:640px){.mlog{display:flex!important}}html:not(.member) .a-in,html.member .a-out{display:none!important}
+.askyogi{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:6px 18px 6px 8px;border:1px solid #FFFFFF40;border-radius:99px;background:var(--olive);color:var(--ivory);font:600 1rem/1 var(--body);cursor:pointer;box-shadow:0 6px 20px #263f3440}.askyogi:hover{background:var(--g2)}.askyogi svg{width:38px;height:38px}@media print{.askyogi,.ypanel{display:none!important}}</style>

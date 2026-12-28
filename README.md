@@ -44,7 +44,7 @@ English is at the root. Swedish (`/sv/`) and Kannada (`/kn/`) are reserved in `a
 
 ## Later phases
 
-Student accounts replace `src/scripts/store.js`, the one place that reads and writes progress. Payments come after that.
+Payments and paid courses.
 
 ## Classical texts
 The complete texts are in `src/data/verses/`: Yoga Sūtras (195 sutras plus the extra one some editions have, as 3.21a), Haṭha Pradīpikā (392 verses) and Bhagavad Gītā (700). Pages: `src/pages/knowledge/[subject]/chapter-[n].astro`. Search index: `/verses.json`.
@@ -60,8 +60,16 @@ Sources:
 
 **Never change a verse silently.** The Sanskrit and the translations stay as the sources give them. Possible slips are stored in `slip` as [language, reading, proposal], shown beside the verse and listed at `/knowledge/text-sources/`. Change a verse only after a check against a printed edition, and record which one. Our own words belong only in `mean`, shown as “Additional explanation”.
 
+## Student accounts and Yogi (the server)
+`worker/` runs on Cloudflare Workers and answers `/api/*` only. Everything else is static files.
+- **Accounts:** `worker/accounts.js`, stored in a SQLite Durable Object in the EU. The sign-up questions are in `worker/options.js` (used by the form and the server). Injuries are health data: optional, and kept only with separate consent.
+- **Forgotten password:** a recovery code is shown once at sign-up. It works without email.
+- **Secrets** (Cloudflare > Workers & Pages > hatha-yogashale > Settings > Variables and Secrets): `ADMIN_KEY` opens the student list at `/api/accounts`. `BREVO_API_KEY` and `MAIL_FROM` switch on confirmation and password emails. `MAIL_REPLY_TO` is optional.
+- **Yogi:** `worker/search.js` finds passages without AI in `/yogi/knowledge.json` (built from the verses, lessons and `src/data/yogi/library.json`). `worker/yogi.js` sends them to Workers AI to write an answer. Questions are not stored. Limits are in `LIMITS`.
+- **The library:** public-domain translations only. Left out: passages on self-injury and sexual practices, and Śiva Saṁhitā 4.53–75. Do not add modern translations that are under copyright.
+
 ## Learning, assessments and certificates
-- **Record:** `src/scripts/store.js` keeps everything in the browser (localStorage). Nothing is sent. `open` holds the time a lesson, practice or quiz was last opened, `done` what is completed or passed, `cert` the certificates issued.
+- **Record:** `src/scripts/store.js` keeps everything in the browser (localStorage). With an account, `src/scripts/sync.js` keeps a copy in the account. `open` holds the time a lesson, practice or quiz was last opened, `done` what is completed or passed, `cert` the certificates issued.
 - **Dashboard:** `/my-learning/` (`src/scripts/me.js`) uses only that record. It never estimates.
 - **Assessments:** quizzes have `kind`: `quiz`, `chapter`, `module` or `final`. 80 percent is needed to pass (`passMark`). Answer order is shuffled.
 - **Courses:** `final` names the final assessment. A certificate opens only when the student is enrolled, every part is completed and every assessment passed (`standing` in `src/scripts/course.js`).

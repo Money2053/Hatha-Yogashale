@@ -1,4 +1,4 @@
-import { read, write } from './store.js'; import { standing } from './course.js';
+import { read, write } from './store.js'; import { standing } from './course.js'; import './sync.js'; import './yogi-button.js';
 const nav = document.querySelector('.nav'), burger = document.querySelector('.burger');
 burger?.addEventListener('click', () => burger.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
 const shut = (keep) => document.querySelectorAll('.nav li.open').forEach((li) => { if (li !== keep) { li.classList.remove('open'); li.querySelector('.dd').setAttribute('aria-expanded', 'false'); } });
@@ -21,3 +21,4 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-to
 const here = document.querySelector('#quiz[data-key], #player[data-key], .side [data-toggle=done]')?.dataset.key; if (here) write((s) => { s.open[here] = Date.now(); });
 document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 paint();
+document.addEventListener('hys:loaded', paint);

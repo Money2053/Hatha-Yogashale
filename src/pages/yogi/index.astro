@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import library from '../../data/yogi/library.json'; import { META } from '../../lib/verses';
+const own = Object.values(META).map((m: any) => [m.short, m.by]); const more = Object.values(library.sources).map(([t, w, y]: any) => [t, `${w}, ${y}`]);
+---
+<Base title="Ask Yogi" description="An AI study assistant that looks up your question in the classical yoga texts and shows you the passages."><Head title="Ask Yogi" lead="An AI study assistant for yoga. It looks up your question in the classical texts and our lessons, then shows the passages it used." /><div class="wrap cols" style="padding-bottom:90px"><div class="ypage"><div class="ybody" id="yogi"></div><noscript><p>Yogi needs JavaScript.</p></noscript></div>
+<div class="side"><div><h3>What Yogi can look up</h3><ul>{[...own, ...more].map(([a, b]) => <li>{a}<small>{b}</small></li>)}<li>Our lessons, practices and glossary</li></ul></div><div><h3>Good to know</h3><ul><li>The passages are quoted word for word. The answer above them is written by an AI and can be wrong.</li><li>Yogi does not replace a teacher or a doctor.</li><li>Without an account you can ask 5 questions a day. With a free account you can ask 30.</li></ul></div></div></div>
+<script>import { inline } from '../../scripts/yogi.js'; inline(document.getElementById('yogi'));</script></Base>
