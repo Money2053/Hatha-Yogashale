@@ -81,3 +81,9 @@ Sources:
 - **Courses:** `final` names the final assessment. A certificate opens only when the student is enrolled, every part is completed and every assessment passed (`standing` in `src/scripts/course.js`).
 - **Certificate:** it states that identity and practice are not checked and that it is not a qualification. Anyone can edit their own browser data, so do not treat it as proof. Verified certificates need accounts.
 - **Chapter guides:** `src/data/guides.json`. **Commentary quotations:** `verse.commentary` in a lesson. Quote exactly and keep the summary separate.
+
+## Classes, bookings and payments
+- `/book/` is the calendar for students, `/book/manage/` is for the teacher. The first visit there asks for `ADMIN_KEY` once.
+- The server part is `worker/book.js`. It uses the same database as the student accounts.
+- `STRIPE_SECRET_KEY` (secret in Cloudflare) switches online payment on. A key that starts with `sk_test_` tries everything without real money. No webhook is needed.
+- Refund until 24 hours before a class (`CANCEL_HOURS`), withdrawal from a subscription within 14 days (`WITHDRAW_DAYS`).

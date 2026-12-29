@@ -14,6 +14,7 @@
 // only their SHA-256 is stored. The session cookie is HttpOnly, Secure and SameSite=Lax.
 import { DurableObject } from 'cloudflare:workers';
 import { OPTIONS, TERMS_VERSION } from './options.js';
+import { booking } from './book.js';
 
 const DAY = 86400_000, HOUR = 3600_000, SESSION_DAYS = 30, COOKIE = 'hys_session', ITER = 100_000;
 const enc = new TextEncoder();
@@ -65,6 +66,7 @@ export class AccountStore extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS meetings (code TEXT PRIMARY KEY, uid INTEGER NOT NULL, title TEXT, at TEXT, created TEXT)');
     // a subscription is kept as its last day ('always' has no end); the school sets it in the student list
     if (!this.sql.exec('PRAGMA table_info(users)').toArray().some((c) => c.name === 'sub_until')) this.sql.exec('ALTER TABLE users ADD COLUMN sub_until TEXT');
+    this.bookSetup();
     this.sql.exec('CREATE TABLE IF NOT EXISTS outbox (at INTEGER, to_addr TEXT, subject TEXT, text TEXT)'); // local tests only (DEV_MAIL_ECHO)
   }
   get mailOn() { return this.env.DEV_MAIL_ECHO === '1' || !!(this.env.BREVO_API_KEY && this.env.MAIL_FROM); }
@@ -74,13 +76,15 @@ export class AccountStore extends DurableObject {
     const origin = url.origin, ip = request.headers.get('CF-Connecting-IP') || 'local';
     try {
       if (p === '/api/accounts') return await this.adminList(request, ip);
-      if (p === '/api/auth/me' && m === 'GET') { const u = await this.user(request); return json({ user: u ? this.pub(u) : null, mail: this.mailOn }); }
+      if (p === '/api/auth/me' && m === 'GET') { const u = await this.fresh(await this.user(request)); return json({ user: u ? this.pub(u) : null, mail: this.mailOn }); }
       if (p === '/api/auth/dev-outbox' && this.env.DEV_MAIL_ECHO === '1') return json(this.sql.exec('SELECT * FROM outbox ORDER BY at DESC LIMIT 20').toArray());
       if (p === '/api/account/export' && m === 'GET') return await this.withUser(request, (u) => this.exportData(u));
       if (p === '/api/account/learning' && m === 'GET') return await this.withUser(request, (u) => { const r = this.learning(u.id); return json({ value: r ? JSON.parse(r.v) : null, updated: r?.updated ?? 0 }); });
+      if (p === '/api/book' && m === 'GET') return await this.book(request, p);
       if (m === 'GET' || m === 'HEAD') return json({ error: 'Not found.' }, 404);
       const raw = await request.text(); if (raw.length > 400_000) return json({ error: 'Too much data.' }, 413);
       let b; try { b = JSON.parse(raw); } catch { b = null; } if (!b || typeof b !== 'object') return json({ error: 'Send JSON.' }, 400);
+      if (/^\/api\/book(\/|$)/.test(p)) return await this.book(request, p, b);
       if (m === 'PUT' && p === '/api/account/learning') return await this.withUser(request, (u) => this.saveLearning(u, b));
       if (m === 'PATCH' && p === '/api/account/profile') return await this.withUser(request, (u) => this.profile(u, b));
       if (m === 'POST') switch (p) {
@@ -110,8 +114,8 @@ export class AccountStore extends DurableObject {
   byEmail(e) { return this.sql.exec('SELECT * FROM users WHERE email = ?', e).toArray()[0] || null; }
   byId(id) { return this.sql.exec('SELECT * FROM users WHERE id = ?', id).toArray()[0] || null; }
   learning(id) { return this.sql.exec('SELECT v, updated FROM learning WHERE uid = ?', id).toArray()[0] || null; }
-  pub(u) { return { email: u.email, first: u.first, last: u.last, age: u.age, background: u.background, heard: u.heard, known: u.known, practising: u.practising, styles: JSON.parse(u.styles || '[]'), injuries: JSON.parse(u.injuries || '[]'), injuryNote: u.injury_note || '', healthConsent: !!u.health_at, verified: !!u.verified, created: u.created, member: this.member(u), subUntil: u.sub_until || '' }; }
-  member(u) { return !!u?.sub_until && (u.sub_until === 'always' || u.sub_until >= new Date().toISOString().slice(0, 10)); }
+  pub(u) { return { email: u.email, first: u.first, last: u.last, age: u.age, background: u.background, heard: u.heard, known: u.known, practising: u.practising, styles: JSON.parse(u.styles || '[]'), injuries: JSON.parse(u.injuries || '[]'), injuryNote: u.injury_note || '', healthConsent: !!u.health_at, verified: !!u.verified, created: u.created, member: this.member(u), subUntil: u.teacher ? 'always' : u.sub_until || '' }; }
+  member(u) { return !!u?.teacher || (!!u?.sub_until && (u.sub_until === 'always' || u.sub_until >= new Date().toISOString().slice(0, 10))); }
   async newToken(uid, kind, ms) {
     const t = randomToken(); this.sql.exec('DELETE FROM tokens WHERE expires < ?', Date.now());
     if (kind !== 'session') this.sql.exec('DELETE FROM tokens WHERE uid = ? AND kind = ?', uid, kind);
@@ -136,7 +140,7 @@ export class AccountStore extends DurableObject {
   // ---------- meetings ----------
   async byCookie(c) { const r = await this.token(this.cookie(c), 'session'); return r ? this.byId(r.uid) : null; }
   meetings(uid) { return this.sql.exec('SELECT code, title, at, created FROM meetings WHERE uid = ? ORDER BY COALESCE(at, created) DESC LIMIT 50', uid).toArray(); }
-  async meetMine(c) { const u = await this.byCookie(c); return u ? { user: { name: u.first, member: this.member(u), subUntil: u.sub_until || '' }, meetings: this.meetings(u.id) } : { user: null, meetings: [] }; }
+  async meetMine(c) { const u = await this.fresh(await this.byCookie(c)); return u ? { user: { name: u.first, member: this.member(u), subUntil: u.sub_until || '' }, meetings: this.meetings(u.id) } : { user: null, meetings: [] }; }
   async meetNew(c, title, at) {
     const u = await this.byCookie(c); if (!u) return { error: 'Please log in to start a meeting.', login: true, status: 401 };
     if (this.meetings(u.id).length >= 50) return { error: 'You have 50 meetings. Please delete some old ones first.', status: 409 };
@@ -147,7 +151,7 @@ export class AccountStore extends DurableObject {
   async meetDelete(c, code) { const u = await this.byCookie(c); if (!u) return { error: 'Please log in again.', login: true, status: 401 }; const n = this.sql.exec('DELETE FROM meetings WHERE code = ? AND uid = ? RETURNING code', code, u.id).toArray(); return n.length ? { ok: true } : { error: 'This meeting is already gone.', status: 404 }; }
   /** What a room needs to know about the person who knocks and about its host. */
   async meetJoin(c, code) {
-    const m = this.sql.exec('SELECT * FROM meetings WHERE code = ?', code).toArray()[0], h = m && this.byId(m.uid); if (!h) return null; const u = await this.byCookie(c);
+    const m = this.sql.exec('SELECT uid, title FROM meetings WHERE code = ?1 UNION ALL SELECT uid, title FROM classes WHERE code = ?1 AND cancelled = 0', code).toArray()[0], h = m && (await this.fresh(this.byId(m.uid))); if (!h) return null; const u = await this.byCookie(c);
     return { title: m.title, host: { id: h.id, member: this.member(h) }, user: u ? { id: u.id, name: u.first } : null };
   }
 
@@ -257,6 +261,7 @@ export class AccountStore extends DurableObject {
   async renewCode(u, b) { const no = await this.confirmPw(u, b.current); if (no) return no; const code = newCode(); this.sql.exec('UPDATE users SET code = ? WHERE id = ?', await sha(plainCode(code)), u.id); return json({ ok: true, code }); }
   async remove(u, b) {
     const no = await this.confirmPw(u, b.current); if (no) return no;
+    const open = await this.closeBookings(u); if (open) return json({ error: open }, 409);
     for (const t of ['learning', 'tokens', 'meetings']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, u.id);
     this.sql.exec('DELETE FROM users WHERE id = ?', u.id); return json({ ok: true }, 200, { 'Set-Cookie': OUT });
   }
@@ -268,10 +273,11 @@ export class AccountStore extends DurableObject {
   }
   exportData(u) {
     const l = this.learning(u.id);
-    return new Response(JSON.stringify({ exported: new Date().toISOString(), account: { ...this.pub(u), termsVersion: u.terms_version, termsAcceptedAt: u.terms_at, ownRiskConfirmedAt: u.risk_at, healthConsentAt: u.health_at, lastLogin: u.last_login }, meetings: this.meetings(u.id), learning: l ? JSON.parse(l.v) : null }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="hatha-yogashale-my-data.json"' } });
+    return new Response(JSON.stringify({ exported: new Date().toISOString(), account: { ...this.pub(u), termsVersion: u.terms_version, termsAcceptedAt: u.terms_at, ownRiskConfirmedAt: u.risk_at, healthConsentAt: u.health_at, lastLogin: u.last_login }, meetings: this.meetings(u.id), bookings: this.myBookings(u.id), learning: l ? JSON.parse(l.v) : null }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="hatha-yogashale-my-data.json"' } });
   }
 
   // ---------- the school's list of students ----------
+  async isAdminKey(k) { return !!this.env.ADMIN_KEY && same(await sha(String(k || '')), await sha(this.env.ADMIN_KEY)); }
   async adminPass() { const t = randomToken(); this.sql.exec('INSERT INTO tokens (hash, uid, kind, expires) VALUES (?, 0, ?, ?)', await sha(t), 'admin', Date.now() + HOUR); return t; }
   async adminList(request, ip) {
     const h = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" };
@@ -300,3 +306,4 @@ export class AccountStore extends DurableObject {
     return page(note + `<p>${rows.length} in total. Injuries are shown only when the student agreed. Handle this list with care.</p>` + rows.map((r) => `<article><h2>${esc(r.first)} ${esc(r.last)}</h2>${esc(r.email)} (${r.verified === 'yes' ? 'confirmed' : 'not confirmed'}), signed up ${esc(r.created.slice(0, 10))}<br>Age ${esc(r.age)}. ${esc(r.background)}. Found yoga through: ${esc(r.heard)}.<br>Known yoga: ${esc(r.known)}. Practising: ${esc(r.practising)}. Kinds: ${esc(r.styles)}.<br>Injuries: ${esc(r.injuries || 'no answer')}${r.injury_note ? `. ${esc(r.injury_note)}` : ''}${sub(r)}</article>`).join(''));
   }
 }
+Object.defineProperties(AccountStore.prototype, Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(booking)).map(([k, d]) => [k, { ...d, enumerable: false }]))); // calendar, bookings and payments (worker/book.js)

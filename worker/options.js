@@ -8,5 +8,5 @@ export const OPTIONS = {
   styles: ['None yet', 'Haṭha', 'Ashtanga', 'Vinyasa', 'Iyengar', 'Kuṇḍalinī', 'Yin or restorative', 'Prāṇāyāma', 'Meditation', 'Bhakti or chanting', 'Other'],
   injuries: ['No injuries', 'Neck', 'Shoulder', 'Elbow, wrist or hand', 'Upper back', 'Lower back', 'Hip', 'Knee', 'Ankle or foot', 'Other'],
 };
-export const TERMS_VERSION = '2026-12-29.2';
+export const TERMS_VERSION = '2026-12-29.3';
 export const RISK = 'I practise at my own risk. I decide what is safe for my body, and I am responsible for any physical injury that happens during my practice.';

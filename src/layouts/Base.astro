@@ -8,7 +8,7 @@ const mark = settings.siteName.split(' ');
 const nav = [['home', '/'], ['about', '/about/'], ['practice', '/practice/', [...CATS, 'sequences'].map((c) => [t(c), `/practice/${c}/`])], ['knowledge', '/knowledge/', subjects.map((s) => [s.title, `/knowledge/${s.id}/`])],
   ['courses', '/courses/', ['beginner', 'intermediate', 'advanced', 'specialised'].map((c) => [t(c), `/courses/#${c}`])],
   ['library', '/library/', [['Search everything', '/library/'], ['Learning pathways', '/pathways/'], ['Quizzes', '/library/quizzes/'], ['Flashcards', '/library/flashcards/'], ['Glossary', '/library/glossary/'], ['References', '/library/references/'], ['Ask Yogi', '/yogi/']]],
-  ['meet', '/meet/'], ['community', '/community/'], ['contact', '/contact/']] as any[];
+  ['book', '/book/'], ['meet', '/meet/'], ['community', '/community/'], ['contact', '/contact/']] as any[];
 const crumbs = path.split('/').filter(Boolean);
 const data = [schema, Astro.site && crumbs.length > 1 && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site.href }, { '@type': 'ListItem', position: 2, name: t('nav.' + crumbs[0]), item: new URL(`/${crumbs[0]}/`, Astro.site).href }, { '@type': 'ListItem', position: 3, name: title }] }].filter(Boolean);
 const cur = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;

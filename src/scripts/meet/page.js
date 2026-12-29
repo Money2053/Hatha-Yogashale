@@ -18,4 +18,20 @@ const make = async (b, body) => { b.disabled = true; const r = await api('meet',
 $('now').onclick = async (e) => { const c = await make(e.currentTarget, {}); if (c) go(c); };
 $('later').onclick = () => { const p = $('plan'); p.hidden = !p.hidden; $('later').setAttribute('aria-expanded', String(!p.hidden)); if (!p.hidden) p.elements.title.focus(); };
 $('plan').onsubmit = async (e) => { e.preventDefault(); const f = e.target, t = f.elements.title.value.trim(), a = f.elements.at.value; if (!t) { say('Please give the meeting a name.', true); return f.elements.title.focus(); } if (!a) { say('Please choose a date and time.', true); return f.elements.at.focus(); } const c = await make(f.querySelector('button'), { title: t, at: new Date(a).toISOString() }); if (c) { f.reset(); $('later').click(); await load(); say('The meeting is saved. Copy the invitation and send it to your students.'); } };
-load();
+// subscription: shown when the school has set a price and payment is open
+import { btn, ask, kr } from '../book/ui.js';
+async function subs() {
+  const r = await api('book'); if (r.status !== 200 || !r.user || r.user.teacher) return; const u = r.user; $('howsub').hidden = u.member; const box = $('subs'), row = el('div', { className: 'row' }), text = [], done = async (x, t) => { await load(); await subs(); say(x.status === 200 ? t : x.error, x.status !== 200); };
+  if (u.sub) {
+    text.push(u.sub.stops ? `Your subscription ends on ${u.subUntil}. No more money is taken.` : `Your subscription is renewed every month until you end it.`);
+    if (!u.sub.stops) row.append(btn('End the subscription', () => ask(box, [`End your subscription? You keep it until ${u.subUntil}, and no more money is taken.`], 'Yes, end it', async () => done(await api('book/unsubscribe', 'POST', {}), 'Your subscription is ended. You keep it until the last paid day.'), 'Keep it'), true));
+    if (u.sub.withdraw) row.append(btn('Withdraw within 14 days', () => ask(box, ['Withdraw from the subscription? It ends at once, and you get your payment back.'], 'Yes, withdraw', async () => done(await api('book/withdraw', 'POST', {}), 'Your subscription is ended and your payment is on its way back.'), 'Keep it'), true));
+  } else if (r.pay.on && r.month && !u.member) {
+    $('howsub').textContent = 'You can subscribe above, under Host a meeting.'; text.push(`Subscription: ${kr(r.month)} a month. Meetings you host have no time limit.${r.pay.test ? ' Test mode: no real money is taken.' : ''}`);
+    row.append(btn('Subscribe', () => ask(box, [`${kr(r.month)} is taken now and then every month, until you end it here. You can withdraw within 14 days and get your money back.`], `Subscribe and pay ${kr(r.month)} a month`, async () => { const x = await api('book/subscribe', 'POST', {}); if (x.url) { location.href = x.url; return new Promise(() => {}); } await done(x, 'Your subscription is active.'); })));
+  }
+  box.replaceChildren(...text.map((t) => el('p', { textContent: t, style: 'margin:0 0 12px' })), row); box.hidden = !text.length;
+}
+const paid = new URLSearchParams(location.search).get('pay'); if (paid) history.replaceState(null, '', location.pathname);
+if (paid) { if (paid === 'done') say('One moment. We are checking your payment.'); let r; for (let i = 0; i < 8; i++) { r = await api('book/check', 'POST', { release: paid === 'back' }); if (r.status !== 200 || !r.open) break; await new Promise((f) => setTimeout(f, 1500)); } say(r.status !== 200 ? r.error : paid === 'back' ? 'You left the payment page. Nothing was paid.' : r.member ? 'Thank you. Your subscription is active.' : 'Your payment is still being processed. Please look again in a few minutes.', r.status !== 200); }
+load(); subs();

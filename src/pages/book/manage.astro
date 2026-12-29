@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro';
+---
+<Base title="Manage classes" description="For the teacher." noindex><Head title="Manage classes" lead="Add classes to the calendar and see who has booked." crumbs={[['Book a class', '/book/']]} /><div class="wrap bk" style="padding-bottom:90px">
+<noscript><p>This page needs JavaScript.</p></noscript><div id="say" class="msg" role="status" tabindex="-1" hidden></div>
+<div id="out" hidden><p>Please log in with your own account first.</p><a class="btn" href="/account/?next=/book/manage/">Log in</a></div>
+<form id="key" class="fm" hidden novalidate><h2 style="margin:0">Are you the teacher?</h2><p style="margin:0">Enter your admin key once. This account can then manage the calendar.</p><label class="f">Admin key<input name="key" type="password" autocomplete="off" /></label><div class="row"><button class="btn">Open the calendar</button></div></form>
+<div id="in" hidden>
+<section id="due" hidden><h2>Refunds</h2><ul class="cl" id="dl"></ul></section>
+<section><h2>Your classes</h2><p><a href="#add">Add a class</a></p><ul class="cl" id="cl"></ul><button type="button" class="btn line" id="more" style="margin-top:18px" hidden>Show all classes</button><p id="none" hidden>There are no classes in the calendar yet. Add your first one below.</p></section>
+<section><h2>Add a class</h2><form id="add" class="fm" novalidate style="scroll-margin-top:110px"><label class="f">Name<input name="title" maxlength="80" placeholder="Morning Haṭha Yoga" /></label>
+<fieldset style="border:0;padding:0;margin:0"><legend>Kind</legend><div class="ch" style="display:flex;flex-wrap:wrap;gap:10px"><label><input type="radio" name="kind" value="group" checked />Group class</label><label><input type="radio" name="kind" value="private" />Private lesson, one student</label></div></fieldset>
+<label class="f">Date and time<small id="tz"></small><input name="at" type="datetime-local" /></label>
+<div class="two"><label class="f">Minutes<input name="minutes" type="number" inputmode="numeric" min="10" max="240" value="60" /></label><label class="f" id="pl">Places<small>At most <span id="mx">7</span></small><input name="places" type="number" inputmode="numeric" min="1" value="7" /></label></div>
+<label class="f">Price per place, in kronor<small>The full price, with VAT if you charge it. Write 0 for a free class.</small><input name="price" type="number" inputmode="decimal" min="0" step="1" value="0" /></label>
+<label class="f">Repeat<select name="weeks"><option value="1">Only once</option>{[2, 4, 6, 8, 10, 12].map((n) => <option value={n}>{`Every week, ${n} times`}</option>)}</select></label>
+<label class="f">About the class<small>For example the level, and what students need.</small><textarea name="note" rows="3" maxlength="600"></textarea></label><div class="row"><button class="btn">Add to the calendar</button></div></form></section>
+<section><h2>Payment</h2><p id="ps"></p><form id="conf" class="fm" novalidate><label class="f">Subscription price per month, in kronor<small>Students can then host meetings without a time limit. Leave it empty to offer no subscription.</small><input name="month" type="number" inputmode="decimal" min="0" step="1" /></label>
+<label class="f">Payment without Stripe<small>While Stripe is not connected, students see this text when they book. Example: Pay with Swish to 123 456 78 90 and write your name. You mark the booking as paid yourself.</small><textarea name="note" rows="3" maxlength="300"></textarea></label><div class="row"><button class="btn">Save</button></div></form></section></div>
+</div><script>import '../../scripts/book/manage.js';</script></Base>
+<style is:global>@import '../../styles/book.css';</style>
