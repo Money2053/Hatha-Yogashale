@@ -4,7 +4,7 @@ import subjects from '../data/subjects.json';
 import pathways from '../data/pathways.json';
 const strings: Record<string, Record<string, string>> = { en };
 export const t = (key: string, locale = 'en') => strings[locale]?.[key] ?? strings.en[key] ?? key;
-export const CATS = ['asana', 'pranayama', 'meditation', 'mudra', 'bandha'] as const;
+export const CATS = ['asana', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha'] as const;
 export { subjects, pathways };
 export const slug = (e: { id: string }) => e.id.split('/').slice(1).join('/');
 const rank = (d: any) => d.modules ? ['beginner', 'intermediate', 'advanced', 'specialised'].indexOf(d.category) : d.order ?? d.minutes ?? 0;

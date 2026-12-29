@@ -33,6 +33,8 @@ const lock = (y, on, t) => `<circle cx="160" cy="${y}" r="${on ? 9 : 6}" fill="$
 const body = (n) => seat('sukhasana') + [62, 114, 158].map((y, i) => lock(y, i === n)).join('');
 const JAL = 0.8016; // the same for the side view with the chin lowered
 const SIDE = 0.8126; // width of the side view compared with its height, set for a height of 150
+// rest at night; the moon grows with the length of the session, from a thin crescent to full
+const night = (k) => { const r = 23, x = 244, y = 52, a = Math.abs(1 - 2 * k) * r; return wrap('#22362F', `<circle cx="${x}" cy="${y}" r="46" fill="#2E463C"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3B5448"/><path d="M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}A${a} ${r} 0 0 ${k > 0.5 ? 1 : 0} ${x} ${y - r}Z" fill="#EBD9AE"/>${[[36, 34], [74, 62], [118, 28], [158, 58], [196, 26], [290, 104], [52, 98], [186, 96], [128, 88]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${i % 3 ? 1.3 : 2}" fill="#D9CFAE"/>`).join('')}<path d="M0 168C70 160 240 160 320 168V200H0Z" fill="#2E463C"/><path d="M34 178H286" stroke="${O}" stroke-width="7" stroke-linecap="round"/>` + place('savasana', -62, -106, 440, 292)); };
 const T = {
   'diaphragmatic-breathing': () => wrap(L, `<path d="M22 171H298" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>` + place('supine-breath', -60, -115, 500, 312)),
   'nadi-shodhana': () => wrap(L, full('hand-nadi')),
@@ -41,6 +43,7 @@ const T = {
   'breath-awareness': () => wrap('#DDE6DF', [110, 84, 58].map((r, i) => `<circle cx="160" cy="104" r="${r}" fill="${['#D2DED4', '#C5D4C8', '#B8CABD'][i]}"/>`).join('') + seat('dhyana')),
   'body-scan': () => wrap('#E9E3D5', ground() + place('savasana', -40, -46, 400, 250) + [50, 94, 138, 211, 268].map((x, i) => `<circle cx="${x}" cy="${[163, 164, 165, 169, 168][i]}" r="5" fill="${O}" stroke="${C}" stroke-width="1.6"/>`).join('') + `<path d="M50 132H268" stroke="${O}" stroke-width="1.8" stroke-dasharray="4 5"/>`),
   trataka: () => wrap('#33493E', `<circle cx="244" cy="98" r="46" fill="#48604F"/><circle cx="244" cy="98" r="24" fill="#6F7B58"/>` + pic('seat-side', 30, 30, 150 * SIDE, 150) + `<path d="M84 53L230 94" stroke="#D9C79C" stroke-width="1.8" stroke-dasharray="3 6"/><rect x="238" y="112" width="12" height="54" rx="2" fill="${C}"/><path d="M244 84C252 96 252 106 244 110C236 106 236 96 244 84Z" fill="#E6BE6A"/><path d="M226 168h36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`),
+  'yoga-nidra-15': () => night(0.16), 'yoga-nidra-30': () => night(0.5), 'yoga-nidra-45': () => night(0.78), 'yoga-nidra-60': () => night(1), 'yoga-nidra': () => night(0.5),
   'jnana-mudra': () => wrap('#F1E9D8', full('hand-jnana')),
   'dhyana-mudra': () => wrap('#E3E8DC', full('hand-dhyana')),
   'anjali-mudra': () => wrap('#EFE6D4', full('hand-anjali')),

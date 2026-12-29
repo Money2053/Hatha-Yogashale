@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-sanskrit.mjs && node scripts/check-images.mjs && node scripts/fetch-photos.mjs && node scripts/copy-editor.mjs && node scripts/copy-meet.mjs",
+    "prebuild": "node scripts/check-sanskrit.mjs && node scripts/check-images.mjs && node scripts/fetch-photos.mjs && node scripts/copy-editor.mjs && node scripts/copy-meet.mjs && node scripts/nidra/build.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "voices": "node scripts/voice-lines.mjs"

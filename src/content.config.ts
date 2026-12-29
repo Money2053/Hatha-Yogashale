@@ -8,7 +8,7 @@ const level = z.enum(['beginner', 'intermediate', 'advanced']);
 const base = { title: z.string(), summary: z.string(), draft: z.boolean().default(true) };
 export const collections = {
   practices: defineCollection({ loader: load('practices'), schema: z.object({ ...base,
-    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'pranayama', 'meditation', 'mudra', 'bandha']),
+    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha']), nidra: z.number().optional(),
     level, order: z.number().default(999), minutes: z.number(), figure: z.string().optional(), figure2: z.string().optional(), image: z.string().optional(), video: z.string().optional(),
     position: z.string().optional(), steps: list, breathing: z.string().optional(), anatomy: z.string().optional(), duration: z.string().optional(),
     pattern: z.array(z.object({ label: z.string(), seconds: z.number() })).default([]), rounds: z.number().optional(), objectives: list, pronunciation: z.string().optional(), phases: z.array(z.number()).optional(), diagram: z.string().optional(),
