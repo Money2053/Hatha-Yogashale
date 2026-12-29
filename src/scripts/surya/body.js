@@ -1,5 +1,5 @@
 // The yogi of the Sun Salutation: one body, one skeleton, every position of the round, drawn live with WebGL2.
-//   const y = await yogi(canvas); y.draw(place, {yaw, pitch, mirror}); place: 0 to 10, whole numbers are the ten positions
+//   const y = await yogi(canvas); y.draw(place, {yaw, pitch, mirror}); place: 0 to 11, whole numbers are the twelve positions
 // The body comes from MakeHuman (CC0). The postures are written in scripts/figures/surya.py.
 export const START = { yaw: 0.42, pitch: 0.10 };
 export async function yogi(cv, url = '/surya/body.bin') {

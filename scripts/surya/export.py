@@ -11,6 +11,8 @@ E_=np.concatenate([TR[:,[0,1]],TR[:,[1,2]],TR[:,[2,0]]]);AD=sp.coo_matrix((np.on
 ax=abs(R[:,0]);el=lambda c,r:np.clip(1.6-1.6*(((ax-c[0])/r[0])**2+((R[:,1]-c[1])/r[1])**2+((R[:,2]-c[2])/r[2])**2),0,1)
 m=np.maximum(el((.150,.0,1.215),(.105,.14,.165)),el((.100,-.01,.855),(.15,.17,.17)));m[NB:]=0
 for k in range(int(__import__('os').environ.get('IT','60'))): DW+=(AD@DW/DG[:,None]-DW)*(m*.8)[:,None]
+t_=np.clip((float(__import__('os').environ.get('WAIST','.93'))-R[:,2])/.11,0,1);t_=t_*t_*(3-2*t_)   # the waistband stays with the pelvis
+for n_ in('thigh_l','thigh_r'): k_=D['bones'].index(n_);mv=DW[:,k_]*(1-t_);DW[:,k_]-=mv;DW[:,D['bones'].index('pelvis')]+=mv
 ix=np.argsort(-DW,1)[:,:4];w4=np.take_along_axis(DW,ix,1);bad=DW.sum(1)<.01;w4=w4/np.maximum(w4.sum(1,keepdims=True),1e-9);w4[bad]=WB[bad];ix[bad]=WI[bad];wi=ix.astype('u1').tobytes();wb=np.round(w4*255).astype('u1').tobytes()
 with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.goto('file:///home/claude/builder/et.html')

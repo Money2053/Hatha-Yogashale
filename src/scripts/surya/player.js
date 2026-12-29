@@ -1,6 +1,6 @@
-// Guides the rounds: mantra, then ten postures, with the yogi, the words and the voice on one clock.
+// Guides the rounds: mantra, then twelve postures, with the yogi, the words and the voice on one clock.
 import { yogi, START } from './body.js'; import { write, today, wake } from '../store.js'; import S from '../../data/surya.json';
-const $ = (i) => document.getElementById(i), R = $('sn'), cv = $('sc'), K = 'hys-surya', P = S.positions, BR = { in: 'Breathe in', out: 'Breathe out', easy: 'Breathe easily' }, MANTRA = 5.9;
+const $ = (i) => document.getElementById(i), R = $('sn'), cv = $('sc'), K = 'hys-surya', P = S.positions, BR = { in: 'Breathe in', out: 'Breathe out', easy: 'Breathe normally' }, MANTRA = 5.9;
 let Y = null, view = { yaw: 0.35, pitch: START.pitch }, want = null, on = false, t = 0, last = 0, seg = -1, free = 0, sleep, ended = false, moved = null, drawn = '';
 let pref = { spd: 'medium', rn: '12', vc: 'male', sd: 'all' }; try { pref = { ...pref, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch {}
 const radio = () => R.querySelector('[name=spd]:checked')?.value || 'medium', keep = () => { try { localStorage.setItem(K, JSON.stringify({ spd: radio(), rn: $('rn').value, vc: $('vc').value, sd: $('sd').value })); } catch {} };
@@ -11,16 +11,16 @@ const au = new Audio(), clips = new Map(); au.preload = 'auto';
 const url = (n) => { const k = `${$('vc').value}/${n}`; if (!clips.has(k)) clips.set(k, fetch(`/surya/voice/${k}.mp3`).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b)).catch(() => { clips.delete(k); return null; })); return clips.get(k); };
 let turn = 0; async function say(n, must) { const me = ++turn, u = await url(n); if (me !== turn || (!on && !must)) return; if (!u) return fail(); au.src = u; try { await au.play(); fail(''); } catch (e) { if (e.name !== 'AbortError') fail(); } }
 const fail = (x = 'No sound could be played. Check your connection and the volume. The movement goes on.') => { $('se').textContent = x; $('se').hidden = !x; }, hush = () => { turn++; au.pause(); };
-const right = (r) => r % 2 === 0, clip = (r, i) => `${radio()}-${i}${i === 3 || i === 8 ? (right(r) ? 'r' : 'l') : ''}`;
-const ahead = (r) => { if ($('sd').value === 'off') return; url(`mantra-${(r % 12) + 1}`); if ($('sd').value === 'all') for (let i = 1; i <= 10; i++) url(clip(r, i)); };
+const right = (r) => r % 2 === 0, clip = (r, i) => `${radio()}-${i}${i === 4 || i === 9 ? (right(r) ? 'r' : 'l') : ''}`;
+const ahead = (r) => { if ($('sd').value === 'off') return; url(`mantra-${(r % 12) + 1}`); if ($('sd').value === 'all') for (let i = 2; i <= 12; i++) url(clip(r, i)); };
 
 // ---------- the plan ----------
-const plan = () => { const s = S.speeds[radio()], rounds = +$('rn').value, one = MANTRA + 10 * (s.move + s.hold); return { s, rounds, one, all: rounds * one }; };
-const where = () => { const p = plan(), r = Math.min(p.rounds - 1, Math.floor(t / p.one)), x = t - r * p.one; if (x < MANTRA) return { r, i: 0, k: 0 }; const y = x - MANTRA, n = p.s.move + p.s.hold, i = Math.min(9, Math.floor(y / n)); return { r, i: i + 1, k: Math.min(1, (y - i * n) / p.s.move) }; };
+const plan = () => { const s = S.speeds[radio()], rounds = +$('rn').value, one = MANTRA + 11 * (s.move + s.hold); return { s, rounds, one, all: rounds * one }; };
+const where = () => { const p = plan(), r = Math.min(p.rounds - 1, Math.floor(t / p.one)), x = t - r * p.one; if (x < MANTRA) return { r, i: 1, k: 1 }; const y = x - MANTRA, n = p.s.move + p.s.hold, i = Math.min(10, Math.floor(y / n)); return { r, i: i + 2, k: Math.min(1, (y - i * n) / p.s.move) }; };
 const f = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
 function words(w) {
-  const p = P[w.i - 1], m = S.mantras[w.r % 12], n = plan().rounds; $('sr').textContent = `Round ${w.r + 1} of ${n}`; $('sb').textContent = p ? `${w.i} of 10. ${BR[p.breath]}` : 'Mantra'; $('st').textContent = p ? p.name : 'Palms together'; $('ss').textContent = p ? p.sa : `Greeting to ${m.to}`;
-  $('sm').hidden = false; $('sm').children[0].textContent = m.deva; $('sm').children[1].textContent = m.iast; mark('pl', w.i); mark('ml', w.i ? 0 : (w.r % 12) + 1);
+  const p = P[w.i - 1], m = S.mantras[w.r % 12], n = plan().rounds; $('sr').textContent = `Round ${w.r + 1} of ${n}`; const [name, sa] = p.other && !right(w.r) ? p.other : [p.name, p.sa]; $('sb').textContent = w.i === 1 ? `1 of 12. Greeting to ${m.to}` : `${w.i} of 12. ${BR[p.breath]}`; $('st').textContent = name; $('ss').textContent = sa;
+  $('sm').hidden = false; $('sm').children[0].textContent = m.deva; $('sm').children[1].textContent = m.iast; mark('pl', w.i); mark('ml', w.i > 1 ? 0 : (w.r % 12) + 1);
 }
 const mark = (l, n) => [...$(l).children].forEach((e, i) => e.classList.toggle('on', i === n - 1));
 function paint() { const p = plan(); $('si').style.width = `${Math.min(100, t / p.all * 100)}%`; $('tm').textContent = t > 0 && !ended ? `${f(p.all - t)} left` : `${p.rounds} ${p.rounds === 1 ? 'round' : 'rounds'}, about ${Math.max(1, Math.round(p.all / 60))} ${Math.round(p.all / 60) <= 1 ? 'minute' : 'minutes'}`; $('go').textContent = on ? 'Pause' : t > 0 && !ended ? 'Continue' : ended ? 'Start again' : 'Start'; $('re').hidden = on || !t || ended; $('nx').hidden = p.rounds < 2 || ended; $('nx').disabled = where().r >= p.rounds - 1; }
@@ -34,7 +34,7 @@ function tick(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now; let busy = on || !!moved;
   if (want !== null) { const d = want - view.yaw; if (Math.abs(d) < 0.004) { view.yaw = want; want = null; } else { view.yaw += d * Math.min(1, dt * 6); busy = true; } }
   if (on) {
-    t += dt; const p = plan(); if (t >= p.all) finish(); else { const w = where(), s = w.r * 11 + w.i; if (s !== seg) { seg = s; words(w); const a = $('sd').value; if (!w.i) { if (a !== 'off') say(`mantra-${(w.r % 12) + 1}`); ahead(w.r); if (w.r + 1 < p.rounds) setTimeout(() => ahead(w.r + 1), 4000); } else if (a === 'all') say(clip(w.r, w.i)); } show(w.i ? w.i - 1 + w.k : 0, !right(w.r)); }
+    t += dt; const p = plan(); if (t >= p.all) finish(); else { const w = where(), s = w.r * 13 + w.i; if (s !== seg) { seg = s; words(w); const a = $('sd').value; if (w.i === 1) { if (a !== 'off') say(`mantra-${(w.r % 12) + 1}`); ahead(w.r); if (w.r + 1 < p.rounds) setTimeout(() => ahead(w.r + 1), 4000); } else if (a === 'all') say(clip(w.r, w.i)); } show(w.i > 1 ? w.i - 2 + w.k : 0, !right(w.r)); }
     paint();
   } else if (moved) { moved.k = Math.min(1, moved.k + dt / 1.6); show(moved.a + (moved.b - moved.a) * moved.k, false); if (moved.k >= 1) moved = null; } else show(from, t > 0 && !ended ? !right(where().r) : false);
   if (busy || on) requestAnimationFrame(tick); else spin = false;
@@ -42,16 +42,16 @@ function tick(now) {
 const near = () => R.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 const run = () => { if (!spin) { spin = true; last = performance.now(); requestAnimationFrame(tick); } };
 function start() { if (ended) { t = 0; ended = false; } moved = null; on = true; seg = -1; sleep ??= wake(); au.src || (au.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='); au.play().catch(() => {}); paint(); run(); if (R.getBoundingClientRect().top < 60 || $('sb').getBoundingClientRect().bottom > innerHeight - 60) near(); }
-function pause() { if (!on) return; const w = where(); from = w.i ? w.i - 1 + w.k : 0; on = false; hush(); sleep?.(); sleep = null; paint(); }
-function finish() { on = false; ended = true; from = 0; t = plan().all; sleep?.(); sleep = null; $('sb').textContent = 'Complete'; $('st').textContent = 'Stand still, and feel your breath'; $('ss').textContent = ''; $('sm').hidden = true; mark('pl', 0); mark('ml', 0); if ($('sd').value === 'all') say('end', true); write((s) => { s.done[R.dataset.key] = Date.now(); s.sessions.push({ d: today(), m: Math.max(1, Math.round(plan().all / 60)), k: R.dataset.key }); }); const m = document.querySelector('[data-toggle=done]'); if (m) { m.setAttribute('aria-pressed', 'true'); m.textContent = m.dataset.on; } }
+function pause() { if (!on) return; const w = where(); from = w.i > 1 ? w.i - 2 + w.k : 0; on = false; hush(); sleep?.(); sleep = null; paint(); }
+function finish() { on = false; ended = true; from = 0; t = plan().all; sleep?.(); sleep = null; $('sb').textContent = 'Complete'; $('st').textContent = 'Lie down on your back and relax'; $('ss').textContent = ''; $('sm').hidden = true; mark('pl', 0); mark('ml', 0); if ($('sd').value === 'all') say('end', true); write((s) => { s.done[R.dataset.key] = Date.now(); s.sessions.push({ d: today(), m: Math.max(1, Math.round(plan().all / 60)), k: R.dataset.key }); }); const m = document.querySelector('[data-toggle=done]'); if (m) { m.setAttribute('aria-pressed', 'true'); m.textContent = m.dataset.on; } }
 $('go').onclick = () => (on ? pause() : start());
 $('nx').onclick = () => { const p = plan(), r = where().r; if (r + 1 < p.rounds) { t = (r + 1) * p.one; from = 0; seg = -1; words(where()); hush(); if (!on) run(); paint(); } };
-$('re').onclick = () => { t = 0; from = 0; seg = -1; ended = false; $('sr').textContent = ''; $('sm').hidden = true; $('sb').textContent = 'Ten postures, twelve mantras'; $('st').textContent = 'Choose your pace, then press Start'; $('ss').textContent = ''; mark('pl', 0); mark('ml', 0); paint(); run(); };
+$('re').onclick = () => { t = 0; from = 0; seg = -1; ended = false; $('sr').textContent = ''; $('sm').hidden = true; $('sb').textContent = 'Twelve postures, twelve mantras'; $('st').textContent = 'Choose your pace, then press Start'; $('ss').textContent = ''; mark('pl', 0); mark('ml', 0); paint(); run(); };
 // a new pace or number of rounds keeps the place in the practice
 let old = plan(); const change = () => { const p = plan(), r = Math.floor(t / old.one), x = t - r * old.one; if (t > 0 && !ended) { const n = old.s.move + old.s.hold, y = x < MANTRA ? x : MANTRA + (x - MANTRA) / n * (p.s.move + p.s.hold); t = Math.min(r, p.rounds - 1) * p.one + y; } old = p; keep(); paint(); if (t > 0 && !ended) $('sr').textContent = `Round ${where().r + 1} of ${p.rounds}`; };
 R.querySelectorAll('[name=spd]').forEach((e) => (e.onchange = change)); $('rn').onchange = change; $('vc').onchange = keep; $('sd').onchange = () => { keep(); if ($('sd').value === 'off') hush(); };
 // tap a posture or a mantra
-$('pl').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; pause(); const n = +b.dataset.p, p = P[n - 1]; moved = { a: from, b: n, k: 0 }; if (Math.abs(moved.a - n) > 5 && moved.a === 0) moved.a = 10; from = n; t = 0; ended = false; seg = -1; $('sr').textContent = ''; $('sm').hidden = true; $('sb').textContent = `${n} of 10. ${BR[p.breath]}`; $('st').textContent = p.name; $('ss').textContent = p.sa; mark('pl', n); mark('ml', 0); paint(); run(); near(); };
+$('pl').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; pause(); const n = +b.dataset.p, p = P[n - 1]; moved = { a: from, b: n - 1, k: 0 }; if (n > 7 && moved.a === 0) moved.a = 11; if (n < 5 && moved.a === 11) moved.a = 0; from = n - 1; t = 0; ended = false; seg = -1; $('sr').textContent = ''; $('sm').hidden = true; $('sb').textContent = `${n} of 12. ${BR[p.breath]}`; $('st').textContent = p.name; $('ss').textContent = p.sa; mark('pl', n); mark('ml', 0); paint(); run(); near(); };
 $('ml').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) return; pause(); mark('ml', +b.dataset.m); say(`mantra-${b.dataset.m}`, true); };
 // turn him with a finger, the mouse or the buttons
 const cams = [...R.querySelectorAll('.cam button')], cam = () => cams.forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.y - (want ?? view.yaw)) < 0.05)));

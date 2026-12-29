@@ -1,25 +1,202 @@
-{"positions":[
-{"name":"Raised arms","sa":"Ūrdhva Hastāsana","breath":"in","how":"Raise the arms beside the head and join the palms. Lift the chest, and bend back only as far as it feels easy.","body":"The back and the shoulders lift. The front of the body lengthens."},
-{"name":"Hands to feet","sa":"Hasta Pādāsana","breath":"out","how":"Fold from the hips and place the hands beside the feet. Bend the knees if the floor is far away.","body":"The backs of the legs and the back lengthen. The thighs hold you."},
-{"name":"One leg back","sa":"Aśva Sañcālanāsana","breath":"in","how":"Step one leg far back and lower the knee. Come onto the fingertips, open the chest and look up. The hands stay beside the front foot.","body":"The front of the back hip lengthens. The front thigh works."},
-{"name":"Straight line","sa":"Dvipāda Prasaraṇāsana","breath":"out","how":"Step the other leg back. Head, hips and heels form one straight line. The shoulders are above the hands.","body":"The belly, the shoulders, the arms and the thighs hold the line."},
-{"name":"Eight points","sa":"Aṣṭāṅga Namaskāra","breath":"easy","how":"Lower the knees, then the chest and the chin. Eight points touch the floor: two feet, two knees, two hands, chest and chin. The hips stay up. Do not hold the breath.","body":"The chest and the backs of the arms lower you slowly."},
-{"name":"Cobra","sa":"Bhujaṅgāsana","breath":"in","how":"Slide forward, lay the tops of the feet down and lift the chest. The elbows stay close and a little bent.","body":"The muscles along the spine lift you. The belly and the chest lengthen."},
-{"name":"Downward-facing dog","sa":"Adho Mukha Śvānāsana","breath":"out","how":"Tuck the toes and lift the hips up and back. Lengthen the back first, then let the heels sink.","body":"The shoulders and the back work. The calves and the backs of the legs lengthen."},
-{"name":"One leg forward","sa":"Aśva Sañcālanāsana","breath":"in","how":"Bring the foot that stepped back first forward between the hands. Lower the other knee and look up.","body":"The belly lifts the leg forward. The front of the back hip lengthens."},
-{"name":"Hands to feet","sa":"Hasta Pādāsana","breath":"out","how":"Bring the other foot forward and fold. Let the head hang.","body":"The backs of the legs and the back lengthen."},
-{"name":"Prayer","sa":"Namaskārāsana","breath":"in","how":"Come up with a long back and join the palms at the heart. Breathe out here before the next mantra.","body":"The hips and the back bring you up. Then the whole body stands at ease."}],
-"mantras":[
-{"iast":"oṃ hrāṃ mitrāya namaḥ","deva":"ॐ ह्रां मित्राय नमः","say":"Om hraam mi-TRAA-ya na-ma-ha","to":"Mitra, the friend of all"},
-{"iast":"oṃ hrīṃ ravaye namaḥ","deva":"ॐ ह्रीं रवये नमः","say":"Om hreem RA-va-yay na-ma-ha","to":"Ravi, the radiant one"},
-{"iast":"oṃ hrūṃ sūryāya namaḥ","deva":"ॐ ह्रूं सूर्याय नमः","say":"Om hroom soor-YAA-ya na-ma-ha","to":"Sūrya, the sun who sets all in motion"},
-{"iast":"oṃ hraiṃ bhānave namaḥ","deva":"ॐ ह्रैं भानवे नमः","say":"Om hraim BHAA-na-vay na-ma-ha","to":"Bhānu, the one who shines"},
-{"iast":"oṃ hrauṃ khagāya namaḥ","deva":"ॐ ह्रौं खगाय नमः","say":"Om hraum kha-GAA-ya na-ma-ha","to":"Khaga, who moves through the sky"},
-{"iast":"oṃ hraḥ pūṣṇe namaḥ","deva":"ॐ ह्रः पूष्णे नमः","say":"Om hra-ha POOSH-nay na-ma-ha","to":"Pūṣan, who nourishes"},
-{"iast":"oṃ hrāṃ hiraṇyagarbhāya namaḥ","deva":"ॐ ह्रां हिरण्यगर्भाय नमः","say":"Om hraam hi-ran-ya-gar-BHAA-ya na-ma-ha","to":"Hiraṇyagarbha, the golden womb"},
-{"iast":"oṃ hrīṃ marīcaye namaḥ","deva":"ॐ ह्रीं मरीचये नमः","say":"Om hreem ma-REE-cha-yay na-ma-ha","to":"Marīci, the ray of light"},
-{"iast":"oṃ hrūṃ ādityāya namaḥ","deva":"ॐ ह्रूं आदित्याय नमः","say":"Om hroom aa-dit-YAA-ya na-ma-ha","to":"Āditya, the son of Aditi"},
-{"iast":"oṃ hraiṃ savitre namaḥ","deva":"ॐ ह्रैं सवित्रे नमः","say":"Om hraim sa-VI-tray na-ma-ha","to":"Savitṛ, who awakens life"},
-{"iast":"oṃ hrauṃ arkāya namaḥ","deva":"ॐ ह्रौं अर्काय नमः","say":"Om hraum ar-KAA-ya na-ma-ha","to":"Arka, who is worthy of praise"},
-{"iast":"oṃ hraḥ bhāskarāya namaḥ","deva":"ॐ ह्रः भास्कराय नमः","say":"Om hra-ha bhaas-ka-RAA-ya na-ma-ha","to":"Bhāskara, the maker of light"}],
-"speeds":{"slow":{"name":"Slow","move":4.2,"hold":4.4,"about":"To learn it. A full breath in every posture."},"medium":{"name":"Medium","move":2.7,"hold":2.3,"about":"One calm breath in or out for each movement."},"fast":{"name":"Fast","move":1.8,"hold":1.2,"about":"A flowing round, when you know the way."}}}
+{
+ "positions": [
+  {
+   "name": "Prayer",
+   "sa": "Praṇāmāsana",
+   "breath": "easy",
+   "how": "Stand straight with the feet together. Join the palms in front of the chest.",
+   "body": "The whole body stands at ease."
+  },
+  {
+   "name": "Raised arms, bending back",
+   "sa": "Hasta Uttānāsana",
+   "breath": "in",
+   "how": "Keep the palms joined and stretch the arms up, close to the ears. Raise the arms and breathe in at the same time. Then bend the arms, the head and the back backwards from the waist, only as far as it feels safe. Breathe normally when you are there.",
+   "body": "The front of the body lengthens. The back, the shoulders and the hips support you."
+  },
+  {
+   "name": "Hands to feet",
+   "sa": "Pādahastāsana",
+   "breath": "out",
+   "how": "Fold from the waist. The back comes parallel to the floor first, and then further down. The arms stay near the ears, and the palms come close to the feet. Keep the knees straight and bring the forehead towards them. Breathe normally when you are there.",
+   "body": "The backs of the legs and the back lengthen."
+  },
+  {
+   "name": "Left foot in front",
+   "sa": "Vāma Aśvasañcālanāsana",
+   "breath": "easy",
+   "how": "Take the right leg far back. The knee rests on the floor and the toes are tucked. The hands and the front foot stay firmly in place, with the front knee between the hands. Lift the head and look up.",
+   "body": "The front of the right hip lengthens. The left thigh works.",
+   "other": [
+    "Right foot in front",
+    "Dakṣiṇa Aśvasañcālanāsana"
+   ]
+  },
+  {
+   "name": "Mountain",
+   "sa": "Parvatāsana",
+   "breath": "easy",
+   "how": "Keep the hands where they are. Take the left leg back too. The heels touch each other. Lift the hips, stretch the whole back of the body and let the heels sink towards the floor. Look towards the navel or the knees.",
+   "body": "The shoulders and the back work. The calves and the backs of the legs lengthen."
+  },
+  {
+   "name": "Eight points",
+   "sa": "Sāṣṭāṅgāsana",
+   "breath": "easy",
+   "how": "Lower the body to the floor. Eight points touch it: the toes of both feet, both knees, both hands, the chest and the chin. The belly and the hips stay a little raised.",
+   "body": "The chest and the backs of the arms lower you slowly."
+  },
+  {
+   "name": "Cobra",
+   "sa": "Bhujaṅgāsana",
+   "breath": "easy",
+   "how": "Draw the chest forward and up. The elbows stay bent, the knees are on the floor, and the tops of the feet lie flat. Bend the spine and the neck back, and look towards the ceiling.",
+   "body": "The muscles along the spine lift you. The belly and the chest lengthen."
+  },
+  {
+   "name": "Mountain",
+   "sa": "Parvatāsana",
+   "breath": "easy",
+   "how": "Keep the hands where they are. Tuck the toes. The heels touch each other. Lift the hips, stretch the whole back of the body and let the heels sink towards the floor. Look towards the navel or the knees.",
+   "body": "The shoulders and the back work. The calves and the backs of the legs lengthen."
+  },
+  {
+   "name": "Right foot in front",
+   "sa": "Dakṣiṇa Aśvasañcālanāsana",
+   "breath": "easy",
+   "how": "Bring the right foot forward between the hands. The left leg stays far back. The knee rests on the floor and the toes are tucked. The hands and the front foot stay firmly in place, with the front knee between the hands. Lift the head and look up.",
+   "body": "The belly lifts the leg forward. The front of the left hip lengthens.",
+   "other": [
+    "Left foot in front",
+    "Vāma Aśvasañcālanāsana"
+   ]
+  },
+  {
+   "name": "Hands to feet",
+   "sa": "Pādahastāsana",
+   "breath": "out",
+   "how": "Bring the left foot forward beside the right. Fold from the waist. The back comes parallel to the floor first, and then further down. The arms stay near the ears, and the palms come close to the feet. Keep the knees straight and bring the forehead towards them. Breathe normally when you are there.",
+   "body": "The backs of the legs and the back lengthen."
+  },
+  {
+   "name": "Raised arms, bending back",
+   "sa": "Hasta Uttānāsana",
+   "breath": "in",
+   "how": "Keep the palms joined and stretch the arms up, close to the ears. Raise the arms and breathe in at the same time. Then bend the arms, the head and the back backwards from the waist, only as far as it feels safe. Breathe normally when you are there.",
+   "body": "The front of the body lengthens. The back, the shoulders and the hips support you."
+  },
+  {
+   "name": "Prayer",
+   "sa": "Praṇāmāsana",
+   "breath": "easy",
+   "how": "Stand straight with the feet together. Join the palms in front of the chest.",
+   "body": "The whole body comes back to rest."
+  }
+ ],
+ "mantras": [
+  {
+   "iast": "oṃ hrāṃ mitrāya namaḥ",
+   "deva": "ॐ ह्रां मित्राय नमः",
+   "say": "Om hraam mi-TRAA-ya na-ma-ha",
+   "to": "Mitra, the friend of all"
+  },
+  {
+   "iast": "oṃ hrīṃ ravaye namaḥ",
+   "deva": "ॐ ह्रीं रवये नमः",
+   "say": "Om hreem RA-va-yay na-ma-ha",
+   "to": "Ravi, the radiant one"
+  },
+  {
+   "iast": "oṃ hrūṃ sūryāya namaḥ",
+   "deva": "ॐ ह्रूं सूर्याय नमः",
+   "say": "Om hroom soor-YAA-ya na-ma-ha",
+   "to": "Sūrya, the sun who sets all in motion"
+  },
+  {
+   "iast": "oṃ hraiṃ bhānave namaḥ",
+   "deva": "ॐ ह्रैं भानवे नमः",
+   "say": "Om hraim BHAA-na-vay na-ma-ha",
+   "to": "Bhānu, the one who shines"
+  },
+  {
+   "iast": "oṃ hrauṃ khagāya namaḥ",
+   "deva": "ॐ ह्रौं खगाय नमः",
+   "say": "Om hraum kha-GAA-ya na-ma-ha",
+   "to": "Khaga, who moves through the sky"
+  },
+  {
+   "iast": "oṃ hraḥ pūṣṇe namaḥ",
+   "deva": "ॐ ह्रः पूष्णे नमः",
+   "say": "Om hra-ha POOSH-nay na-ma-ha",
+   "to": "Pūṣan, who nourishes"
+  },
+  {
+   "iast": "oṃ hrāṃ hiraṇyagarbhāya namaḥ",
+   "deva": "ॐ ह्रां हिरण्यगर्भाय नमः",
+   "say": "Om hraam hi-ran-ya-gar-BHAA-ya na-ma-ha",
+   "to": "Hiraṇyagarbha, the golden womb"
+  },
+  {
+   "iast": "oṃ hrīṃ marīcaye namaḥ",
+   "deva": "ॐ ह्रीं मरीचये नमः",
+   "say": "Om hreem ma-REE-cha-yay na-ma-ha",
+   "to": "Marīci, the ray of light"
+  },
+  {
+   "iast": "oṃ hrūṃ ādityāya namaḥ",
+   "deva": "ॐ ह्रूं आदित्याय नमः",
+   "say": "Om hroom aa-dit-YAA-ya na-ma-ha",
+   "to": "Āditya, the son of Aditi"
+  },
+  {
+   "iast": "oṃ hraiṃ savitre namaḥ",
+   "deva": "ॐ ह्रैं सवित्रे नमः",
+   "say": "Om hraim sa-VI-tray na-ma-ha",
+   "to": "Savitṛ, who awakens life"
+  },
+  {
+   "iast": "oṃ hrauṃ arkāya namaḥ",
+   "deva": "ॐ ह्रौं अर्काय नमः",
+   "say": "Om hraum ar-KAA-ya na-ma-ha",
+   "to": "Arka, who is worthy of praise"
+  },
+  {
+   "iast": "oṃ hraḥ bhāskarāya namaḥ",
+   "deva": "ॐ ह्रः भास्कराय नमः",
+   "say": "Om hra-ha bhaas-ka-RAA-ya na-ma-ha",
+   "to": "Bhāskara, the maker of light"
+  }
+ ],
+ "speeds": {
+  "slow": {
+   "name": "Slow",
+   "move": 4.2,
+   "hold": 4.4,
+   "about": "To learn it. A full breath in every posture."
+  },
+  "medium": {
+   "name": "Medium",
+   "move": 2.7,
+   "hold": 2.3,
+   "about": "One calm breath in or out for each movement."
+  },
+  "fast": {
+   "name": "Fast",
+   "move": 1.8,
+   "hold": 1.2,
+   "about": "A flowing round, when you know the way."
+  }
+ },
+ "verses": [
+  {
+   "deva": "आदित्यस्य नमस्कारं ये कुर्वन्ति दिने दिने ।\nआयुः प्रज्ञा बलं वीर्यं तेजस्तेषां च जायते ॥",
+   "iast": "ādityasya namaskāraṃ ye kurvanti dine dine |\nāyuḥ prajñā balaṃ vīryaṃ tejas teṣāṃ ca jāyate ||",
+   "en": "Those who practise Sūrya Namaskāra every day are blessed with long life, intellect, strength, vigour and vitality."
+  },
+  {
+   "deva": "आदित्यस्य नमस्कारं ये कुर्वन्ति दिने दिने ।\nजन्मान्तरसहस्रेषु दारिद्र्यं नोपजायते ॥",
+   "iast": "ādityasya namaskāraṃ ye kurvanti dine dine |\njanmāntarasahasreṣu dāridryaṃ nopajāyate ||",
+   "en": "Those who practise Sūrya Namaskāra every day do not become poor in a thousand births."
+  }
+ ]
+}

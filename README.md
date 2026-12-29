@@ -100,6 +100,6 @@ Sources:
 ## Sūrya Namaskāra
 
 - `/practice/surya-namaskara/` is one page with its own player (`src/scripts/surya/player.js`) and a live 3D figure (`body.js`, WebGL2). Texts, mantras and paces are in `src/data/surya.json`, the spoken lines in `src/data/surya-lines.json`.
-- `public/surya/body.bin` holds the body and 140 positions. The postures are written in `scripts/figures/surya.py`; `scripts/surya/` holds the export, the muscles, the recorder and the still pictures. These scripts need Blender's Python module, MakeHuman (CC0) and the Kokoro voice model.
+- `public/surya/body.bin` holds the body and 154 positions, from the first to the twelfth posture. The postures are written in `scripts/figures/surya.py`; `scripts/surya/` holds the export, the muscles, the recorder and the still pictures. These scripts need Blender's Python module, MakeHuman (CC0) and the Kokoro voice model.
 - To use another voice, replace the files in `public/surya/voice/male` or `female` and keep the names. A mantra may last up to 5.9 seconds.
 

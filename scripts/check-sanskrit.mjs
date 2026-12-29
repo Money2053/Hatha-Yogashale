@@ -13,4 +13,5 @@ for (const c of ['practices', 'lessons']) for (const f of fs.readdirSync(`src/co
 }
 for (const g of JSON.parse(fs.readFileSync('src/data/glossary.json'))) check(g.term, g.term, g.devanagari);
 for (const f of fs.readdirSync('src/data/verses')) for (const v of JSON.parse(fs.readFileSync('src/data/verses/' + f))) { check(f + ' ' + v.id, v.iast.join(' '), v.dev.join(' ')); if (v.head) check(f + ' ' + v.id, v.head, v.hdev); }
+{ const s = JSON.parse(fs.readFileSync('src/data/surya.json')); for (const m of s.mantras) check('surya mantra', m.iast.replace('oṃ', ''), m.deva.replace('ॐ', '')); for (const v of s.verses) check('surya verse', v.iast, v.deva); }
 console.log(`${n} Sanskrit texts checked, ${bad} mismatches`); process.exit(bad ? 1 : 0);

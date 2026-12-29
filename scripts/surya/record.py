@@ -15,6 +15,8 @@ lex='/tmp/lex-%s.txt'%who;open(lex,'w').write(open(D+'lexicon-us-en.txt').read()
 ID.update(alpha=31,beta=32,omega=33,psi=34);blends({'m':dict(omega=.45,psi=.25,onyx=.3) if who=='male' else dict(alpha=.45,beta=.35,nicole=.2)})
 k=sherpa_onnx.OfflineTtsKokoroModelConfig(model=D+'model.onnx',voices=calm.STY,tokens=D+'tokens.txt',data_dir=D+'espeak-ng-data',dict_dir=D+'dict',lexicon=lex);TM=sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(kokoro=k,num_threads=2),max_num_sentences=1))
 B='hram hrim hrum hraim hraum hrah'.split()*2;N_='mitraya ravaye suryaya bhanave khagaya pushne hiranyagarbhaya marichaye adityaya savitre arkaya bhaskaraya'.split()
+json.dump(sec,open('/tmp/sec-%s.json'%who,'w'))
+if all(os.path.exists(OUT+f"mantra-{i+1}.mp3") for i in range(12)): sys.exit()   # the mantras are kept
 gen=lambda t:trim(np.array(TM.generate(t,sid=BLEND['m'],speed=.62).samples,np.float32))
 for i,(b,n) in enumerate(zip(B,N_)):
   gap=np.zeros(int(SR*.22),np.float32);y=np.concatenate([gen(f'qxom qx{b},'),gap,gen(f'qx{n} qxnamah.')]);y=warm(y,True)[:-int(SR*.25)];y[-3600:]*=np.linspace(1,0,3600);save(f'mantra-{i+1}',y);sec[f'mantra-{i+1}']=round(len(y)/SR,2);print(i+1,n,sec[f'mantra-{i+1}'],hear(y))
