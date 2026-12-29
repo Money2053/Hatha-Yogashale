@@ -17,6 +17,7 @@ const cur = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'pa
 <html lang="en">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>if (location.hostname === 'www.hathayogashale.com') location.replace('https://hathayogashale.com' + location.pathname + location.search + location.hash);</script>
 <title>{full}</title><meta name="description" content={description} />
 {url && <link rel="canonical" href={url} />}{noindex && <meta name="robots" content="noindex" />}
 <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:site_name" content={settings.siteName} />{url && <meta property="og:url" content={url} />}
