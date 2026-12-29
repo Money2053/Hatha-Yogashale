@@ -20,8 +20,15 @@ $('later').onclick = () => { const p = $('plan'); p.hidden = !p.hidden; $('later
 $('plan').onsubmit = async (e) => { e.preventDefault(); const f = e.target, t = f.elements.title.value.trim(), a = f.elements.at.value; if (!t) { say('Please give the meeting a name.', true); return f.elements.title.focus(); } if (!a) { say('Please choose a date and time.', true); return f.elements.at.focus(); } const c = await make(f.querySelector('button'), { title: t, at: new Date(a).toISOString() }); if (c) { f.reset(); $('later').click(); await load(); say('The meeting is saved. Copy the invitation and send it to your students.'); } };
 // subscription: shown when the school has set a price and payment is open
 import { btn, ask, kr } from '../book/ui.js';
+/** The classes this person has booked or teaches, each with a button that goes straight into the room. */
+function classes(r) {
+  const now = Date.now(), L = (r.classes || []).filter((c) => (c.mine?.code || c.code) && c.start + c.minutes * 60_000 > now).slice(0, 5), clock = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  $('jl').hidden = !L.length; $('jl').replaceChildren(...L.map((c) => { const soon = c.start - now < 30 * 60_000, on = c.start <= now; return el('li', {}, el('div', {}, el('h3', { textContent: c.title }), el('p', { textContent: `${on ? 'Going on now' : when(c.start)}, until ${clock(c.start + c.minutes * 60_000)}` })), el('a', { className: soon ? 'btn' : 'btn line', href: `/meet/room/?m=${c.mine?.code || c.code}`, textContent: c.code ? 'Start the class' : 'Join the class' })); }));
+  $('jt').textContent = !r.user ? 'Log in, and your booked classes show here with a button to join.' : L.length ? '' : 'You have no booked classes right now.'; $('jt').hidden = !$('jt').textContent;
+  $('jb').replaceChildren(...(!r.user ? [el('a', { className: 'btn', href: '/account/?next=/meet/', textContent: 'Log in' }), el('a', { className: 'btn line', href: '/book/', textContent: 'See the calendar' })] : [el('a', { className: L.length ? 'btn line' : 'btn', href: '/book/', textContent: L.length ? 'See the calendar' : 'Book a class' })]));
+}
 async function subs() {
-  const r = await api('book'); if (r.status !== 200 || !r.user || r.user.teacher) return; const u = r.user; $('howsub').hidden = u.member; const box = $('subs'), row = el('div', { className: 'row' }), text = [], done = async (x, t) => { await load(); await subs(); say(x.status === 200 ? t : x.error, x.status !== 200); };
+  const r = await api('book'); classes(r.status === 200 ? r : {}); if (r.status !== 200 || !r.user || r.user.teacher) return; const u = r.user; $('howsub').hidden = u.member; const box = $('subs'), row = el('div', { className: 'row' }), text = [], done = async (x, t) => { await load(); await subs(); say(x.status === 200 ? t : x.error, x.status !== 200); };
   if (u.sub) {
     text.push(u.sub.stops ? `Your subscription ends on ${u.subUntil}. No more money is taken.` : `Your subscription is renewed every month until you end it.`);
     if (!u.sub.stops) row.append(btn('End the subscription', () => ask(box, [`End your subscription? You keep it until ${u.subUntil}, and no more money is taken.`], 'Yes, end it', async () => done(await api('book/unsubscribe', 'POST', {}), 'Your subscription is ended. You keep it until the last paid day.'), 'Keep it'), true));

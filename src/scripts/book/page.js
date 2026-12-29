@@ -30,7 +30,8 @@ function item(c) {
 }
 function draw() {
   const days = new Map(); for (const c of D.classes) (days.get(key(c.start)) || days.set(key(c.start), []).get(key(c.start))).push(c); if (pick && !days.has(pick)) pick = '';
-  const now = new Date(), first = new Date(now.getFullYear(), now.getMonth(), 1), last = new Date(Math.max(first, ...D.classes.map((c) => c.start))); month ||= D.classes[0] ? new Date(new Date(D.classes[0].start).getFullYear(), new Date(D.classes[0].start).getMonth(), 1) : first;
+  const now = new Date(), first = new Date(now.getFullYear(), now.getMonth(), 1), last = new Date(Math.max(new Date(now.getFullYear() + 1, now.getMonth(), 1), ...D.classes.map((c) => c.start))); // the calendar always runs a year ahead
+   month ||= D.classes[0] ? new Date(new Date(D.classes[0].start).getFullYear(), new Date(D.classes[0].start).getMonth(), 1) : first;
   $('month').textContent = month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); $('prev').disabled = month <= first; $('nextm').disabled = month.getFullYear() * 12 + month.getMonth() >= last.getFullYear() * 12 + last.getMonth();
   const n = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(), pad = (month.getDay() + 6) % 7;
   $('days').replaceChildren(...Array.from({ length: pad }, () => el('i')), ...Array.from({ length: n }, (_, i) => { const d = new Date(month.getFullYear(), month.getMonth(), i + 1), k = key(d), l = days.get(k), cls = k === key(now) ? 'today' : ''; if (!l) return el('i', { textContent: i + 1, className: cls }); const b = el('button', { type: 'button', textContent: i + 1, className: cls }); b.setAttribute('aria-label', `${day(d)}, ${l.length} ${l.length === 1 ? 'class' : 'classes'}`); b.setAttribute('aria-pressed', String(k === pick)); b.onclick = () => { pick = pick === k ? '' : k; draw(); [...$('days').querySelectorAll('button')].find((x) => x.textContent === String(i + 1))?.focus(); }; return b; }));

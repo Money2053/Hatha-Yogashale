@@ -153,7 +153,7 @@ export const booking = {
   addClass(u, b) {
     const title = clip(b.title, 80), kind = b.kind === 'private' ? 'private' : 'group', minutes = Math.round(+b.minutes), places = kind === 'private' ? 1 : Math.round(+b.places), price = Math.round(+b.price || 0), now = Date.now();
     const starts = [...new Set((Array.isArray(b.starts) ? b.starts : []).map((s) => Date.parse(s)))];
-    if (!title) return no('Please give the class a name.', 400, { field: 'title' }); if (!starts.length || starts.length > 26 || starts.some((s) => !(s > now && s < now + 400 * DAY))) return no('Please choose a date and time in the future, at most one year ahead.', 400, { field: 'at' });
+    if (!title) return no('Please give the class a name.', 400, { field: 'title' }); if (!starts.length || starts.length > 52 || starts.some((s) => !(s > now && s < now + 400 * DAY))) return no('Please choose a date and time in the future, at most one year ahead.', 400, { field: 'at' });
     if (!(minutes >= 10 && minutes <= 240)) return no('A class can last between 10 and 240 minutes.', 400, { field: 'minutes' }); if (!(places >= 1 && places <= MAX_PLACES)) return no(`A class can have between 1 and ${MAX_PLACES} places.`, 400, { field: 'places' });
     if (price && (price < 1000 || price > 1_000_000)) return no('The price must be between 10 and 10 000 kr, or 0 for a free class.', 400, { field: 'price' });
     const all = this.sql.exec('SELECT start, minutes FROM classes WHERE uid = ? AND cancelled = 0 AND start > ?', u.id, now - DAY).toArray(), hit = starts.find((s) => all.some((c) => s < c.start + c.minutes * 60_000 && c.start < s + minutes * 60_000)); if (hit) return no(`You already have a class at that time: ${when(hit)}.`, 409, { field: 'at' });
