@@ -1,7 +1,7 @@
 // Spoken guidance. Plays the school's recorded voices and falls back to the device's own voice for a line without a recording.
 import voices from '../data/voices.json'; import { key, swap } from './lines.js';
 export { swap };
-const KEY = 'hys-voice-v2', DEVICE = 'device', synth = 'speechSynthesis' in window ? speechSynthesis : null, SAMPLE = 'Stand tall, and let your breath settle.';
+const KEY = 'hys-voice-v3', DEVICE = 'device', synth = 'speechSynthesis' in window ? speechSynthesis : null, SAMPLE = 'Stand tall, and let your breath settle.';
 let pref = { voice: voices[0].id, rate: 0.9, vol: 1 }; try { pref = { ...pref, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 if (pref.voice !== DEVICE && !voices.some((v) => v.id === pref.voice)) pref.voice = voices[0].id;
 export let heard = null; // true once something was really spoken, false if the device stayed silent
