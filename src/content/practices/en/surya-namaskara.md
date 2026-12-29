@@ -27,12 +27,12 @@ objectives:
 - Learn the twelve mantras and the names of the sun in them
 - Find the pace that keeps your breath calm
 precautions:
-- Do not practise it with high blood pressure or heart disease, or after a stroke, unless your doctor has agreed.
-- Do not practise it with a fever or a burning feeling in the body. This teaching also advises rest during menstruation.
-- With back pain, practise only with the guidance of an expert.
-- With cervical spondylosis or a slipped disc, leave out postures 3 and 5. Postures 10 and 8 are the same postures, so leave them out too.
-- Ask a doctor first if you are pregnant, or have glaucoma, a hernia or a recent operation.
-- Bend back and fold only as far as it feels safe. Come up slowly if you are prone to dizziness.
+- High blood pressure, heart disease or an earlier stroke. This practice is not for you, unless your doctor has agreed.
+- Fever or a burning feeling in the body. Wait until it has passed. This teaching also advises rest during menstruation.
+- Back pain. Learn it only with an experienced teacher beside you.
+- Cervical spondylosis or a slipped disc. Leave out postures 3 and 5, and also 8 and 10, which are the same shapes.
+- Pregnancy, glaucoma, a hernia or a recent operation. Ask a doctor first.
+- Dizziness. Bend and fold less, and come up slowly.
 modifications:
 - Bend the knees in the forward fold, or place the hands on blocks.
 - Step the foot forward in two small steps, or help it with the hand.
@@ -52,13 +52,13 @@ practices:
 - ast-surya-namaskara-a
 draft: false
 ---
-Sūrya means sun, and namaskāra means greeting. The practice joins postures and breath. It is not described in Patañjali’s Yoga Sūtras, the Haṭha Pradīpikā, the Gheraṇḍa Saṁhitā or the Yoga Vāsiṣṭha.
+Sūrya is the sun, and namaskāra is a respectful greeting. People in India have honoured the sun since Vedic times, but this chain of postures is much younger. You will not find it in Patañjali’s Yoga Sūtras, the Haṭha Pradīpikā, the Gheraṇḍa Saṁhitā or the Yoga Vāsiṣṭha. Our teacher’s notes place its beginnings after the 15th or 16th century.
 
-The sun has been worshipped since Vedic times. The series of postures with mantras and breath developed later, by this account after the 15th or 16th century. Tradition says that Samartha Rāmdās, the guru of Śivājī Mahārāj, practised 108 sun salutations every day and spread them in Maharashtra. Bhavānrāo Pant Pratinidhi, the ruler of Aundh, known as Bāḷāsāheb, made the practice popular in the early 20th century. The Śrītattvanidhi, compiled under Kṛṣṇarāja Woḍeyar III of Mysore (1794–1868), is also named as a source. T. Krishnamacharya later took Sūrya Namaskāra into his yoga teaching.
+Several names belong to its story. In Maharashtra, tradition remembers Samartha Rāmdās, the teacher of Śivājī Mahārāj, who is said to have done 108 rounds a day and to have passed the practice on to his students. Around the start of the 20th century, Bāḷāsāheb Pant Pratinidhi, who ruled Aundh, brought it to a wide public. In Mysore, the Śrītattvanidhi from the time of Kṛṣṇarāja Woḍeyar III (1794–1868) is often mentioned as an early source, and T. Krishnamacharya later made the greeting to the sun part of his teaching.
 
 ## One complete Sūrya Namaskāra
 
-The twelve postures are done twice to complete one Sūrya Namaskāra. In the first half the right leg goes back first. In the second half we begin with the left leg, so both sides do the same work. In the guided practice each half is one round. Twelve rounds are six complete Sūrya Namaskāras, with all twelve mantras.
+Go through the twelve postures once with the right leg leading, and once more with the left. Together they make one complete Sūrya Namaskāra, and both sides have done the same work. In the guided practice each of these halves is one round, so twelve rounds give you six complete ones and all twelve mantras.
 
 ## The mantras
 
@@ -66,4 +66,4 @@ Each mantra has four parts: oṃ, a seed syllable, a name of the sun, and nama�
 
 ## Afterwards
 
-Lie down on your back in Śavāsana. Relax each part of the body, one after the other.
+Give yourself a few minutes in Śavāsana. Lie on your back and let the body become quiet, one area at a time.
