@@ -96,3 +96,10 @@ Sources:
 - `worker/control.js` holds the rules (tables `rules` and `grants`, column `users.status`) and the gate that stands before every page, the Yoga Nidrā recordings, the text search, the sitemap and Yogi's sources. Changes take up to five seconds.
 - `src/pages/manage/items.json.ts` lists every page at build time, so new lessons appear on the admin page by themselves.
 - Pictures in `/fig/` and the short voice clips in `/voice/` are not behind the lock. Lesson texts are also readable in this repository while it is public.
+
+## Sūrya Namaskāra
+
+- `/practice/surya-namaskara/` is one page with its own player (`src/scripts/surya/player.js`) and a live 3D figure (`body.js`, WebGL2). Texts, mantras and paces are in `src/data/surya.json`, the spoken lines in `src/data/surya-lines.json`.
+- `public/surya/body.bin` holds the body and 140 positions. The postures are written in `scripts/figures/surya.py`; `scripts/surya/` holds the export, the muscles, the recorder and the still pictures. These scripts need Blender's Python module, MakeHuman (CC0) and the Kokoro voice model.
+- To use another voice, replace the files in `public/surya/voice/male` or `female` and keep the names. A mantra may last up to 5.9 seconds.
+

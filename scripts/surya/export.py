@@ -1,0 +1,22 @@
+import json,base64,gzip,sys,numpy as np
+from playwright.sync_api import sync_playwright
+A=dict(sex='male',height=175,weight=70,muscle=100,skin='#96694C',hair='short',hairColor='#1b1412',beard='short',top='none',topColor='#5D7F93',bottom='shorts',bottomColor='#263F34');A.update(json.loads(sys.argv[1]) if len(sys.argv)>1 else {})
+D=json.load(open('/home/claude/builder/d.json'));N,NB,T,B=D['n'],D['nb'],D['t'],len(D['bones']);raw=gzip.decompress(base64.b64decode(D['data']))
+o=21*N*6;ref=raw[o:o+N*6];o+=N*6;wi=raw[o:o+N*4];o+=N*4;wb=raw[o:o+N*4];o+=N*4;o+=len(D['poses'])*B*14;tri=raw[o:o+T*6]
+# softer passage of the skin from trunk to arm and from trunk to thigh, so that wide movements do not fold it
+R=np.frombuffer(ref,'<i2').reshape(-1,3)/18000;WI=np.frombuffer(wi,'u1').reshape(-1,4).astype(int);WB=np.frombuffer(wb,'u1').reshape(-1,4)/255;TR=np.frombuffer(tri,'<u2').reshape(-1,3).astype(int);DW=np.zeros((N,B))
+for j in range(4): np.add.at(DW,(np.arange(N),WI[:,j]),WB[:,j])
+import scipy.sparse as sp
+E_=np.concatenate([TR[:,[0,1]],TR[:,[1,2]],TR[:,[2,0]]]);AD=sp.coo_matrix((np.ones(len(E_)*2),(np.r_[E_[:,0],E_[:,1]],np.r_[E_[:,1],E_[:,0]])),shape=(N,N)).tocsr();AD.data[:]=1;DG=np.maximum(1,np.asarray(AD.sum(1)).ravel())
+ax=abs(R[:,0]);el=lambda c,r:np.clip(1.6-1.6*(((ax-c[0])/r[0])**2+((R[:,1]-c[1])/r[1])**2+((R[:,2]-c[2])/r[2])**2),0,1)
+m=np.maximum(el((.150,.0,1.215),(.105,.14,.165)),el((.100,-.01,.855),(.15,.17,.17)));m[NB:]=0
+for k in range(int(__import__('os').environ.get('IT','60'))): DW+=(AD@DW/DG[:,None]-DW)*(m*.8)[:,None]
+ix=np.argsort(-DW,1)[:,:4];w4=np.take_along_axis(DW,ix,1);bad=DW.sum(1)<.01;w4=w4/np.maximum(w4.sum(1,keepdims=True),1e-9);w4[bad]=WB[bad];ix[bad]=WI[bad];wi=ix.astype('u1').tobytes();wb=np.round(w4*255).astype('u1').tobytes()
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.goto('file:///home/claude/builder/et.html')
+  r=g.evaluate("async(A)=>{const E=await makeEngine(DATA);const i=E.avatar(A);E.picture('tadasana',{w:200,h:200});return [i,[...E.stats().rest]]}",A)
+print(r[0]);rest=np.array(r[1]);pq=np.load('/home/claude/surya/pq.npy')
+buf=ref+np.round(rest*16000).astype('<i2').tobytes()+wi+wb+tri+pq.tobytes()
+head=json.dumps(dict(n=N,nb=NB,t=T,bones=D['bones'],ex=D['ex'],f=len(pq),steps=14),separators=(',',':')).encode();out=len(head).to_bytes(4,'little')+head+buf
+z=gzip.compress(out,9);open('/home/claude/surya/body.bin','wb').write(z);print(len(z),N,NB,T,B)
+np.save('/home/claude/surya/ref.npy',np.frombuffer(ref,'<i2').reshape(-1,3)/18000);np.save('/home/claude/surya/rest.npy',rest.reshape(-1,3));json.dump(D['bones'],open('/home/claude/surya/bones.json','w'))

@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro'; import Head from '../../../components/Head.astro'; import Card from '../../../components/Card.astro'; import AshtangaList from '../../../components/AshtangaList.astro'; import NidraAbout from '../../../components/NidraAbout.astro'; import Thread from '../../../components/Thread.astro'; import { catalogue, CATS, t, pathways } from '../../../lib/site';
-export const getStaticPaths = () => [...CATS, 'sequences'].map((category) => ({ params: { category } }));
+export const getStaticPaths = () => [...CATS, 'sequences'].filter((c) => c !== 'surya-namaskara').map((category) => ({ params: { category } }));
 const { category: c } = Astro.params as any; const { all } = await catalogue();
 const items = all.filter((i) => (c === 'sequences' ? i.kind === 'sequence' : i.kind === 'practice' && i.entry.data.category === c));
 const intro: any = {

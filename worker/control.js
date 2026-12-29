@@ -14,13 +14,15 @@
 //   POST /api/manage/settings   {start | on | guests}
 export const LEVELS = ['open', 'approved', 'subscriber', 'chosen', 'hidden'];
 const json = (b, status = 200) => Response.json(b, { status, headers: { 'cache-control': 'no-store' } }), no = (error, status = 400) => json({ error }, status);
-const PRACTICE = ['asana', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha', 'sequences'];
+const PRACTICE = ['asana', 'surya-namaskara', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha', 'sequences'];
 const KEY = /^(g:)?[a-z][a-z0-9:-]{1,120}$/;
 
 export const control = {
   controlSetup() {
     const has = this.sql.exec('PRAGMA table_info(users)').toArray().map((c) => c.name); if (!has.includes('status')) this.sql.exec("ALTER TABLE users ADD COLUMN status TEXT DEFAULT 'pending'");
     this.sql.exec('CREATE TABLE IF NOT EXISTS rules (k TEXT PRIMARY KEY, level TEXT NOT NULL)'); this.sql.exec('CREATE TABLE IF NOT EXISTS grants (uid INTEGER, k TEXT, PRIMARY KEY (uid, k))');
+    // a section that is added later follows the choice the admin has made for āsana
+    if (this.controlOn() && this.conf('surya', '0') !== '1') { const r = this.sql.exec("SELECT level FROM rules WHERE k = 'g:asana'").toArray()[0]; if (r) this.sql.exec("INSERT OR IGNORE INTO rules (k, level) VALUES ('g:surya-namaskara', ?)", r.level); this.setConf('surya', '1'); }
   },
   adminMail(e) { return String(this.env.ADMIN_EMAIL || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean).includes(e); },
   /** The account with the admin's email address gets the admin's rights. Where the site can send email, the address must be
@@ -96,9 +98,9 @@ export async function gate(request, env, db, send) {
     return new HTMLRewriter().on('#lock', { element(e) { e.setAttribute('data-why', why); } }).on('[data-title]', { element(e) { if (item) e.setInnerContent(item.t); } }).on('a[data-next]', { element(e) { e.setAttribute('href', `/account/?next=${/^\/[a-z][\w/-]*$/.test(p) ? p : '/'}`); } }).transform(new Response(r.body, { status: 403, headers: h }));
   };
   if (mine) return v?.admin ? send(bare(request)) : refuse(v ? 'none' : 'login');
-  const snd = /^\/nidra(?:-sound)?\/(yoga-nidra-\d+)/.exec(p), i = snd ? M.key.get('practice:' + snd[1]) : M.url.get(p);
-  if (i && !allowed(s, v, i)) { const l = levelOf(s, i), why = v?.blocked || l === 'hidden' ? 'none' : !v ? (l === 'chosen' ? 'none' : 'login') : !v.ok ? 'pending' : l === 'subscriber' ? 'subscriber' : 'none'; return snd ? new Response('Not allowed', { status: 403, headers: { 'cache-control': 'no-store' } }) : refuse(why, l === 'chosen' || l === 'hidden' ? null : i); }
-  if (snd) { const r = await send(request), h = new Headers(r.headers); h.set('cache-control', 'private, no-store'); return new Response(r.body, { status: r.status, headers: h }); }
+  const snd = /^\/nidra(?:-sound)?\/(yoga-nidra-\d+)/.exec(p), i = p.startsWith('/surya/') ? M.key.get('practice:surya-namaskara') : snd ? M.key.get('practice:' + snd[1]) : M.url.get(p);
+  if (i && !allowed(s, v, i)) { const l = levelOf(s, i), why = v?.blocked || l === 'hidden' ? 'none' : !v ? (l === 'chosen' ? 'none' : 'login') : !v.ok ? 'pending' : l === 'subscriber' ? 'subscriber' : 'none'; return snd || p.startsWith('/surya/') ? new Response('Not allowed', { status: 403, headers: { 'cache-control': 'no-store' } }) : refuse(why, l === 'chosen' || l === 'hidden' ? null : i); }
+  if (snd || p.startsWith('/surya/')) { const r = await send(request), h = new Headers(r.headers); h.set('cache-control', 'private, no-store'); return new Response(r.body, { status: r.status, headers: h }); }
   if (p === '/verses.json') { // the search in the complete texts: only the chapters this viewer may open
     const j = await (await send(bare(request))).json(), of = (t) => M.groups.find((g) => g.t === t.topic)?.g, may = (t, n) => { const g = of(t); return !!g && allowed(s, v, { k: `text:${g.slice(2)}-${n}`, g }); };
     return Response.json(j.map((t) => ({ ...t, rows: t.rows.filter((r) => may(t, r[0].split('.')[0])) })).filter((t) => t.rows.length), { headers: { 'cache-control': 'no-store' } });
