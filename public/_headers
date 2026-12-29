@@ -10,3 +10,10 @@
   Cache-Control: public, max-age=604800
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+/meet/room/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), screen-wake-lock=(self), speaker-selection=(self), fullscreen=(self), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: mediastream:; font-src 'self' data:; connect-src 'self' wss:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/meet/vendor/*
+  Cache-Control: public, max-age=604800

@@ -62,6 +62,9 @@ export class AccountStore extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS hits (k TEXT, at INTEGER)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS hits_k ON hits(k, at)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS learning (uid INTEGER PRIMARY KEY, v TEXT, updated INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS meetings (code TEXT PRIMARY KEY, uid INTEGER NOT NULL, title TEXT, at TEXT, created TEXT)');
+    // a subscription is kept as its last day ('always' has no end); the school sets it in the student list
+    if (!this.sql.exec('PRAGMA table_info(users)').toArray().some((c) => c.name === 'sub_until')) this.sql.exec('ALTER TABLE users ADD COLUMN sub_until TEXT');
     this.sql.exec('CREATE TABLE IF NOT EXISTS outbox (at INTEGER, to_addr TEXT, subject TEXT, text TEXT)'); // local tests only (DEV_MAIL_ECHO)
   }
   get mailOn() { return this.env.DEV_MAIL_ECHO === '1' || !!(this.env.BREVO_API_KEY && this.env.MAIL_FROM); }
@@ -107,7 +110,8 @@ export class AccountStore extends DurableObject {
   byEmail(e) { return this.sql.exec('SELECT * FROM users WHERE email = ?', e).toArray()[0] || null; }
   byId(id) { return this.sql.exec('SELECT * FROM users WHERE id = ?', id).toArray()[0] || null; }
   learning(id) { return this.sql.exec('SELECT v, updated FROM learning WHERE uid = ?', id).toArray()[0] || null; }
-  pub(u) { return { email: u.email, first: u.first, last: u.last, age: u.age, background: u.background, heard: u.heard, known: u.known, practising: u.practising, styles: JSON.parse(u.styles || '[]'), injuries: JSON.parse(u.injuries || '[]'), injuryNote: u.injury_note || '', healthConsent: !!u.health_at, verified: !!u.verified, created: u.created }; }
+  pub(u) { return { email: u.email, first: u.first, last: u.last, age: u.age, background: u.background, heard: u.heard, known: u.known, practising: u.practising, styles: JSON.parse(u.styles || '[]'), injuries: JSON.parse(u.injuries || '[]'), injuryNote: u.injury_note || '', healthConsent: !!u.health_at, verified: !!u.verified, created: u.created, member: this.member(u), subUntil: u.sub_until || '' }; }
+  member(u) { return !!u?.sub_until && (u.sub_until === 'always' || u.sub_until >= new Date().toISOString().slice(0, 10)); }
   async newToken(uid, kind, ms) {
     const t = randomToken(); this.sql.exec('DELETE FROM tokens WHERE expires < ?', Date.now());
     if (kind !== 'session') this.sql.exec('DELETE FROM tokens WHERE uid = ? AND kind = ?', uid, kind);
@@ -127,6 +131,24 @@ export class AccountStore extends DurableObject {
   async forYogi(cookieHeader) {
     const r = await this.token(this.cookie(cookieHeader), 'session'), u = r ? this.byId(r.uid) : null; if (!u) return null;
     const p = this.pub(u); return { id: u.id, practising: p.practising, styles: p.styles, injuries: p.healthConsent ? p.injuries.filter((x) => x !== 'No injuries' && x !== 'Other') : [] };
+  }
+
+  // ---------- meetings ----------
+  async byCookie(c) { const r = await this.token(this.cookie(c), 'session'); return r ? this.byId(r.uid) : null; }
+  meetings(uid) { return this.sql.exec('SELECT code, title, at, created FROM meetings WHERE uid = ? ORDER BY COALESCE(at, created) DESC LIMIT 50', uid).toArray(); }
+  async meetMine(c) { const u = await this.byCookie(c); return u ? { user: { name: u.first, member: this.member(u), subUntil: u.sub_until || '' }, meetings: this.meetings(u.id) } : { user: null, meetings: [] }; }
+  async meetNew(c, title, at) {
+    const u = await this.byCookie(c); if (!u) return { error: 'Please log in to start a meeting.', login: true, status: 401 };
+    if (this.meetings(u.id).length >= 50) return { error: 'You have 50 meetings. Please delete some old ones first.', status: 409 };
+    if (this.limited('meet:' + u.id, 30, DAY)) return { error: 'You have made many meetings today. Please use one of them again.', status: 429 };
+    const L = [...crypto.getRandomValues(new Uint8Array(40))].filter((b) => b < 234).slice(0, 10).map((b) => String.fromCharCode(97 + (b % 26))).join(''), code = `${L.slice(0, 3)}-${L.slice(3, 7)}-${L.slice(7)}`;
+    this.sql.exec('INSERT INTO meetings (code, uid, title, at, created) VALUES (?, ?, ?, ?, ?)', code, u.id, title || `Meeting with ${u.first}`, at, new Date().toISOString()); return { ok: true, code };
+  }
+  async meetDelete(c, code) { const u = await this.byCookie(c); if (!u) return { error: 'Please log in again.', login: true, status: 401 }; const n = this.sql.exec('DELETE FROM meetings WHERE code = ? AND uid = ? RETURNING code', code, u.id).toArray(); return n.length ? { ok: true } : { error: 'This meeting is already gone.', status: 404 }; }
+  /** What a room needs to know about the person who knocks and about its host. */
+  async meetJoin(c, code) {
+    const m = this.sql.exec('SELECT * FROM meetings WHERE code = ?', code).toArray()[0], h = m && this.byId(m.uid); if (!h) return null; const u = await this.byCookie(c);
+    return { title: m.title, host: { id: h.id, member: this.member(h) }, user: u ? { id: u.id, name: u.first } : null };
   }
 
   readProfile(b) {
@@ -235,7 +257,7 @@ export class AccountStore extends DurableObject {
   async renewCode(u, b) { const no = await this.confirmPw(u, b.current); if (no) return no; const code = newCode(); this.sql.exec('UPDATE users SET code = ? WHERE id = ?', await sha(plainCode(code)), u.id); return json({ ok: true, code }); }
   async remove(u, b) {
     const no = await this.confirmPw(u, b.current); if (no) return no;
-    for (const t of ['learning', 'tokens']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, u.id);
+    for (const t of ['learning', 'tokens', 'meetings']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, u.id);
     this.sql.exec('DELETE FROM users WHERE id = ?', u.id); return json({ ok: true }, 200, { 'Set-Cookie': OUT });
   }
   saveLearning(u, b) {
@@ -246,24 +268,35 @@ export class AccountStore extends DurableObject {
   }
   exportData(u) {
     const l = this.learning(u.id);
-    return new Response(JSON.stringify({ exported: new Date().toISOString(), account: { ...this.pub(u), termsVersion: u.terms_version, termsAcceptedAt: u.terms_at, ownRiskConfirmedAt: u.risk_at, healthConsentAt: u.health_at, lastLogin: u.last_login }, learning: l ? JSON.parse(l.v) : null }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="hatha-yogashale-my-data.json"' } });
+    return new Response(JSON.stringify({ exported: new Date().toISOString(), account: { ...this.pub(u), termsVersion: u.terms_version, termsAcceptedAt: u.terms_at, ownRiskConfirmedAt: u.risk_at, healthConsentAt: u.health_at, lastLogin: u.last_login }, meetings: this.meetings(u.id), learning: l ? JSON.parse(l.v) : null }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="hatha-yogashale-my-data.json"' } });
   }
 
   // ---------- the school's list of students ----------
+  async adminPass() { const t = randomToken(); this.sql.exec('INSERT INTO tokens (hash, uid, kind, expires) VALUES (?, 0, ?, ?)', await sha(t), 'admin', Date.now() + HOUR); return t; }
   async adminList(request, ip) {
     const h = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" };
-    const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Students</title><style>body{font:16px/1.5 system-ui;margin:0 auto;padding:24px 16px;max-width:1200px;background:#F6F2E9;color:#29332E}input[type=password]{width:100%;max-width:360px;font-size:16px;padding:10px;display:block;margin:6px 0 14px}button{font-size:16px;padding:10px 18px;background:#263F34;color:#fff;border:0;border-radius:4px}article{background:#fff;border:1px solid #E1DACE;border-radius:8px;padding:16px;margin:0 0 12px}h2{font-size:18px;margin:0 0 6px}</style><h1>Students</h1>${body}`, { status, headers: h });
+    const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Students</title><style>body{font:16px/1.5 system-ui;margin:0 auto;padding:24px 16px;max-width:1200px;background:#F6F2E9;color:#29332E}input[type=password]{width:100%;max-width:360px;font-size:16px;padding:10px;display:block;margin:6px 0 14px}select{font-size:16px;padding:8px}button{font-size:16px;padding:10px 18px;background:#263F34;color:#fff;border:0;border-radius:4px}article{background:#fff;border:1px solid #E1DACE;border-radius:8px;padding:16px;margin:0 0 12px}h2{font-size:18px;margin:0 0 6px}</style><h1>Students</h1>${body}`, { status, headers: h });
     const form = (msg) => `${msg ? `<p role="alert"><b>${msg}</b></p>` : ''}<form method="post"><label>Admin key<input type="password" name="key" required autocomplete="off"></label><p><label><input type="radio" name="format" value="page" checked> Show here</label> <label><input type="radio" name="format" value="csv"> Spreadsheet (CSV)</label></p><button>Open</button></form>`;
     if (!this.env.ADMIN_KEY) return page('<p>Not switched on. Add a secret named ADMIN_KEY in Cloudflare first.</p>', 503);
     if (request.method !== 'POST') return page(form(''));
     if (this.count('admin:' + ip, HOUR) >= 10) return page(form('Too many attempts. Try again in an hour.'), 429);
     const fd = await request.formData().catch(() => null);
-    if (!same(await sha(String(fd?.get('key') || '')), await sha(this.env.ADMIN_KEY))) { this.hit('admin:' + ip); return page(form('Wrong key.'), 401); }
-    const rows = this.sql.exec('SELECT created, first, last, email, verified, age, background, heard, known, practising, styles, injuries, injury_note, risk_at, last_login FROM users ORDER BY created DESC').toArray().map((r) => ({ ...r, verified: r.verified ? 'yes' : 'no', styles: JSON.parse(r.styles || '[]').join(', '), injuries: JSON.parse(r.injuries || '[]').join(', ') }));
+    const pass = await this.token(String(fd?.get('pass') || ''), 'admin'); // the opened list may change subscriptions for an hour
+    if (!pass && !same(await sha(String(fd?.get('key') || '')), await sha(this.env.ADMIN_KEY))) { this.hit('admin:' + ip); return page(form('Wrong key.'), 401); }
+    let note = ''; if (pass && fd.get('uid')) {
+      const u = this.byId(+fd.get('uid')), n = String(fd.get('sub')); if (u) {
+        const from = u.sub_until && u.sub_until !== 'always' && this.member(u) ? new Date(u.sub_until + 'T12:00:00Z') : new Date(), day = from.getUTCDate(); let v = null;
+        if (['1', '3', '12'].includes(n)) { from.setUTCDate(1); from.setUTCMonth(from.getUTCMonth() + +n); from.setUTCDate(Math.min(day, new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + 1, 0)).getUTCDate())); v = from.toISOString().slice(0, 10); } else if (n === 'always') v = 'always'; else if (n !== 'stop') return page(form('Please try again.'), 400);
+        this.sql.exec('UPDATE users SET sub_until = ? WHERE id = ?', v, u.id); note = `<p role="status"><b>${esc(u.first)} ${esc(u.last)}: ${v === 'always' ? 'subscription without an end date' : v ? `subscription until ${v}` : 'subscription ended'}.</b></p>`;
+      }
+    }
+    const ticket = pass ? String(fd.get('pass')) : await this.adminPass();
+    const rows = this.sql.exec('SELECT id, sub_until, created, first, last, email, verified, age, background, heard, known, practising, styles, injuries, injury_note, risk_at, last_login FROM users ORDER BY created DESC').toArray().map((r) => ({ ...r, verified: r.verified ? 'yes' : 'no', styles: JSON.parse(r.styles || '[]').join(', '), injuries: JSON.parse(r.injuries || '[]').join(', ') }));
     if (fd.get('format') === 'csv') {
       const cell = (v) => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }, cols = rows[0] ? Object.keys(rows[0]) : ['created'];
       return new Response('\ufeff' + [cols, ...rows.map((r) => cols.map((c) => r[c]))].map((r) => r.map(cell).join(',')).join('\r\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="hatha-yogashale-students.csv"' } });
     }
-    return page(`<p>${rows.length} in total. Injuries are shown only when the student agreed. Handle this list with care.</p>` + rows.map((r) => `<article><h2>${esc(r.first)} ${esc(r.last)}</h2>${esc(r.email)} (${r.verified === 'yes' ? 'confirmed' : 'not confirmed'}), signed up ${esc(r.created.slice(0, 10))}<br>Age ${esc(r.age)}. ${esc(r.background)}. Found yoga through: ${esc(r.heard)}.<br>Known yoga: ${esc(r.known)}. Practising: ${esc(r.practising)}. Kinds: ${esc(r.styles)}.<br>Injuries: ${esc(r.injuries || 'no answer')}${r.injury_note ? `. ${esc(r.injury_note)}` : ''}</article>`).join(''));
+    const sub = (r) => `<p><b>Subscription:</b> ${r.sub_until === 'always' ? 'no end date' : r.sub_until ? `${r.sub_until >= new Date().toISOString().slice(0, 10) ? 'until' : 'ended'} ${esc(r.sub_until)}` : 'none'}</p><form method="post"><input type="hidden" name="pass" value="${ticket}"><input type="hidden" name="uid" value="${r.id}"><label>Change to <select name="sub"><option value="1">1 month more</option><option value="3">3 months more</option><option value="12">1 year more</option><option value="always">no end date</option><option value="stop">no subscription</option></select></label> <button>Save</button></form>`;
+    return page(note + `<p>${rows.length} in total. Injuries are shown only when the student agreed. Handle this list with care.</p>` + rows.map((r) => `<article><h2>${esc(r.first)} ${esc(r.last)}</h2>${esc(r.email)} (${r.verified === 'yes' ? 'confirmed' : 'not confirmed'}), signed up ${esc(r.created.slice(0, 10))}<br>Age ${esc(r.age)}. ${esc(r.background)}. Found yoga through: ${esc(r.heard)}.<br>Known yoga: ${esc(r.known)}. Practising: ${esc(r.practising)}. Kinds: ${esc(r.styles)}.<br>Injuries: ${esc(r.injuries || 'no answer')}${r.injury_note ? `. ${esc(r.injury_note)}` : ''}${sub(r)}</article>`).join(''));
   }
 }

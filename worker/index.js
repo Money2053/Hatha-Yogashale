@@ -1,15 +1,18 @@
 // Hatha Yogashale on Cloudflare Workers. The website is static files from dist/; this Worker answers /api/* only.
 //   /api/auth/*, /api/account/*, /api/accounts   student accounts   (worker/accounts.js)
 //   /api/yogi*                                   the AI assistant   (worker/yogi.js)
+//   /api/meet*                                   live meetings      (worker/meet.js)
 import { accounts, AccountStore } from './accounts.js';
 import { yogi, YogiStore } from './yogi.js';
-export { AccountStore, YogiStore };
+import { meet, MeetRoom } from './meet.js';
+export { AccountStore, YogiStore, MeetRoom };
 export default {
   async fetch(request, env, ctx) {
     const p = new URL(request.url).pathname;
     try {
       if (/^\/api\/(auth|account|accounts)(\/|$)/.test(p)) return await accounts(request, env);
       if (/^\/api\/yogi(\/|$)/.test(p)) return await yogi(request, env, ctx);
+      if (/^\/api\/meet(\/|$)/.test(p)) return await meet(request, env);
       if (p.startsWith('/api/')) return Response.json({ error: 'Not found.' }, { status: 404 });
     } catch (e) { console.log('worker:', e.stack || e.message); return Response.json({ error: 'Something went wrong. Please try again.' }, { status: 500 }); }
     return env.ASSETS.fetch(request);
