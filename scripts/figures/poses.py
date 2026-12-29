@@ -2,7 +2,7 @@
 from person import *
 c_,s_=lambda a:math.cos(math.radians(a)),lambda a:math.sin(math.radians(a))
 N=lambda *a:V(a).normalized()
-DOWN,UP=V((0,0,-1)),V((0,0,1));FLOOR_WRIST=.040
+DOWN,UP=V((0,0,-1)),V((0,0,1));FLOOR_WRIST=.034
 def trunk(hip,angs,front=False,turn=None):
   """angs: pelvis, spine 1-3, neck, head; direction of each part, 90 is upright. front: chest to the viewer, leaning sideways."""
   [bpy.data.objects.remove(o) for o in PROPS];PROPS.clear();reset();names=['pelvis','spine_01','spine_02','spine_03','neck_01','head']
@@ -33,6 +33,8 @@ def kneeling(hipx,hipz,angs,kneex):
   for s in 'lr':
     kn=V((kneex,W*sg(s),.055));leg(s,(kneex-.392,W*sg(s),.045),(1,0,-.4),(-1,0,-.04),(0,0,-1))
 X={}
+for o_ in col.objects:   # while posing, only the skeleton is updated; pictures still show everything
+  if o_.type=='MESH': o_.hide_viewport=True
 PROPS=[];TAN=material('cork','#C7A878',.9);WALLM=material('wall','#9C8C70',.95);CUSH=material('cushion','#B9876A',.9,sheen=.3)
 def prop(size,at,mat,bevel=.012,cyl=False):
   if cyl: bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=size[2]/2,depth=size[1],location=at,rotation=(math.pi/2,0,0))
@@ -47,12 +49,33 @@ def P_(f): X[f.__name__.strip('_').replace('_','-')]=f;return f
 def stand(angs=(90,)*6,hx=0,hz=.822): trunk((hx,0,hz),angs);side_legs(-.02)
 def hang(dx=.03,z=.70,x=.0):
   for s in 'lr': arm(s,(x+dx,.215*sg(s),z),(-1,.25*sg(s),0),(.12,0,-1),(0,-sg(s),0),.25)
+def points(o,bones,least=.5):
+  """Where the skin or cloth that follows these bones is now."""
+  o.hide_viewport=False;dg=bpy.context.evaluated_depsgraph_get();sub_=[m for m in o.modifiers if m.type!='ARMATURE'];st=[m.show_viewport for m in sub_]
+  for m in sub_: m.show_viewport=False
+  dg.update();me=o.evaluated_get(dg).to_mesh();ix_={o.vertex_groups[b].index for b in bones};out=np.array([list(me.vertices[v.index].co) for v in o.data.vertices if sum(g.weight for g in v.groups if g.group in ix_)>least]);o.evaluated_get(dg).to_mesh_clear()
+  for m,x in zip(sub_,st): m.show_viewport=x
+  o.hide_viewport=True;return out
+def gap(foot,legp):
+  """Sideways distance between the sole and the standing leg, at the same height and depth."""
+  best=9
+  for f_ in foot:
+    m=legp[(abs(legp[:,2]-f_[2])<.022)&(abs(legp[:,1]-f_[1])<.022)]
+    if len(m): best=min(best,f_[0]-m[:,0].max())
+  return best
 @P_
 def tadasana(): stand();hang()
 @P_
 def tadasana_sway(): trunk((.10,0,.812),(103,108,104,84,76,88));side_legs(-.03,pole=(1,0,0));hang(-.02,.70,.02)
 def tree(foot,toe,knee,arms):
-  trunk((0,0,.824),(90,)*6,True);leg('r',(-.055,0,.066),(-.25,-1,0),(-.12,-1,0));leg('l',foot,knee,toe[0],toe[1])
+  trunk((0,0,.824),(90,)*6,True);leg('r',(-.055,0,.066),(-.25,-1,0),(-.12,-1,0));x=foot[0]
+  for _ in range(6):
+    leg('l',(x,*foot[1:]),knee,toe[0],toe[1])
+    if arms=='toe': break
+    g=gap(points(body,['foot_l','ball_l']),points(legs,['thigh_r','calf_r']))
+    if abs(g-.001)<.002 or g>1: break
+    x-=g-.001
+  print('tree',foot,'ankle x',round(x,3),'gap',round(g,4) if arms!='toe' else '-')
   if arms=='up':
     for s in 'lr': arm(s,(.022*sg(s),-.03,1.70),(sg(s),.15,0),(0,0,1),(-sg(s),0,0),.04,shrug=28,flat=1)
   else: heart()
@@ -60,48 +83,59 @@ def heart(y=-.215,z=1.16):
   o=headpos('spine_03')
   for s in 'lr': arm(s,(.020*sg(s),y,z),(sg(s)*1,.1,-.75),(0,-.18,1),(-sg(s),0,0),.03,flat=1)
 @P_
-def vrksasana(): tree((.030,-.03,.52),((-.25,-.1,-1),(-1,0,.15)),(1,-.25,.1),'up')
+def vrksasana(): tree((.05,-.02,.640),((-.10,-.22,-1),(1,0,-.10)),(1,-.22,-.1),'up')
 @P_
-def tree_low(): tree((.050,-.03,.34),((-.25,-.15,-1),(-1,0,.15)),(1,-.3,.2),'heart')
+def tree_low(): tree((.05,-.01,.375),((-.06,-.20,-1),(1,0,-.06)),(1,-.3,.1),'heart')
 @P_
-def tree_toe(): tree((.10,-.05,.150),((-.12,-.35,-1),(-1,-.1,.2)),(1,-.45,.2),'heart')
+def tree_toe(): tree((.045,-.045,.165),((.05,-.55,-1),(1,-.25,.15)),(1,-.45,.2),'toe')
 def wide(l,r,hx,hz,lp,rp): # chest to the viewer; the person's left is on our right
-  leg('l',l,lp,(1,-.06,0));leg('r',r,rp,(-.45,-1,0))
+  leg('l',l,lp,(1,-.06,0));leg('r',r,rp,(.28,-1,0))
 @P_
 def virabhadrasana_2():
-  trunk((-.10,0,.520),(90,)*6,True,dict(head=78,neck_01=30));wide((.385,0,.066),(-.70,.02,.066),0,0,(1,-.35,.3),(-.2,-1,.3))
-  arm('l',(.66,-.01,1.0-.02),(0,.4,-1),(1,0,0),(0,0,-1),.03);arm('r',(-.86,-.01,.98),(0,.4,-1),(-1,0,0),(0,0,-1),.03)
+  trunk((-.10,0,.520),(90,)*6,True,dict(head=78,neck_01=30));wide((.385,0,.066),(-.70,.02,.066),0,0,(1,-.35,.3),(.05,-1,.2))
+  z=headpos('upperarm_l').z-.012;arm('l',(.66,-.01,z),(0,.4,-1),(1,0,0),(0,0,-1),.03);arm('r',(-.86,-.01,z),(0,.4,-1),(-1,0,0),(0,0,-1),.03)
 @P_
 def warrior_lean():
   trunk((.02,0,.52),(78,72,66,62,64,72),True,dict(head=78,neck_01=30));wide((.30,0,.066),(-.62,.02,.066),0,0,(1,-.35,.3),(-.2,-1,.3))
   arm('l',(.92,-.01,.80),(0,.4,-1),(1,0,-.2),(0,0,-1),.05);arm('r',(-.42,-.01,.82),(0,.4,-1),(-1,0,-.25),(0,0,-1),.05)
-def wide_base(): wide((.40,0,.066),(-.40,.02,.066),0,0,(.3,-1,0),(-.2,-1,0))
+def ankle_x(s,y=0,z=.066):   # where the foot stands when this leg is straight
+  a=headpos('thigh_'+s);l=(rj('calf_l')-rj('thigh_l')).length+(rj('foot_l')-rj('calf_l')).length;return a.x+sg(s)*math.sqrt(max(.01,(l*.997)**2-(a.z-z)**2-(a.y-y)**2))
+def wide_base(): wide((ankle_x('l'),0,.066),(ankle_x('r',.02),.02,.066),0,0,(1,-.35,0),(.1,-1,0))
 @P_
 def wide_stand():
-  trunk((0,0,.725),(90,)*6,True);wide_base()
+  trunk((0,0,.715),(90,)*6,True);leg('l',(ankle_x('l'),0,.066),(.12,-1,0),(.06,-1,0));leg('r',(ankle_x('r'),0,.066),(-.12,-1,0),(-.06,-1,0))
   for s in 'lr': arm(s,(.25*sg(s),-.02,.61),(.4*sg(s),1,0),(.05*sg(s),0,-1),(-sg(s),0,0),.25)
 @P_
 def wide_arms():
-  trunk((0,0,.725),(90,)*6,True,dict(head=60,neck_01=25));wide_base()
-  for s in 'lr': arm(s,(.76*sg(s),-.01,1.16),(0,.4,-1),(sg(s),0,0),(0,0,-1),.03)
-def triangle(angs,hx=-.05): trunk((hx,0,.715),angs,True,dict(head=20,neck_01=10));wide_base()
+  trunk((0,0,.715),(90,)*6,True,dict(head=60,neck_01=25));wide_base()
+  for s in 'lr': arm(s,(.76*sg(s),-.01,headpos('upperarm_l').z-.012),(0,.4,-1),(sg(s),0,0),(0,0,-1),.03)
+def triangle(angs,hx=-.05): trunk((hx,0,.705),angs,True,dict(head=20,neck_01=10));wide_base()
 def up_down(low,lowf=(0,0,-1)):
   a=headpos('upperarm_r');arm('l',low,(0,.6,.2),lowf,(0,-1,0) if lowf[2]<0 else (0,0,-1),.12);a=headpos('upperarm_r');arm('r',(a.x+.02,0,a.z+.46),(0,.6,0),(0,0,1),(0,-1,0),.05)
 @P_
-def trikonasana(): triangle((42,24,14,8,8,10));up_down((.44,-.045,.215))
+def trikonasana(): triangle((42,24,14,8,8,10));up_down((headpos('foot_l').x+.015,-.065,.215))
 @P_
-def trikonasana_block(): triangle((46,30,22,16,14,14));up_down((.46,-.07,.395));block(.47,.23,.13,.09,-.07)
+def trikonasana_block(): triangle((46,30,22,16,14,14));x=headpos('foot_l').x+.05;up_down((x,-.09,.395));block(x+.01,.23,.13,.09,-.09)
 @P_
 def trikonasana_drop():
-  triangle((48,20,-8,-26,-30,-34));arm('l',(.40,-.05,.24),(.4,-.4,.4),(0,0,-1),(0,-1,0),.15);a=headpos('upperarm_r');arm('r',(a.x+.20,-.10,a.z+.40),(0,.6,0),(.35,0,1),(0,-1,0),.2)
+  triangle((48,20,-8,-26,-30,-34));arm('l',(headpos('foot_l').x-.03,-.07,.24),(.4,-.4,.4),(0,0,-1),(0,-1,0),.15);a=headpos('upperarm_r');arm('r',(a.x+.20,-.10,a.z+.40),(0,.6,0),(.35,0,1),(0,-1,0),.2)
+ARMLEN=(rj('lowerarm_l')-rj('upperarm_l')).length+(rj('hand_l')-rj('lowerarm_l')).length
+def elbow(s='l'): a,b,c=headpos('upperarm_'+s),headpos('lowerarm_'+s),headpos('hand_'+s);return round(math.degrees((a-b).angle(c-b)))
 def dog(hx,hz,angs,fx,ankle,hands,toe,knee=(1,0,.1),ball=0,pole=(0,1,.4)):
   trunk((hx,0,hz),angs);
   for s in 'lr': leg(s,(fx,W*sg(s),ankle),knee,toe[0],toe[1],ball)
+  if hands is None:   # arms in one line with the back: aim, look where the shoulders end up, and correct
+    hands=.60
+    for _ in range(6):
+      for s in 'lr': arm(s,(hands,.16*sg(s),FLOOR_WRIST),(-.2,sg(s),.35),(1,0,0),DOWN,.02,shrug=22)
+      a=headpos('upperarm_l');hands=a.x+math.sqrt(max(.01,(ARMLEN*.985)**2-(a.z-FLOOR_WRIST)**2-(.16-abs(a.y))**2));trunk((hx,0,hz),angs)
+      for s in 'lr': leg(s,(fx,W*sg(s),ankle),knee,toe[0],toe[1],ball)
   for s in 'lr': arm(s,(hands,.16*sg(s),FLOOR_WRIST),(-.2,sg(s),.35),(1,0,0),DOWN,.02,shrug=22)
+  print('dog hands',round(hands,3),'elbow',elbow())
 @P_
-def adho_mukha_svanasana(): dog(-.10,.745,(-46,-47,-46,-44,-50,-54),-.48,.085,.70,((1,0,-.22),(.22,0,1)),ball=-12)
+def adho_mukha_svanasana(): dog(-.10,.745,(-44,-46,-46,-45,-50,-54),-.50,.075,None,((1,0,-.22),(.22,0,1)),ball=-12)
 @P_
-def dog_low(): dog(-.14,.715,(-43,-44,-43,-41,-47,-52),-.49,.125,.70,((1,0,-.6),(.6,0,1)),ball=-31)
+def dog_low(): dog(-.14,.715,(-42,-44,-44,-43,-48,-52),-.49,.125,None,((1,0,-.6),(.6,0,1)),ball=-31)
 @P_
 def dog_round(): dog(-.09,.735,(-28,-48,-70,-88,-84,-76),-.47,.085,.44,((1,0,-.22),(.22,0,1)),ball=-12)
 @P_
@@ -119,7 +153,7 @@ def lying_front():
 def prone():
   trunk((-.045,0,.108),(1,2,2,1,8,14));lying_front();side_arms(.30,FLOOR_WRIST,(-1,0,.6),(1,0,0),DOWN,.20,.03)
 @P_
-def bhujangasana(): trunk((-.045,0,.105),(8,20,38,54,66,78));lying_front();side_arms(.34,FLOOR_WRIST,(-1,0,.15),(1,0,0),DOWN,.18,.03)
+def bhujangasana(): trunk((-.045,0,.105),(8,20,38,54,66,78));lying_front();side_arms(headpos('upperarm_l').x-.015,FLOOR_WRIST,(-1,0,.15),(1,0,0),DOWN,.17,.03)
 @P_
 def sphinx():
   trunk((-.045,0,.100),(5,14,28,42,58,74));lying_front()
@@ -128,18 +162,25 @@ def sphinx():
 @P_
 def cobra_push():
   trunk((-.06,0,.14),(24,44,66,84,106,124));lying_front();side_arms(.24,FLOOR_WRIST,(-1,0,0),(1,0,0),DOWN,.18,.03,shrug=20)
-def fours(angs,hands=.30): kneeling(-.17,.418,angs,-.17);side_arms(hands,FLOOR_WRIST,(-1,.3,0),(1,0,0),DOWN,.16,.03)
+def fours(angs,hands=0):
+  # wrists under the shoulders, arms straight: the back is tilted until the shoulders are one arm above the floor
+  d=0
+  for _ in range(12):
+    kneeling(-.17,.418,tuple(a+d for a in angs[:4])+tuple(angs[4:]),-.17);a=headpos('upperarm_l');e=FLOOR_WRIST+ARMLEN*.992-a.z
+    if abs(e)<.002: break
+    d+=math.degrees(e/.42)
+  a=headpos('upperarm_l');side_arms(a.x+hands,FLOOR_WRIST,(-1,.3,0),(1,0,0),DOWN,abs(a.y),.03);print('fours tilt',round(d,1),'elbow',elbow())
 @P_
 def all_fours(): fours((4,2,0,2,4,0))
 @P_
-def marjaryasana(): fours((40,28,2,-34,-60,-78),.27)
+def marjaryasana(): fours((40,28,2,-34,-58,-74))
 @P_
-def bitilasana(): fours((-18,-10,6,28,48,62),.30)
+def bitilasana(): fours((-18,-10,6,28,44,56))
 @P_
 def balasana():
-  trunk((-.20,0,.255),(12,5,-4,-12,-14,-10))
-  for s in 'lr': leg(s,(-.335,.09*sg(s),.055),(1,.30*sg(s),-.12),(-1,0,-.04),(0,0,-1))
-  side_arms(.68,FLOOR_WRIST,(0,.6,1),(1,0,0),DOWN,.15,.03,shrug=20)
+  trunk((-.265,0,.205),(8,2,-5,-9,-10,-4))
+  for s in 'lr': leg(s,(-.300,.060*sg(s),.048),(1,.62*sg(s),-.10),(-1,-.22*sg(s),-.04),(0,0,-1))
+  side_arms(.60,FLOOR_WRIST,(0,.6,1),(1,0,0),DOWN,.15,.03,shrug=20)
 def long_sit(angs,ankle=(.32,.075),knee=(.05,0,1),hip=(-.42,0,.105)):
   trunk(hip,angs)
   for s in 'lr': leg(s,(ankle[0],.06*sg(s),ankle[1]),knee,(.12,0,1),(-1,0,.12))
@@ -150,7 +191,7 @@ def paschimottanasana(): long_sit((52,34,20,10,4,-2));side_arms(.34,.17,(0,.8,-.
 @P_
 def fold_round(): long_sit((88,72,46,14,-6,-24));side_arms(.27,.19,(0,.8,-.5),(1,0,-.1),(0,0,-1),.085,.25)
 @P_
-def fold_bent(): long_sit((68,54,40,28,20,14),(.255,.075),(0,0,1),(-.42,0,.165));side_arms(.27,.20,(0,.8,-.6),(1,0,-.15),(0,0,-1),.10,.3);prop((.34,.40,.055),(-.45,0,.028),CUSH,.026)
+def fold_bent(): long_sit((68,54,40,28,20,14),(.255,.075),(0,0,1),(-.42,0,.152));side_arms(.27,.20,(0,.8,-.6),(1,0,-.15),(0,0,-1),.10,.3);prop((.36,.40,.055),(-.435,0,.028),CUSH,.026)
 @P_
 def kneel():
   trunk((-.24,0,.215),(90,)*6)
@@ -176,20 +217,78 @@ def savasana_bolster():
   supine()
   for s in 'lr': leg(s,(.655,.12*sg(s),.052),(0,.12*sg(s),1),(.45,.40*sg(s),1),(-1,0,.45))
   corpse_arms();prop((.17,.56,.17),(.33,0,.085),CUSH,.02,True)
-JN=dict(index=.86,thumb=0,middle=.18,ring=.22,pinky=.26)
+from scipy.optimize import minimize
+SEGS={f:[(rj(f'{f}_0{k+1}_l')-rj(f'{f}_0{k}_l')).length for k in(1,2)] for f in('index','middle','ring','pinky','thumb')}
+def axes(s):
+  mid=(rj('middle_01_'+s)-rj('hand_'+s)).normalized();acr=(rj('index_01_'+s)-rj('pinky_01_'+s)).normalized();pr=(mid.cross(acr)*(-1 if s=='r' else 1)).normalized();return mid,acr,pr
+def pad(f,s):
+  """The soft part of a fingertip."""
+  b=PB[f'{f}_03_{s}'];h,t=b.head.copy(),b.tail.copy();R=carried(b.name);mid,acr,pr=axes(s);d=(t-h).normalized();n=R@pr;n=(n-d*n.dot(d)).normalized()
+  return h.lerp(t,.72)+n*(.0045 if f!='thumb' else .0035)
+def finger(f,s,bend,knuckle,spread=0,straight=.5):
+  mid,acr,pr=axes(s);ax=acr*(1 if s=='r' else -1);H=carried('hand_'+s)
+  rd=(rest[f'{f}_01_{s}'].to_3x3()@V((0,1,0))).normalized();b=rd.rotation_difference(rd.lerp(mid,straight).normalized())
+  setrot(f'{f}_01_{s}',H@Q(pr,spread*(1 if s=='r' else -1))@Q(ax,bend)@b);setrot(f'{f}_02_{s}',carried(f'{f}_01_{s}')@Q(ax,knuckle));setrot(f'{f}_03_{s}',carried(f'{f}_02_{s}')@Q(ax,knuckle*.62))
+def thumb(s,a,b,c,d):
+  """a: across the palm, b: up or down along the palm, c: roll, d: bend of the two outer joints."""
+  mid,acr,pr=axes(s);m=1 if s=='r' else -1;H=carried('hand_'+s);t=(rest[f'thumb_01_{s}'].to_3x3()@V((0,1,0))).normalized();bx=t.cross(pr).normalized()*m
+  R=H@Q(mid*m,a)@Q(pr*m,b)@Q(t*m,c);setrot(f'thumb_01_{s}',R);setrot(f'thumb_02_{s}',R@Q(bx,d*.8));setrot(f'thumb_03_{s}',R@Q(bx,d*1.7))
+CACHE='/home/claude/h3/hands.json';SOLVED={k:np.array(v) for k,v in json.load(open(CACHE)).items()} if os.path.exists(CACHE) else {}
+def solve(name,f,x0,cost,reg=.00005):
+  if name not in SOLVED:
+    x0=np.array(x0,float);best=minimize(lambda x:(f(x),cost()+reg*float(((x-x0)**2).sum()))[1],x0,method='Nelder-Mead',options=dict(maxfev=5000,xatol=.002,fatol=1e-10,adaptive=True,initial_simplex=np.vstack([x0]+[x0+np.eye(len(x0))[k]*.35 for k in range(len(x0))])));SOLVED[name]=best.x;json.dump({k:list(map(float,v)) for k,v in SOLVED.items()},open(CACHE,'w'));f(best.x);print(name,'cost',round(cost()*1e6,2),[round(float(v),2) for v in best.x])
+  f(SOLVED[name])
+over=lambda v,lo,hi:max(0,lo-v,v-hi)**2
+def jnana_fingers(s):
+  """The tip of the thumb and the tip of the index finger touch; the other three are long and relaxed."""
+  finger('middle',s,.16,.13);finger('ring',s,.24,.16);finger('pinky',s,.30,.18)
+  def f(x): finger('index',s,x[0],x[1]);thumb(s,*x[2:6])
+  solve('jnana_'+s,f,(.62,.72,.25,.0,.0,.25),lambda:((pad('index',s)-pad('thumb',s)).length-.0035)**2+.02*over(PB['index_01_'+s].z_axis.length,0,2))
+SEAT=.165
 def lotus_seat(lean=90):
-  trunk((0,.02,.125),(90,)*6,True)
-  leg('r',(.115,-.165,.062),(-1,-.36,.16),(.80,.42,-.16),(.12,-.5,1));leg('l',(-.105,-.235,.056),(1,-.36,.16),(-.86,.20,-.16),(-.12,-.5,1))
+  trunk((0,.05,SEAT),(90,)*6,True);prop((.44,.40,SEAT-.095),(0,.07,(SEAT-.095)/2),CUSH,.028)
+  leg('r',(.085,-.200,.050),(-1,-.55,.10),(1,-.12,-.03),(0,-1,-.25));leg('l',(-.085,-.285,.050),(1,-.55,.10),(-1,-.06,-.03),(0,-1,-.25))
 @P_
 def sukhasana():
   lotus_seat()
-  for s in 'lr': arm(s,(.232*sg(s),-.235,.235),(.55*sg(s),.8,-.6),(.22*sg(s),-1,-.50),(-.1*sg(s),-.5,1),JN)
+  for s in 'lr': arm(s,(.222*sg(s),-.225,.245),(.55*sg(s),.8,-.6),(.22*sg(s),-1,-.50),(-.1*sg(s),-.5,1),.1);jnana_fingers(s)
 @P_
-def anjali(): lotus_seat();heart(-.20,.46)
+def anjali(): lotus_seat();heart(-.185,.46+SEAT-.125)
+def bowl(y=-.150,z=.205):
+  """Right hand in the left, palms up, thumb tips touching above the palms."""
+  arm('l',(.080,y,z),(1,.45,-.25),(-1,-.04,-.05),(0,-.22,1),.1,flat=1);arm('r',(-.076,y+.004,z+.021),(-1,.45,-.25),(1,-.04,-.05),(0,-.22,1),.1,flat=1)
+  for s in 'lr':
+    for n_,(b,k) in dict(index=(.10,.10),middle=(.12,.12),ring=(.14,.12),pinky=(.16,.12)).items(): finger(n_,s,b,k,0,.9)
+  c=(headpos('middle_01_l')+headpos('middle_01_r'))/2;T=V((0,c.y-.030,c.z+.040))
+  for s in 'lr': solve('bowl_'+s,lambda x,s=s:thumb(s,*x),(-.2,.3,.0,.1),lambda s=s:(pad('thumb',s)-T-V((sg(s)*.004,0,0))).length_squared)
 @P_
-def dhyana():
-  lotus_seat();arm('l',(.098,-.205,.190),(1,.35,-.3),(-1,-.06,-.02),(0,-.35,1),.05,flat=.9);arm('r',(-.098,-.200,.214),(-1,.35,-.3),(1,-.06,-.02),(0,-.35,1),.05,flat=.9)
-
+def dhyana(): lotus_seat();bowl()
+def nostril(side):  # points on the sides of the nose, on the posed head. side 1 is the person's left
+  c,n_,_,_=headtree.ray_cast(V((side*.0125,-.4,1.4375)),V((0,1,0)));return headpos('head')+carried('head')@(c+V((side*.0035,.004,0))-rj('head'))
+def face_at(x,z,out=.004):
+  c,n_,_,_=headtree.ray_cast(V((x,-.4,z)),V((0,1,0)));return headpos('head')+carried('head')@(c-V((0,out,0))-rj('head'))
+def nadi_hand(closed):
+  """Index and middle finger rest between the eyebrows; the thumb closes the right nostril or the ring finger the left."""
+  R_,L_=nostril(-1),nostril(1);tb=R_+(V((0,0,0)) if closed=='r' else V((-.016,-.012,-.004)));rg=L_+(V((0,0,0)) if closed=='l' else V((.014,-.016,-.004)));b1,b2=face_at(-.007,1.494),face_at(.008,1.493)
+  def f(x):
+    w=(R_.x+.004+x[0]*.05,R_.y-.045+x[1]*.05,R_.z-.105+x[2]*.05);arm('r',w,(-.75,-.25,-1),(.05+x[3]*.3,.10+x[4]*.3,1),(.10+x[5]*.4,1,-.1),.1)
+    finger('index','r',x[6],x[7],0,.8);finger('middle','r',x[8],x[9],0,.8);finger('ring','r',x[10],x[11],x[14],.6);finger('pinky','r',max(.05,x[10]-.25),max(.1,x[11]-.3),x[14],.4);thumb('r',x[12],x[13],0,x[15])
+  solve('nadi_'+closed,f,(0,0,0,0,0,0,.25,.2,.2,.2,.7,.6,.3,.0,.05,.15),lambda:(pad('thumb','r')-tb).length_squared+(pad('ring','r')-rg).length_squared+.6*(pad('index','r')-b1).length_squared+.6*(pad('middle','r')-b2).length_squared+.0002*sum(over(v,.0,1.6) for v in (0,)),reg=.00003)
+@P_
+def nadi_r(): sukhasana();nadi_hand('r')
+@P_
+def nadi_l(): sukhasana();nadi_hand('l')
+@P_
+def jalandhara():
+  sukhasana()
+  for n_,a in(('neck_01',20),('head',42)): setrot(n_,Q(V((1,0,0)),math.radians(a))@Q())
+@P_
+def uddiyana():
+  trunk((-.13,0,.735),(72,62,50,38,34,40));side_legs(-.02,pole=(1,0,0),w=.13)
+  for s in 'lr': arm(s,(.045,.150*sg(s),.585),(-.6,.8*sg(s),.1),(.75,-.25*sg(s),-.75),(-.6,0,-.75),.14)
+@P_
+def supine_breath():
+  supine();side_legs(.31,pole=(0,0,1));arm('r',(-.165,-.115,.262),(.3,-1,-.5),(-.18,1,-.10),(0,-.1,-1),.10);arm('l',(-.375,.110,.268),(.25,1,-.5),(-.10,-1,-.06),(0,.1,-1),.10);prop((.22,.30,.05),(-.70,0,.025),CUSH,.022)
 @P_
 def body_front():
   trunk((0,0,.822),(90,)*6,True)
@@ -202,9 +301,4 @@ def hinge():
 def hinge_bent():
   trunk((-.17,0,.62),(-2,-12,-22,-30,-40,-42));side_legs(-.02,pole=(1,0,0))
   for s in 'lr': arm(s,(.27,.17*sg(s),.14),(-1,.4*sg(s),.2),(.5,0,-1),(-1,0,-.4),.15)
-@P_
-def nadi():
-  sukhasana();setrot('head',Q(V((1,0,0)),.04)@carried('head'))
-  n=headpos('head')+carried('head')@(V((0,-.128,1.443))-rj('head'))
-  arm('r',(n.x-.036,n.y-.062,n.z-.098),(-1,-.2,-.5),(.30,.10,1),(.15,1,-.05),dict(index=1.25,middle=1.25,thumb=0,ring=.25,pinky=.32))
-CLOSED={'nadi','sukhasana','dhyana','anjali','savasana','savasana-bolster','balasana'}
+CLOSED={'nadi-r','nadi-l','jalandhara','supine-breath','sukhasana','dhyana','anjali','savasana','savasana-bolster','balasana'}

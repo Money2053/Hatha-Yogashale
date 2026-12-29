@@ -31,19 +31,20 @@ const full = (n) => pic(n, 0, 0, 320, 200);
 export const lungs = (inhale) => `<g transform="translate(160 0)"><path d="M0 62V88M0 88L-13 100M0 88L13 100" stroke="#8A6B52" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-6 92C-30 90 -42 112 -42 ${inhale ? 150 : 140}C-30 ${inhale ? 140 : 126} -14 ${inhale ? 141 : 126} -5 ${inhale ? 146 : 131}ZM6 92C30 90 42 112 42 ${inhale ? 150 : 140}C30 ${inhale ? 140 : 126} 14 ${inhale ? 141 : 126} 5 ${inhale ? 146 : 131}Z" fill="#D98E7C" opacity=".88"/><path d="${inhale ? 'M-48 158C-28 146 28 146 48 158' : 'M-46 154C-28 126 28 126 46 154'}" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/></g>`;
 const lock = (y, on, t) => `<circle cx="160" cy="${y}" r="${on ? 9 : 6}" fill="${on ? O : 'none'}" stroke="${on ? G : O}" stroke-width="2.4"/>` + (on ? `<path d="M178 ${y}h58" stroke="${G}" stroke-width="2"/><circle cx="240" cy="${y}" r="3.4" fill="${G}"/>` : '');
 const body = (n) => seat('sukhasana') + [62, 114, 158].map((y, i) => lock(y, i === n)).join('');
-const SIDE = 0.66; // width of the side view compared with its height, set for a height of 150
+const JAL = 0.8016; // the same for the side view with the chin lowered
+const SIDE = 0.8126; // width of the side view compared with its height, set for a height of 150
 const T = {
-  'diaphragmatic-breathing': () => wrap(L, defs + plain(160, -34, 330) + lungs(true) + arrow('M160 162V180')),
-  'nadi-shodhana': () => wrap(L, defs + face() + arrow('M98 168C102 136 126 114 150 105') + arrow('M170 105C194 114 218 136 222 168')),
+  'diaphragmatic-breathing': () => wrap(L, `<path d="M22 171H298" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>` + place('supine-breath', -60, -115, 500, 312)),
+  'nadi-shodhana': () => wrap(L, full('hand-nadi')),
   ujjayi: () => wrap('#E7E2D4', defs + face() + [0, 1, 2].map((i) => `<path d="M${146 - i * 2} ${142 + i * 6}q14 5 ${28 + i * 4} 0" fill="none" stroke="${G}" stroke-width="2.4" stroke-linecap="round"/>`).join('')),
   bhramari: () => wrap('#F1E9D8', face() + [66, 88, 110].map((r) => `<path d="M${160 - r} ${120 - r * 0.42}q-10 ${r * 0.42} 0 ${r * 0.84}M${160 + r} ${120 - r * 0.42}q10 ${r * 0.42} 0 ${r * 0.84}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`).join('')),
   'breath-awareness': () => wrap('#DDE6DF', [110, 84, 58].map((r, i) => `<circle cx="160" cy="104" r="${r}" fill="${['#D2DED4', '#C5D4C8', '#B8CABD'][i]}"/>`).join('') + seat('dhyana')),
   'body-scan': () => wrap('#E9E3D5', ground() + place('savasana', -40, -46, 400, 250) + [50, 94, 138, 211, 268].map((x, i) => `<circle cx="${x}" cy="${[163, 164, 165, 169, 168][i]}" r="5" fill="${O}" stroke="${C}" stroke-width="1.6"/>`).join('') + `<path d="M50 132H268" stroke="${O}" stroke-width="1.8" stroke-dasharray="4 5"/>`),
-  trataka: () => wrap('#33493E', `<circle cx="244" cy="98" r="46" fill="#48604F"/><circle cx="244" cy="98" r="24" fill="#6F7B58"/>` + pic('seat-side', 30, 30, 150 * SIDE, 150) + `<path d="M70 51L230 94" stroke="#D9C79C" stroke-width="1.8" stroke-dasharray="3 6"/><rect x="238" y="112" width="12" height="54" rx="2" fill="${C}"/><path d="M244 84C252 96 252 106 244 110C236 106 236 96 244 84Z" fill="#E6BE6A"/><path d="M226 168h36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`),
+  trataka: () => wrap('#33493E', `<circle cx="244" cy="98" r="46" fill="#48604F"/><circle cx="244" cy="98" r="24" fill="#6F7B58"/>` + pic('seat-side', 30, 30, 150 * SIDE, 150) + `<path d="M84 53L230 94" stroke="#D9C79C" stroke-width="1.8" stroke-dasharray="3 6"/><rect x="238" y="112" width="12" height="54" rx="2" fill="${C}"/><path d="M244 84C252 96 252 106 244 110C236 106 236 96 244 84Z" fill="#E6BE6A"/><path d="M226 168h36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`),
   'jnana-mudra': () => wrap('#F1E9D8', full('hand-jnana')),
   'dhyana-mudra': () => wrap('#E3E8DC', full('hand-dhyana')),
   'anjali-mudra': () => wrap('#EFE6D4', full('hand-anjali')),
-  'mula-bandha': () => wrap(L, body(2)), 'uddiyana-bandha': () => wrap('#E7E2D4', body(1)), 'jalandhara-bandha': () => wrap('#F1E9D8', body(0)),
+  'mula-bandha': () => wrap(L, body(2)), 'uddiyana-bandha': () => wrap('#E7E2D4', ground() + place('uddiyana', -24, -12, 340, 212)), 'jalandhara-bandha': () => wrap('#F1E9D8', pic('jalandhara', 160 - 88 * JAL, 12, 176 * JAL, 176)),
   asana: () => wrap(L, ground() + place('vrksasana', -10, 6, 200, 186) + place('trikonasana', 122, 20, 200, 172)),
   sequences: () => wrap('#E7E2D4', ground() + place('tadasana', -36, 34, 190, 157) + place('adho-mukha-svanasana', 62, 60, 170, 130) + place('sukhasana', 196, 88, 126, 102)),
   practice: () => wrap(L, `<circle cx="160" cy="92" r="72" fill="#EFE3C6"/>` + ground() + place('virabhadrasana-2', 20, 4, 280, 184)),
@@ -52,12 +53,15 @@ const T = {
   'foundations-of-hatha-yoga': () => wrap(L, ground() + place('tadasana', -24, 14, 200, 177) + place('sukhasana', 122, 40, 190, 150)),
   'breath-and-pranayama': () => T['nadi-shodhana'](),
   'hatha-pradipika-study': () => wrap('#33493E', `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="#E5D3A3">हठ</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
-  'anatomy-for-yoga': () => T['diaphragmatic-breathing'](),
+  'anatomy-for-yoga': () => wrap(L, defs + plain(160, -34, 330) + lungs(true) + arrow('M160 162V180')),
   'paths-of-the-gita': () => wrap(L, `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="${G}">गीता</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
   'reading-the-classics': () => wrap('#EFE6D4', `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="${G}">सूत्र</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
 };
 T.pranayama = T['nadi-shodhana']; T.meditation = T['breath-awareness']; T.mudra = T['jnana-mudra']; T.bandha = T['mula-bandha'];
 export const hasTile = (k) => !!T[k];
 export const tile = (k) => T[k]().replaceAll('url(#ah)', `url(#ah-${k})`).replaceAll('id="ah"', `id="ah-${k}"`);
-/** Four faces showing one round of alternate-nostril breathing. */
-export const nostril = (side, out) => `<svg class="art" viewBox="60 60 200 140" aria-hidden="true">${defs.replace('"ah"', `"n${side}${out ? 1 : 0}"`)}${face()}${(() => { const x = side === 'left' ? 1 : -1, a = 160 + x * 12, b = 160 + x * 52; return arrow(out ? `M${a} 106C${a + x * 14} 114 ${b - x * 4} 132 ${b} 166` : `M${b} 166C${b - x * 4} 132 ${a + x * 14} 114 ${a} 106`).replace('#ah', `#n${side}${out ? 1 : 0}`) + `<circle cx="${160 - x * 8}" cy="103" r="6" fill="${SK}" stroke="#8F5C3E" stroke-width="1.6"/>`; })()}</svg>`;
+// The breathing hand on the face, in the same frame as the face picture: 'r' closes the right nostril, 'l' the left.
+const hand = (c) => { const [x, w] = c === 'r' ? [-0.2116, 0.4342] : [-0.2121, 0.4347]; return pic('nadi-' + c, 160 + x * 526, 20, w * 526, 0.3905 * 526); };
+/** Four faces showing one round of alternate-nostril breathing. side is the side of the picture where the air moves. */
+export const nostril = (side, out) => { const id = `n${side}${out ? 1 : 0}`, x = side === 'left' ? 1 : -1, p = (dx, y) => `${160 + x * dx} ${y}`;
+  return `<svg class="art" viewBox="60 48 200 140" aria-hidden="true">${defs.replace('"ah"', `"${id}"`)}${hand(side === 'left' ? 'r' : 'l')}${arrow(out ? `M${p(18, 110)}C${p(34, 118)} ${p(54, 138)} ${p(60, 168)}` : `M${p(60, 168)}C${p(54, 138)} ${p(34, 118)} ${p(18, 110)}`).replace('#ah', '#' + id)}</svg>`; };

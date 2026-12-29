@@ -13,8 +13,8 @@ for n,v in I.items():
     m=lambda q:[round(400-q[0],1),q[1]];v=dict(box=[round(400-b[0]-b[2],2),*b[1:]],sp=[m(q) for q in v['sp']],head=m(v['head']),legF=[m(q) for q in v['legF']],armF=[m(q) for q in v['armF']],mirror=1);x0,x1=400-x1,400-x0
   out[n]=dict(view=' '.join(f'{k:g}' for k in(round(x0),round(t),round(x1-x0),round(bot-t))),**v);(Image.open(O+n+'.webp').transpose(0).save(R+'public/fig/'+n+'.webp',quality=84,method=6) if n in MIRROR else shutil.copy(O+n+'.webp',R+'public/fig/'))
 out['body-plain']=dict(view='0 0 1 1',place=X['body-plain'])
-for n in('body-plain','face','seat-side','soles','hand-jnana','hand-dhyana','hand-anjali'): shutil.copy(O+n+'.webp',R+'public/fig/')
-json.dump(out,open(R+'src/data/figures.json','w'),separators=(',',':'));print(len(out),X['seat-side'],X['face'],X['body-plain'],{k:out[k]['view'] for k in out if out[k]['view']!=old.get(k,{}).get('view','0 20 400 250')});print({k:out['sukhasana'][k] for k in('sp','head')},out['hinge'],out['hinge-bent'],out['savasana']['box'],out['savasana']['sp'],out['savasana']['legF'])
+for n in('body-plain','face','seat-side','soles','hand-jnana','hand-dhyana','hand-anjali','hand-nadi','nadi-r','nadi-l','jalandhara'): shutil.copy(O+n+'.webp',R+'public/fig/')
+json.dump(out,open(R+'src/data/figures.json','w'),separators=(',',':'));print({k:X[k] for k in('nadi-r','nadi-l','jalandhara')});print(len(out),X['seat-side'],X['face'],X['body-plain'],{k:out[k]['view'] for k in out if out[k]['view']!=old.get(k,{}).get('view','0 20 400 250')});print({k:out['sukhasana'][k] for k in('sp','head')},out['hinge'],out['hinge-bent'],out['savasana']['box'],out['savasana']['sp'],out['savasana']['legF'])
 
 # remove stray specks: islands of faint pixels that are not part of the figure
 import glob,numpy as np

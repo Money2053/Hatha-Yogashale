@@ -7,7 +7,7 @@ OPENRUN=OPEN;OUT='/home/claude/h3/out/';os.makedirs(OUT,exist_ok=True);EL=8;K=15
 info={}
 def two_d(v): return [round(200+K*v.x,1),round(K*(v.z*c_(EL)+v.y*s_(EL)),1)]
 for n in X:
-  if n=='nadi': continue
+  if n in('nadi','nadi-r','nadi-l','jalandhara'): continue
   if (n in CLOSED)==OPENRUN or (only and n not in only): continue
   X[n]();front=n in('sukhasana','dhyana','anjali');x0,y0,w,h=(40,60,320,215) if front else (-20,-60,440,345);px=4.6 if front else PX
   view=lambda f,x,y,w,h,q,sm:shoot(f,(x+w/2-200)/K,(250-(y+h/2))/K/c_(EL),w/K,h/K,w*q,el=EL,samples=sm)

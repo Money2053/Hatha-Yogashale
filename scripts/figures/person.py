@@ -107,35 +107,47 @@ def interp(y,pts):
   return pts[-1][1]
 SHO=V(cube['joint-l-shoulder']);ELB=V(cube['joint-l-elbow']);ARM=(ELB-SHO).normalized();CUT=SHO+ARM*.125
 mir=lambda v:V((-v.x,v.y,v.z))
-top=shell('top',TOPM,[(V((0,0,.862)),V((0,0,-1))),(CUT,ARM,1),(mir(CUT),mir(ARM),-1)],.0055,lambda c:c[2]>.80 and c[2]<1.375,neck=lambda p:-.6 if p.z>1.337 and math.hypot(p.x,p.y+.012)<.098 else math.sqrt((p.x/.088)**2+((p.y+.012)/.088)**2+((p.z-1.335)/(.062 if p.y<-.012 else .034))**2)-1)
-legs=shell('legs',LEG,[(V((0,0,.908)),V((0,0,1))),(V((0,0,.125)),V((0,0,-1)))],.0015,lambda c:c[2]<1.10 and abs(c[0])<(.30 if c[2]<.80 else .20))
+top=shell('top',TOPM,[(V((0,0,.922)),V((0,0,-1))),(CUT,ARM,1),(mir(CUT),mir(ARM),-1)],.0046,lambda c:c[2]>.80 and c[2]<1.375,neck=lambda p:-.6 if p.z>1.337 and math.hypot(p.x,p.y+.012)<.098 else math.sqrt((p.x/.088)**2+((p.y+.012)/.088)**2+((p.z-1.335)/(.062 if p.y<-.012 else .034))**2)-1)
+legs=shell('legs',LEG,[(V((0,0,.948)),V((0,0,1))),(V((0,0,.125)),V((0,0,-1)))],.0028,lambda c:c[2]<1.10 and abs(c[0])<(.30 if c[2]<.80 else .20))
+for v in legs.data.vertices:   # the leggings slip in under the shirt
+  if v.co.z>.90: v.co-=v.normal*.0075*smooth(.912,.932,v.co.z)
 # skin that is under the clothes is taken away, so it can never show through
-bm=bmesh.new();bm.from_mesh(body.data);kill=[]
+bm=bmesh.new();bm.from_mesh(body.data);bm.verts.index_update();kill=[]
 for f in bm.faces:
   c=f.calc_center_median();a=V((abs(c.x),c.y,c.z));along=(a-SHO).dot(ARM);arm=a.x>.17 and along>0
-  if .150<c.z<1.235 and not(arm and along>.10) and not(a.x>.27): kill.append(f)
+  bare=sum(w for v in f.verts for b,w in wv.get(body['ids'][v.index],[]) if b[:-2] in('upperarm','lowerarm','hand') or b[-4:-2] in('01','02','03') and not b.startswith('spine'))/len(f.verts)
+  if .150<c.z<1.235 and not(bare>.5 and along>.10): kill.append(f)
 bmesh.ops.delete(bm,geom=kill,context='FACES');bm.to_mesh(body.data);bm.free();mods(body,0,1,6)
 # ---------- head: hair, brows, lashes, lips ----------
 hv=[i for i in bodyv if P[i][2]>1.36];full=[f for f in groups['body'] if P[f].mean(0)[2]>1.35]
 headtree=BVHTree.FromPolygons([V(p) for p in P],[tuple(f) for f in full])
-LINE=[(-.125,1.543),(-.095,1.541),(-.07,1.524),(-.052,1.492),(-.042,1.468),(-.030,1.463),(-.012,1.466),(.004,1.452),(.018,1.418),(.045,1.392),(.09,1.388)]
+LINE=[(-.125,1.543),(-.095,1.541),(-.07,1.524),(-.052,1.492),(-.042,1.468),(-.030,1.462),(-.012,1.445),(.004,1.428),(.018,1.413),(.045,1.392),(.09,1.388)]
 def line(x,y): return interp(y,LINE)-(.019*(abs(x)/.06)**2.4 if y<-.05 else 0)+.0003*math.sin(x*1730+1)
 def rigid(name,me,mat,bone='head'):
   me.materials.clear();me.materials.append(mat);o=bpy.data.objects.new(name,me);col.objects.link(o)
   for p in me.polygons:p.use_smooth=True
   g=o.vertex_groups.new(name=bone);g.add(range(len(me.vertices)),1,'REPLACE');a=o.modifiers.new('a','ARMATURE');a.object=rigo;return o
+EAR=lambda c:math.hypot((c[1]+.041)/.024,(c[2]-1.460)/.034) if abs(c[0])>.034 else 9
 bm=bmesh.new();ix={}
 for f in full:
   c=P[f].mean(0)
-  if abs(c[0])>.060 and -.052<c[1]<.024 and c[2]<1.490: continue   # ears
+  if EAR(c)<.80: continue
   if c[2]<line(c[0],c[1])-.016: continue
   bm.faces.new([ix.setdefault(i,bm.verts.new(P[i])) if i not in ix else ix[i] for i in f])
-bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=3,use_grid_fill=True,smooth=1);bm.normal_update()
-BUN=V((0,.078,1.560))
+bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=3,use_grid_fill=True,smooth=1);bmesh.ops.delete(bm,geom=[f for f in bm.faces if EAR(f.calc_center_median())<1],context='FACES')
+for v in bm.verts:   # the edge round the ear is pulled onto one smooth oval
+  e=EAR(v.co)
+  if v.is_boundary and e<1.2: v.co.y=-.041+(v.co.y+.041)/e;v.co.z=1.460+(v.co.z-1.460)/e
+for _ in range(6):   # and evened out so it follows the skull
+  N={v:sum((e.other_vert(v).co for e in v.link_edges),V())/len(v.link_edges) for v in bm.verts if not v.is_boundary and EAR(v.co)<1.35}
+  for v,c in N.items(): v.co=v.co.lerp(c,.5)
+bm.normal_update()
+BUN=V((0,.066,1.556))
+EDGE={v:.72+.28*smooth(1.0,1.3,EAR(v.co)) for v in bm.verts}   # the hair ends in a smooth curve round the ear
 for v in bm.verts:
-  d=v.co.z-line(v.co.x,v.co.y);t=smooth(-.004,.006,d);v.co+=v.normal*(-.006+t*.0120+smooth(.0,.05,d)*.007)
+  d=v.co.z-line(v.co.x,v.co.y);t=smooth(-.004,.006,d)*EDGE[v];v.co+=v.normal*(-.006+t*.0120+smooth(.0,.05,d)*.007)
 hm=bpy.data.meshes.new('cap');bm.to_mesh(hm);bm.free();cap=rigid('cap',hm,HAIR)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,radius=.034,location=BUN);b=bpy.context.object;me=b.data;me.transform(M.Translation(BUN)@M.Diagonal((1.05,.92,1,1)));bpy.data.objects.remove(b);bun=rigid('bun',me,HAIR)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,radius=.037,location=BUN);b=bpy.context.object;me=b.data;me.transform(M.Translation(BUN)@M.Diagonal((1.05,.92,1,1)));bpy.data.objects.remove(b);bun=rigid('bun',me,HAIR)
 # hair strands: fine lines that run to the bun
 n=HAIR.node_tree;L=n.links;pb=n.nodes['Principled BSDF'];geo=n.nodes.new('ShaderNodeTexCoord');sub=n.nodes.new('ShaderNodeVectorMath');sub.operation='SUBTRACT';sub.inputs[1].default_value=BUN;sep=n.nodes.new('ShaderNodeSeparateXYZ');at=n.nodes.new('ShaderNodeMath');at.operation='ARCTAN2';mu=n.nodes.new('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=26;co=n.nodes.new('ShaderNodeCombineXYZ');no=n.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=1.6;no.inputs['Detail'].default_value=4;bp=n.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.55;bp.inputs['Distance'].default_value=.004;rp=n.nodes.new('ShaderNodeValToRGB');rp.color_ramp.elements[0].color=rgb('#17100d');rp.color_ramp.elements[1].color=rgb('#4a352a');rp.color_ramp.elements[0].position=.35;rp.color_ramp.elements[1].position=.75
 L.new(geo.outputs['Object'],sub.inputs[0]);L.new(sub.outputs[0],sep.inputs[0]);L.new(sep.outputs['X'],at.inputs[0]);L.new(sep.outputs['Z'],at.inputs[1]);L.new(at.outputs[0],mu.inputs[0]);L.new(mu.outputs[0],co.inputs[0]);L.new(co.outputs[0],no.inputs['Vector']);L.new(no.outputs[0],bp.inputs['Height']);L.new(bp.outputs[0],pb.inputs['Normal']);L.new(no.outputs[0],rp.inputs[0]);L.new(rp.outputs[0],pb.inputs['Base Color'])
