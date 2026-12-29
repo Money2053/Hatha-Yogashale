@@ -1,7 +1,7 @@
-// Original illustrations: hero landscape, one picture per technique, and category pictures. All drawn in code, no stock images.
-import { figure } from './figure.js';
+// Hero landscape, one picture per technique, and category pictures. People are rendered from the 3D student in public/fig.
+import { figure, plain } from './figure.js';
 const G = '#263F34', G2 = '#496452', L = '#E1E9DF', O = '#B89B6A', B = '#74624B', C = '#FFFDFA', SK = '#B9805C', HR = '#2A2622', TOP = '#8FA08D';
-const place = (id, x, y, w, h, o) => figure(id, { ground: false, ...o }).replace('<svg class="fig"', `<svg class="fig" preserveAspectRatio="xMidYMax meet" x="${x}" y="${y}" width="${w}" height="${h}"`);
+const place = (id, x, y, w, h, o) => figure(id, { ground: false, wide: true, ...o }).replace('<svg class="fig"', `<svg class="fig" preserveAspectRatio="xMidYMax meet" x="${x}" y="${y}" width="${w}" height="${h}"`);
 const pine = (x, y, h, c) => `<path fill="${c}" d="M${x} ${y - h}L${x + h * 0.17} ${y - h * 0.62}H${x + h * 0.09}L${x + h * 0.23} ${y - h * 0.34}H${x + h * 0.12}L${x + h * 0.29} ${y - h * 0.06}H${x + h * 0.03}V${y}H${x - h * 0.03}V${y - h * 0.06}H${x - h * 0.29}L${x - h * 0.12} ${y - h * 0.34}H${x - h * 0.23}L${x - h * 0.09} ${y - h * 0.62}H${x - h * 0.17}Z"/>`;
 export function scene() {
   const birch = (x, y, h) => `<path d="M${x} ${y}L${x + 4} ${y - h}H${x + 11}L${x + 14} ${y}Z" fill="#F3EFE4"/>` + [0.2, 0.34, 0.47, 0.6, 0.74, 0.86].map((k, i) => `<path d="M${x + (i % 2 ? 2 : 6)} ${y - h * k}h${i % 2 ? 6 : 5}" stroke="${G}" stroke-width="2.4"/>`).join('');
@@ -15,31 +15,34 @@ ${[[120, 530, 210], [420, 552, 160], [700, 526, 120], [980, 540, 150], [1010, 57
 <path d="M0 640C200 612 420 640 640 622C860 604 1100 596 1440 620V760H0Z" fill="${G2}"/><path d="M0 694C260 664 520 700 780 676C1040 652 1240 668 1440 660V760H0Z" fill="${G}"/>
 ${birch(1316, 690, 560)}${birch(1372, 706, 640)}${birch(1270, 676, 430)}
 ${[[1230, 236, 62], [1296, 168, 78], [1352, 116, 84], [1412, 168, 90], [1262, 292, 48], [1430, 262, 66], [1330, 60, 70], [1420, 58, 80]].map(([x, y, r], i) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.66}" fill="${i % 2 ? '#7E9379' : '#90A389'}"/>`).join('')}
-<ellipse cx="1030" cy="688" rx="196" ry="20" fill="#1C3027"/>${place('dhyana', 850, 385, 360, 312)}
+<ellipse cx="1030" cy="688" rx="196" ry="20" fill="#1C3027"/>${place('dhyana', 743, 285, 573, 420)}
 ${[[806, 690], [840, 700], [1206, 692], [1236, 704], [716, 704]].map(([x, y]) => `<path d="M${x} ${y}q-7 -22 -13 -30M${x} ${y}q1 -26 2 -36M${x} ${y}q8 -20 15 -27" stroke="#8FA081" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}</svg>`;
 }
 const wrap = (bg, body, view = '0 0 320 200') => `<svg class="art" viewBox="${view}" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>${body}</svg>`;
 const ground = (c = O) => `<path d="M50 184H270" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
-const seat = (id = 'sukhasana', o) => place(id, 20, -4, 280, 196, o);
+const seat = (id = 'sukhasana', o) => place(id, -4, -45, 328, 240, o);
 const arrow = (d, c = G) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah)"/>`;
 const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="${G}" stroke-width="2" stroke-linecap="round"/></marker></defs>`;
-// a simple face, front view; used where the technique happens at the nose, throat or eyes
-export const face = (o = {}) => `<g transform="translate(${o.x ?? 160} ${o.y ?? 0}) scale(${o.s ?? 1})"><path d="M-62 200C-60 168 -30 160 -17 156V132H17V156C30 160 60 168 62 200Z" fill="${SK}"/><path d="M-62 200C-60 172 -34 162 -20 158C-8 172 8 172 20 158C34 162 60 172 62 200Z" fill="${G2}"/><circle cy="24" r="14" fill="${HR}"/><path d="M-46 86C-50 40 -26 26 0 26S50 40 46 86Z" fill="${HR}"/><path d="M-40 82C-40 52 -22 46 0 46S40 52 40 82C40 120 20 142 0 142S-40 120 -40 82Z" fill="${SK}"/><path d="M-26 84q9 7 18 0M8 84q9 7 18 0" fill="none" stroke="${HR}" stroke-width="2.6" stroke-linecap="round"/><path d="M-3 84C-5 98 -9 104 -8 108Q0 113 8 108C9 104 5 98 3 84" fill="none" stroke="#8F5C3E" stroke-width="2.2"/><circle cx="-4" cy="108" r="1.9" fill="#5d3823"/><circle cx="4" cy="108" r="1.9" fill="#5d3823"/>${o.mouth === 'hum' ? `<path d="M-9 124h18" stroke="#7d4630" stroke-width="3" stroke-linecap="round"/>` : `<path d="M-9 123q9 6 18 0" fill="none" stroke="#7d4630" stroke-width="2.6" stroke-linecap="round"/>`}</g>`;
-const torso = (inhale) => `<path d="M138 26V46C100 54 88 92 88 130V184H232V130C232 92 220 54 182 46V26" fill="${C}" stroke="${G}" stroke-width="3"/><path d="M152 62C116 68 104 98 106 ${inhale ? 134 : 124}C124 ${inhale ? 122 : 102} 142 ${inhale ? 122 : 102} 152 ${inhale ? 128 : 108}ZM168 62C204 68 216 98 214 ${inhale ? 134 : 124}C196 ${inhale ? 122 : 102} 178 ${inhale ? 122 : 102} 168 ${inhale ? 128 : 108}Z" fill="#E4C6B2"/><path d="${inhale ? 'M94 144C130 130 190 130 226 144' : 'M94 142C124 98 196 98 226 142'}" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/>`;
-const finger = (pts, w) => `<path d="${pts}" fill="none" stroke="${SK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const lock = (y, on, t) => `<circle cx="160" cy="${y}" r="${on ? 11 : 6}" fill="${on ? O : 'none'}" stroke="${on ? G : O}" stroke-width="2.4"/>` + (on ? `<path d="M178 ${y}h58" stroke="${G}" stroke-width="2"/><circle cx="240" cy="${y}" r="3.4" fill="${G}"/>` : '');
-const body = (n) => seat('sukhasana') + [74, 118, 159].map((y, i) => lock(y, i === n)).join('');
+const pic = (n, x, y, w, h) => `<image href="/fig/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+// the face from the front; used where the technique happens at the nose, throat or eyes
+export const face = () => pic('face', 42, 20, 236, 205.5);
+const full = (n) => pic(n, 0, 0, 320, 200);
+// the breathing organs on a plain body: lungs, and the diaphragm below them
+export const lungs = (inhale) => `<g transform="translate(160 0)"><path d="M0 62V88M0 88L-13 100M0 88L13 100" stroke="#8A6B52" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-6 92C-30 90 -42 112 -42 ${inhale ? 150 : 140}C-30 ${inhale ? 140 : 126} -14 ${inhale ? 141 : 126} -5 ${inhale ? 146 : 131}ZM6 92C30 90 42 112 42 ${inhale ? 150 : 140}C30 ${inhale ? 140 : 126} 14 ${inhale ? 141 : 126} 5 ${inhale ? 146 : 131}Z" fill="#D98E7C" opacity=".88"/><path d="${inhale ? 'M-48 158C-28 146 28 146 48 158' : 'M-46 154C-28 126 28 126 46 154'}" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/></g>`;
+const lock = (y, on, t) => `<circle cx="160" cy="${y}" r="${on ? 9 : 6}" fill="${on ? O : 'none'}" stroke="${on ? G : O}" stroke-width="2.4"/>` + (on ? `<path d="M178 ${y}h58" stroke="${G}" stroke-width="2"/><circle cx="240" cy="${y}" r="3.4" fill="${G}"/>` : '');
+const body = (n) => seat('sukhasana') + [62, 114, 158].map((y, i) => lock(y, i === n)).join('');
+const SIDE = 0.66; // width of the side view compared with its height, set for a height of 150
 const T = {
-  'diaphragmatic-breathing': () => wrap(L, defs + torso(true) + arrow('M160 150V172')),
-  'nadi-shodhana': () => wrap(L, defs + face() + arrow('M112 168C116 140 134 124 148 117') + arrow('M172 117C186 124 204 140 208 168')),
+  'diaphragmatic-breathing': () => wrap(L, defs + plain(160, -34, 330) + lungs(true) + arrow('M160 162V180')),
+  'nadi-shodhana': () => wrap(L, defs + face() + arrow('M98 168C102 136 126 114 150 105') + arrow('M170 105C194 114 218 136 222 168')),
   ujjayi: () => wrap('#E7E2D4', defs + face() + [0, 1, 2].map((i) => `<path d="M${146 - i * 2} ${142 + i * 6}q14 5 ${28 + i * 4} 0" fill="none" stroke="${G}" stroke-width="2.4" stroke-linecap="round"/>`).join('')),
-  bhramari: () => wrap('#F1E9D8', face({ mouth: 'hum' }) + [66, 88, 110].map((r) => `<path d="M${160 - r} ${120 - r * 0.42}q-10 ${r * 0.42} 0 ${r * 0.84}M${160 + r} ${120 - r * 0.42}q10 ${r * 0.42} 0 ${r * 0.84}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`).join('')),
+  bhramari: () => wrap('#F1E9D8', face() + [66, 88, 110].map((r) => `<path d="M${160 - r} ${120 - r * 0.42}q-10 ${r * 0.42} 0 ${r * 0.84}M${160 + r} ${120 - r * 0.42}q10 ${r * 0.42} 0 ${r * 0.84}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`).join('')),
   'breath-awareness': () => wrap('#DDE6DF', [110, 84, 58].map((r, i) => `<circle cx="160" cy="104" r="${r}" fill="${['#D2DED4', '#C5D4C8', '#B8CABD'][i]}"/>`).join('') + seat('dhyana')),
-  'body-scan': () => wrap('#E9E3D5', ground() + place('savasana', 10, 6, 300, 186) + [62, 100, 140, 176, 216].map((x, i) => `<circle cx="${x}" cy="${128 - (i % 2) * 6}" r="5" fill="${O}"/>`).join('') + `<path d="M62 116H230" stroke="${O}" stroke-width="1.6" stroke-dasharray="4 5"/>`),
-  trataka: () => wrap('#33493E', `<circle cx="244" cy="98" r="46" fill="#48604F"/><circle cx="244" cy="98" r="24" fill="#6F7B58"/>` + place('sukhasana', -4, 34, 216, 156) + `<path d="M118 96H214" stroke="#D9C79C" stroke-width="1.8" stroke-dasharray="3 6"/><rect x="238" y="112" width="12" height="54" rx="2" fill="${C}"/><path d="M244 84C252 96 252 106 244 110C236 106 236 96 244 84Z" fill="#E6BE6A"/><path d="M226 168h36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`),
-  'jnana-mudra': () => wrap('#F1E9D8', `<circle cx="160" cy="100" r="82" fill="#E8DABD"/><path d="M128 190C124 160 120 140 128 118C140 104 182 104 194 118C202 140 198 160 194 190Z" fill="${SK}"/>` + finger('M150 116L144 40', 15) + finger('M170 114L170 32', 15) + finger('M188 120L196 48', 14) + finger('M132 132C108 122 98 104 110 90', 15) + finger('M136 122C130 98 122 90 112 88', 14) + `<circle cx="121" cy="107" r="9" fill="#E8DABD"/>`),
-  'dhyana-mudra': () => wrap('#E3E8DC', `<ellipse cx="160" cy="116" rx="104" ry="54" fill="#D3DDCF"/>` + finger('M66 100C92 126 116 132 214 130', 24) + finger('M254 96C232 120 206 128 108 118', 22) + finger('M118 112C130 92 146 84 158 82', 12) + finger('M202 110C190 92 174 84 162 82', 12) + `<path d="M112 128C140 134 180 134 208 122" stroke="#9A6646" stroke-width="2" fill="none"/>`),
-  'anjali-mudra': () => wrap('#EFE6D4', seat('anjali')),
+  'body-scan': () => wrap('#E9E3D5', ground() + place('savasana', -40, -46, 400, 250) + [50, 94, 138, 211, 268].map((x, i) => `<circle cx="${x}" cy="${[163, 164, 165, 169, 168][i]}" r="5" fill="${O}" stroke="${C}" stroke-width="1.6"/>`).join('') + `<path d="M50 132H268" stroke="${O}" stroke-width="1.8" stroke-dasharray="4 5"/>`),
+  trataka: () => wrap('#33493E', `<circle cx="244" cy="98" r="46" fill="#48604F"/><circle cx="244" cy="98" r="24" fill="#6F7B58"/>` + pic('seat-side', 30, 30, 150 * SIDE, 150) + `<path d="M70 51L230 94" stroke="#D9C79C" stroke-width="1.8" stroke-dasharray="3 6"/><rect x="238" y="112" width="12" height="54" rx="2" fill="${C}"/><path d="M244 84C252 96 252 106 244 110C236 106 236 96 244 84Z" fill="#E6BE6A"/><path d="M226 168h36" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`),
+  'jnana-mudra': () => wrap('#F1E9D8', full('hand-jnana')),
+  'dhyana-mudra': () => wrap('#E3E8DC', full('hand-dhyana')),
+  'anjali-mudra': () => wrap('#EFE6D4', full('hand-anjali')),
   'mula-bandha': () => wrap(L, body(2)), 'uddiyana-bandha': () => wrap('#E7E2D4', body(1)), 'jalandhara-bandha': () => wrap('#F1E9D8', body(0)),
   asana: () => wrap(L, ground() + place('vrksasana', -10, 6, 200, 186) + place('trikonasana', 122, 20, 200, 172)),
   sequences: () => wrap('#E7E2D4', ground() + place('tadasana', -36, 34, 190, 157) + place('adho-mukha-svanasana', 62, 60, 170, 130) + place('sukhasana', 196, 88, 126, 102)),
@@ -57,4 +60,4 @@ T.pranayama = T['nadi-shodhana']; T.meditation = T['breath-awareness']; T.mudra 
 export const hasTile = (k) => !!T[k];
 export const tile = (k) => T[k]().replaceAll('url(#ah)', `url(#ah-${k})`).replaceAll('id="ah"', `id="ah-${k}"`);
 /** Four faces showing one round of alternate-nostril breathing. */
-export const nostril = (side, out) => `<svg class="art" viewBox="60 60 200 140" aria-hidden="true">${defs.replace('"ah"', `"n${side}${out ? 1 : 0}"`)}${face()}${(() => { const x = side === 'left' ? 1 : -1, a = 160 + x * 12, b = 160 + x * 52; return arrow(out ? `M${a} 117C${a + x * 12} 124 ${b - x * 4} 140 ${b} 166` : `M${b} 166C${b - x * 4} 140 ${a + x * 12} 124 ${a} 117`).replace('#ah', `#n${side}${out ? 1 : 0}`) + `<circle cx="${160 - x * 10}" cy="108" r="7" fill="${SK}" stroke="#8F5C3E" stroke-width="1.6"/>`; })()}</svg>`;
+export const nostril = (side, out) => `<svg class="art" viewBox="60 60 200 140" aria-hidden="true">${defs.replace('"ah"', `"n${side}${out ? 1 : 0}"`)}${face()}${(() => { const x = side === 'left' ? 1 : -1, a = 160 + x * 12, b = 160 + x * 52; return arrow(out ? `M${a} 106C${a + x * 14} 114 ${b - x * 4} 132 ${b} 166` : `M${b} 166C${b - x * 4} 132 ${a + x * 14} 114 ${a} 106`).replace('#ah', `#n${side}${out ? 1 : 0}`) + `<circle cx="${160 - x * 8}" cy="103" r="6" fill="${SK}" stroke="#8F5C3E" stroke-width="1.6"/>`; })()}</svg>`;

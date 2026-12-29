@@ -26,7 +26,7 @@ Content and presentation are separate: a new content file gets its page, cards, 
 
 ## Pictures
 
-Illustrations are drawn in code: postures from joint positions in `src/data/poses.json` (`src/lib/figure.js`), technique pictures and the hero in `src/lib/art.js`, diagrams in `src/components/Diagram.astro`, and movement steps, mistakes and muscle areas in `src/data/asana-visuals.json`. Approved stock photos are listed in `src/data/images.json` with creator, source and licence. The build downloads them (`scripts/fetch-photos.mjs`), makes two WebP sizes and stores them on the site; if one is unavailable, the drawing is shown. Your own photos go in `public/assets/yoga/` or `public/media/`, and each needs a licence record in `src/data/images.json`.
+**Pictures:** people are rendered with Blender from the free MakeHuman body (CC0). The scripts are in `scripts/figures/` and are not part of the build. The results are in `public/fig/`, and `src/data/figures.json` holds the joints for overlays (`src/lib/figure.js`). Technique pictures and the hero in `src/lib/art.js`, diagrams in `src/components/Diagram.astro`, and movement steps, mistakes and muscle areas in `src/data/asana-visuals.json`. Approved stock photos are listed in `src/data/images.json` with creator, source and licence. The build downloads them (`scripts/fetch-photos.mjs`), makes two WebP sizes and stores them on the site; if one is unavailable, the drawing is shown. Your own photos go in `public/assets/yoga/` or `public/media/`, and each needs a licence record in `src/data/images.json`.
 
 ## Voice guidance
 
