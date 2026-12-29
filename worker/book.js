@@ -84,11 +84,12 @@ export const booking = {
       const n = this.byId(u.id); return json({ ok: true, open: this.sql.exec("SELECT COUNT(*) AS n FROM bookings WHERE uid = ? AND state = 'held'", u.id).one().n + (n.sub_session ? 1 : 0), member: this.member(n) });
     }
     if (p === '/api/book/cancel') { const k = this.oneBooking(String(b.booking)); if (!k || k.uid !== u.id || k.state === 'cancelled') return no('This booking is already gone.', 404); const c = this.klass(k.class_id); if (Date.now() > c.start) return no('This class has already started.', 409); const r = await this.drop(k, c.start - Date.now() >= CANCEL_HOURS * HOUR); return r.error ? no(r.error, 502) : json({ ok: true, ...r }); }
+    if (p === '/api/book/subscribe' && this.controlOn() && !this.approved(u)) return no('The school must approve your account before you can subscribe.', 403);
     if (p === '/api/book/subscribe') return this.subscribe(u, url.origin);
     if (p === '/api/book/unsubscribe') { if (!u.subscription || !this.payOn) return no('There is no subscription to end.', 404); try { await this.stripe('subscriptions/' + u.subscription, { cancel_at_period_end: true }); } catch (e) { console.log(e.message); return no('The payment service did not answer. Please try again in a moment.', 502); } this.sql.exec('UPDATE users SET sub_stop = 1 WHERE id = ?', u.id); return json({ ok: true, until: u.sub_until }); }
     if (p === '/api/book/withdraw') return this.withdraw(u);
     if (p === '/api/book/teacher') {
-      if (!this.env.ADMIN_KEY) return no('Not switched on. Add a secret named ADMIN_KEY in Cloudflare first.', 503); if (this.limited('teacher:' + u.id, 10, HOUR)) return no('Too many attempts. Please try again in an hour.', 429);
+      if (!this.env.ADMIN_KEY) return no('Add the variable ADMIN_EMAIL with your email address in Cloudflare, then log in again.', 503); if (this.limited('teacher:' + u.id, 10, HOUR)) return no('Too many attempts. Please try again in an hour.', 429);
       if (!(await this.isAdminKey(b.key))) return no('This is not the right key.', 401, { field: 'key' }); this.sql.exec('UPDATE users SET teacher = 1 WHERE id = ?', u.id); return json({ ok: true });
     }
     if (!u.teacher) return no('Only the teacher can do this.', 403);
@@ -102,6 +103,7 @@ export const booking = {
   },
   async reserve(u, b, origin) {
     const c = this.klass(+b.class); if (!c || c.cancelled) return no('This class is no longer open.', 404);
+    if (this.controlOn() && !this.approved(u)) return no('The school must approve your account before you can book. Please try again later.', 403);
     if (Date.now() > c.start) return no('This class has already started.', 409); if (c.uid === u.id) return no('This is your own class.', 409);
     if (this.limited('book:' + u.id, 40, HOUR)) return no('Too many attempts. Please try again in an hour.', 429);
     const old = this.sql.exec("SELECT * FROM bookings WHERE class_id = ? AND uid = ? AND state != 'cancelled'", c.id, u.id).toArray()[0];

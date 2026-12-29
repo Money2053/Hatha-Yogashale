@@ -1,11 +1,14 @@
 // Hatha Yogashale on Cloudflare Workers. The website is static files from dist/; this Worker answers /api/* only.
 //   /api/auth/*, /api/account/*, /api/accounts   student accounts   (worker/accounts.js)
 //   /api/book*                                   class calendar, bookings, payments (worker/book.js)
+//   /api/manage*                                 the admin: who may see what (worker/control.js), and the gate before every page
 //   /api/yogi*                                   the AI assistant   (worker/yogi.js)
 //   /api/meet*                                   live meetings      (worker/meet.js)
 import { accounts, AccountStore } from './accounts.js';
 import { yogi, YogiStore } from './yogi.js';
 import { meet, MeetRoom } from './meet.js';
+import { gate } from './control.js';
+import { store } from './accounts.js';
 export { AccountStore, YogiStore, MeetRoom };
 /** Sends the asked-for part of a sound file. iPhones play long recordings only from a server that can do this. */
 async function part(request, r) {
@@ -19,12 +22,11 @@ export default {
   async fetch(request, env, ctx) {
     const p = new URL(request.url).pathname;
     try {
-      if (/^\/api\/(auth|account|accounts|book)(\/|$)/.test(p)) return await accounts(request, env);
+      if (/^\/api\/(auth|account|accounts|book|manage)(\/|$)/.test(p)) return await accounts(request, env);
       if (/^\/api\/yogi(\/|$)/.test(p)) return await yogi(request, env, ctx);
       if (/^\/api\/meet(\/|$)/.test(p)) return await meet(request, env);
       if (p.startsWith('/api/')) return Response.json({ error: 'Not found.' }, { status: 404 });
     } catch (e) { console.log('worker:', e.stack || e.message); return Response.json({ error: 'Something went wrong. Please try again.' }, { status: 500 }); }
-    if (/^\/nidra(-sound)?\//.test(p)) return part(request, await env.ASSETS.fetch(request));
-    return env.ASSETS.fetch(request);
+    return gate(request, env, store(env), async (q) => (/^\/nidra(-sound)?\//.test(p) ? part(q, await env.ASSETS.fetch(q)) : env.ASSETS.fetch(q)));
   },
 };

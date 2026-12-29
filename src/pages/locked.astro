@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not open for you yet" description="This page is not open for you yet." noindex><div class="wrap" id="lock" data-why="none" style="padding-top:72px;padding-bottom:110px;min-height:48vh">
+<div class="prose" data-w="login"><h1>Please log in</h1><p><b data-title>This page</b> is for students of the school. Log in, or sign up for a free account. The school then approves you.</p><p class="row"><a class="btn" href="/account/" data-next>Log in or sign up</a><a class="btn line" href="/">Home</a></p></div>
+<div class="prose" data-w="pending"><h1>Waiting for approval</h1><p><b data-title>This page</b> opens when the school has approved your account. You do not need to do anything more.</p><p class="row"><a class="btn" href="/">Home</a><a class="btn line" href="/account/">Your account</a></p></div>
+<div class="prose" data-w="subscriber"><h1>For subscribers</h1><p><b data-title>This page</b> is open to students with a subscription.</p><p class="row"><a class="btn" href="/meet/">See the subscription</a><a class="btn line" href="/">Home</a></p></div>
+<div class="prose" data-w="none"><h1>This page is not open</h1><p>The school has not opened this page for you. If you think it should be open, please ask your teacher.</p><p class="row"><a class="btn" href="/">Home</a><a class="btn line" href="/practice/">Yoga Practice</a></p></div>
+</div></Base>
+<style is:global>#lock [data-w]{display:none}#lock[data-why=login] [data-w=login],#lock[data-why=pending] [data-w=pending],#lock[data-why=subscriber] [data-w=subscriber],#lock[data-why=none] [data-w=none]{display:block}#lock .row{margin-top:28px}#lock .btn{text-decoration:none}</style>

@@ -87,3 +87,12 @@ Sources:
 - The server part is `worker/book.js`. It uses the same database as the student accounts.
 - `STRIPE_SECRET_KEY` (secret in Cloudflare) switches online payment on. A key that starts with `sk_test_` tries everything without real money. No webhook is needed.
 - Refund until 24 hours before a class (`CANCEL_HOURS`), withdrawal from a subscription within 14 days (`WITHDRAW_DAYS`).
+
+## Who may open what (admin)
+
+- `/manage/` is the admin page: approve or block people, give subscriptions and personal access, set a level for every group and page, and decide who may join video calls.
+- The admin is the account whose email is in the Cloudflare variable `ADMIN_EMAIL` (several: separated by commas). Sign up on the site first, then add the variable. Do not write the address in this repository. An account opened with `ADMIN_KEY` on `/book/manage/` is an admin too.
+- Nothing is locked until the admin has chosen how to begin on `/manage/`. From then on, new accounts wait for approval.
+- `worker/control.js` holds the rules (tables `rules` and `grants`, column `users.status`) and the gate that stands before every page, the Yoga Nidrā recordings, the text search, the sitemap and Yogi's sources. Changes take up to five seconds.
+- `src/pages/manage/items.json.ts` lists every page at build time, so new lessons appear on the admin page by themselves.
+- Pictures in `/fig/` and the short voice clips in `/voice/` are not behind the lock. Lesson texts are also readable in this repository while it is public.

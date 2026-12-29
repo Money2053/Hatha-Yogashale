@@ -27,7 +27,7 @@ export async function meet(request, env) {
     const x = CODE.test(code) ? await db.meetJoin(cookie, code) : null;
     // a socket is opened even when the meeting does not exist, so that the page can say so
     const h = new Headers(request.headers); h.set('x-meet', encodeURIComponent(JSON.stringify(x || { none: true }))); h.delete('Cookie');
-    return room(env, x ? code : 'none').fetch(new Request(request.url, { headers: h }));
+    return room(env, x && !x.refuse ? code : 'none').fetch(new Request(request.url, { headers: h }));
   }
   if (url.pathname !== '/api/meet') return json({ error: 'Not found.' }, 404);
   if (m === 'GET') return json({ ...(await db.meetMine(cookie)), freeMinutes: FREE_MINUTES, maxPeople: +env.MEET_MAX || MAX_PEOPLE });
@@ -59,6 +59,7 @@ export class MeetRoom extends DurableObject {
 
   async fetch(request) {
     const x = JSON.parse(decodeURIComponent(request.headers.get('x-meet') || '%7B%7D')), [client, server] = Object.values(new WebSocketPair());
+    if (x.refuse) { server.accept(); server.send(JSON.stringify({ t: 'over', why: x.refuse })); server.close(4004, 'refused'); return new Response(null, { status: 101, webSocket: client }); }
     if (x.none || !x.host) { server.accept(); server.send(JSON.stringify({ t: 'over', why: 'none' })); server.close(4004, 'none'); return new Response(null, { status: 101, webSocket: client }); }
     if (this.ctx.getWebSockets().length > 60) { server.accept(); server.send(JSON.stringify({ t: 'over', why: 'full' })); server.close(4003, 'full'); return new Response(null, { status: 101, webSocket: client }); }
     this.ctx.acceptWebSocket(server);

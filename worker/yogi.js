@@ -6,6 +6,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { build, search } from './search.js';
 import { store } from './accounts.js';
+import { allowed, map, rules, plainPath } from './control.js';
 
 const BIG = '@cf/meta/llama-3.3-70b-instruct-fp8-fast', SMALL = ['@cf/meta/llama-3.1-8b-instruct-fast', '@cf/meta/llama-3.1-8b-instruct'];
 export const LIMITS = { guest: 5, member: 30, site: 200, big: 40, minute: 6 };
@@ -49,6 +50,8 @@ export async function yogi(request, env, ctx) {
   if (CRISIS.test(q.content)) return say(CARE, { care: true });
 
   let who = null; if (/hys_session=/.test(request.headers.get('Cookie') || '')) try { who = await store(env).forYogi(request.headers.get('Cookie')); } catch (e) { console.log('yogi student', e.message); }
+  const acc = await rules(store(env)), seen = acc.on ? await store(env).viewer(request.headers.get('Cookie') || '') : null;
+  if (!allowed(acc, seen, { k: 'tool:yogi', g: 'tools' })) return say(seen ? 'Yogi is open to students whom the school has approved.' : 'Please log in to ask Yogi.', { limit: true, signup: !seen });
   const st = env.YOGI.get(env.YOGI.idFromName('library')), key = who ? 'u' + who.id : 'g' + (request.headers.get('CF-Connecting-IP') || 'local');
   const ok = await st.spend(key, who ? LIMITS.member : LIMITS.guest);
   if (ok.no === 'minute') return say('Please wait a minute before your next question.', { limit: true });
@@ -60,6 +63,7 @@ export async function yogi(request, env, ctx) {
     const w = r?.response ?? r?.choices?.[0]?.message?.content; if (typeof w === 'string') look = `${w.slice(0, 300)} ${look}`;
   } catch (e) { console.log('yogi translate', e.message); }
   const prev = msgs.filter((m) => m.role === 'user').at(-2)?.content || '', found = await st.find(look, prev);
+  if (acc.on) { const M = await map(env); found.hits = found.hits.filter((h) => { const i = h.u && M.url.get(plainPath(h.u.split('#')[0])); return !i || allowed(acc, seen, i); }); } // passages from closed pages stay closed
   const sources = found.hits.map((h, i) => ({ n: i + 1, ...h }));
   const quiet = (why) => say(sources.length ? `${why} These are the passages in the library that fit your question best. Open them below.` : `${why} I found no passage that fits. Try other words, or a verse number such as “Gita 2.47”.`, { sources, plain: true });
   if (ok.no === 'site' || !env.AI) return quiet('Yogi has reached today’s free limit and cannot write an answer now.');
