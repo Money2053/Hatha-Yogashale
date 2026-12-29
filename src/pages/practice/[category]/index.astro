@@ -1,10 +1,11 @@
 ---
-import Base from '../../../layouts/Base.astro'; import Head from '../../../components/Head.astro'; import Card from '../../../components/Card.astro'; import NidraAbout from '../../../components/NidraAbout.astro'; import Thread from '../../../components/Thread.astro'; import { catalogue, CATS, t, pathways } from '../../../lib/site';
+import Base from '../../../layouts/Base.astro'; import Head from '../../../components/Head.astro'; import Card from '../../../components/Card.astro'; import AshtangaList from '../../../components/AshtangaList.astro'; import NidraAbout from '../../../components/NidraAbout.astro'; import Thread from '../../../components/Thread.astro'; import { catalogue, CATS, t, pathways } from '../../../lib/site';
 export const getStaticPaths = () => [...CATS, 'sequences'].map((category) => ({ params: { category } }));
 const { category: c } = Astro.params as any; const { all } = await catalogue();
 const items = all.filter((i) => (c === 'sequences' ? i.kind === 'sequence' : i.kind === 'practice' && i.entry.data.category === c));
 const intro: any = {
 asana: 'Āsana means seat, and later any posture. Patañjali asks for two qualities: steadiness and ease. Work with those before you work on the shape.',
+ashtanga: 'Aṣṭāṅga Vinyāsa Yoga joins posture, breath and gaze in a fixed order. This is the first series, also called Yoga Cikitsā, yoga therapy, as K. Pattabhi Jois taught it in Mysore. Learn it from the beginning, a few postures at a time.',
 pranayama: 'Prāṇāyāma regulates the breath. Classical texts centre on retention. Everything here is taught without it, so that the breath becomes smooth first. Stop if you feel dizzy or short of breath.',
 meditation: 'You practise placing attention and returning it. Meditation, in Patañjali’s sense, is what may follow when attention stays by itself.',
 'yoga-nidra': 'Yoga nidrā is guided, conscious rest. You lie down, stay still and follow a calm voice, while attention moves from the body to the breath and to inner images. Choose the length that fits your day.',
@@ -14,6 +15,7 @@ sequences: 'Each session runs with a timer, a bell and a short cue for every ste
 const p = pathways.find((x) => x.id === (c === 'mudra' || c === 'bandha' ? 'mudra-bandha' : c));
 ---
 <Base title={t(c)} description={t(c + '.about')}><Head title={t(c)} lead={intro[c]} crumbs={[['Yoga Practice', '/practice/']]} />
-<div class="wrap" style="padding-bottom:72px"><h2 class="vh">{c === "sequences" ? "All sessions" : "All practices"}</h2><ul class:list={["grid", { two: c === "yoga-nidra" }]}>{items.map((i) => <li><Card item={i} /></li>)}</ul></div>
+<div class="wrap" style="padding-bottom:72px"><h2 class="vh">{c === "sequences" ? "All sessions" : "All practices"}</h2>{c === 'ashtanga' ? <AshtangaList items={items} sessions={all.filter((i) => i.slug.startsWith('ashtanga-'))} /> : <ul class:list={["grid", { two: c === "yoga-nidra" }]}>{items.map((i) => <li><Card item={i} /></li>)}</ul>}{c === 'asana' && <a class="serie" href="/practice/ashtanga/"><b>Aṣṭāṅga Primary Series</b><span>The complete first series of Aṣṭāṅga Vinyāsa Yoga: 44 pages with pictures, instructions and voice guidance.</span></a>}</div>
 {c === 'yoga-nidra' && <NidraAbout />}
+<style>.serie{display:block;margin-top:40px;padding:28px 32px;border-radius:var(--r);background:var(--olive);color:var(--ivory);text-decoration:none}.serie b{display:block;font:600 1.7rem/1.2 var(--head);margin-bottom:6px}.serie:hover b{text-decoration:underline;text-underline-offset:5px}</style>
 {p && <section class="band sand"><div class="wrap"><div class="shead"><h2>{p.title}</h2><p class="soft">{p.summary}</p></div><Thread path={p} /></div></section>}</Base>

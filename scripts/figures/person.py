@@ -26,6 +26,18 @@ cube={k:P[sorted({i for f in v for i in f})].mean(0) for k,v in groups.items() i
 bodyv=sorted({i for f in groups['body'] for i in f});FLOOR=P[bodyv][:,2].min();P[:,2]-=FLOOR
 for k in cube: cube[k]=cube[k]-np.array([0,0,FLOOR])
 HEIGHT=P[bodyv][:,2].max()
+# the upper arm is made as long as in an average adult (about 18 % of the height)
+ADD=.060
+def arm_shift(X):
+  X=np.atleast_2d(X);out=np.zeros_like(X)
+  for sd,k in(('l',1),('r',-1)):
+    a,b,c=(np.array(cube[f'joint-{sd}-{j}']) for j in('shoulder','elbow','hand'));u=(b-a)/np.linalg.norm(b-a);f=c+(c-b)/np.linalg.norm(c-b)*.2;d=np.full(len(X),9.)
+    for p,q in((a,b),(b,c),(c,f)):
+      w=q-p;t=np.clip(((X-p)@w)/(w@w),0,1);d=np.minimum(d,np.linalg.norm(X-p-t[:,None]*w,axis=1))
+    t=np.clip(((X-a)@u)/np.linalg.norm(b-a),0,1);on=(d<.13)&(X[:,0]*k>.12);out[on]=(u*ADD)[None]*t[on][:,None]
+  return out
+_c={k:arm_shift(v)[0] for k,v in cube.items()};P+=arm_shift(P)
+for k in cube: cube[k]=cube[k]+_c[k]
 rig=json.load(open(D+'rigs/standard/rig.game_engine.json'));rig=rig.get('bones',rig);W=json.load(open(D+'rigs/standard/weights.game_engine.json'))['weights']
 def pt(e):
   if e['strategy']=='CUBE': return V(cube[e['cube_name']])
@@ -43,6 +55,11 @@ bpy.ops.object.mode_set(mode='OBJECT')
 wv={}
 for b,l in W.items():
   for i,w in l: wv.setdefault(i,[]).append((b,w))
+# fuller fingers, so that they touch along their whole length when the hand is closed
+for i_,l_ in wv.items():
+  for b_,w_ in l_:
+    if b_[:-5] in('index','middle','ring','pinky') and w_>.3:
+      h_,t_=np.array(ad.bones[b_].head_local),np.array(ad.bones[b_].tail_local);u_=(t_-h_)/np.linalg.norm(t_-h_);r_=P[i_]-h_;P[i_]+=.17*w_*(r_-u_*r_.dot(u_))
 def material(name,color,rough=.6,sss=0,sheen=0,vcol=None,noise=None):
   m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree;p=n.nodes['Principled BSDF'];p.inputs['Base Color'].default_value=rgb(color);p.inputs['Roughness'].default_value=rough;p.inputs['Specular IOR Level'].default_value=.3
   if sss: p.inputs['Subsurface Weight'].default_value=sss;p.inputs['Subsurface Radius'].default_value=(.012,.005,.003);p.inputs['Subsurface Scale'].default_value=1
@@ -105,7 +122,7 @@ def interp(y,pts):
   for (a,b),(c,d) in zip(pts,pts[1:]):
     if y<=c:return b+(d-b)*(y-a)/(c-a)
   return pts[-1][1]
-SHO=V(cube['joint-l-shoulder']);ELB=V(cube['joint-l-elbow']);ARM=(ELB-SHO).normalized();CUT=SHO+ARM*.125
+SHO=V(cube['joint-l-shoulder']);ELB=V(cube['joint-l-elbow']);ARM=(ELB-SHO).normalized();CUT=SHO+ARM*.150
 mir=lambda v:V((-v.x,v.y,v.z))
 top=shell('top',TOPM,[(V((0,0,.922)),V((0,0,-1))),(CUT,ARM,1),(mir(CUT),mir(ARM),-1)],.0046,lambda c:c[2]>.80 and c[2]<1.375,neck=lambda p:-.6 if p.z>1.337 and math.hypot(p.x,p.y+.012)<.098 else math.sqrt((p.x/.088)**2+((p.y+.012)/.088)**2+((p.z-1.335)/(.062 if p.y<-.012 else .034))**2)-1)
 legs=shell('legs',LEG,[(V((0,0,.948)),V((0,0,1))),(V((0,0,.125)),V((0,0,-1)))],.0028,lambda c:c[2]<1.10 and abs(c[0])<(.30 if c[2]<.80 else .20))
@@ -116,7 +133,7 @@ bm=bmesh.new();bm.from_mesh(body.data);bm.verts.index_update();kill=[]
 for f in bm.faces:
   c=f.calc_center_median();a=V((abs(c.x),c.y,c.z));along=(a-SHO).dot(ARM);arm=a.x>.17 and along>0
   bare=sum(w for v in f.verts for b,w in wv.get(body['ids'][v.index],[]) if b[:-2] in('upperarm','lowerarm','hand') or b[-4:-2] in('01','02','03') and not b.startswith('spine'))/len(f.verts)
-  if .150<c.z<1.235 and not(bare>.5 and along>.10): kill.append(f)
+  if (.150<c.z<1.235 and not(bare>.5 and along>.143)) or (1.235<=c.z<1.30 and abs(c.x)>.105 and along<.143): kill.append(f)
 bmesh.ops.delete(bm,geom=kill,context='FACES');bm.to_mesh(body.data);bm.free();mods(body,0,1,6)
 # ---------- head: hair, brows, lashes, lips ----------
 hv=[i for i in bodyv if P[i][2]>1.36];full=[f for f in groups['body'] if P[f].mean(0)[2]>1.35]
@@ -223,19 +240,27 @@ def hand(s,fingers,palm,curl=0.12,spread=0):
   d=R@cur.inverted();proj=V((d.x,d.y,d.z)).dot(ax);a=2*math.atan2(proj,d.w);a=(a+math.pi)%(2*math.pi)-math.pi
   twist('upperarm_'+s,(headpos('lowerarm_'+s)-headpos('upperarm_'+s)),0);twist('lowerarm_'+s,ax,a*.55);setrot(n,R);curl_all(s,curl,spread)
 CURL=1
+GAP=dict(index=.0136,ring=.0133,pinky=.0262);PINKY_GAP=.0155
+def hand_axes(s):
+  mid=(rj('middle_01_'+s)-rj('hand_'+s)).normalized();acr=(rj('index_01_'+s)-rj('pinky_01_'+s));acr=(acr-mid*acr.dot(mid)).normalized();pr=(mid.cross(acr)*(-1 if s=='r' else 1)).normalized();return mid,acr,pr
+def closed_dir(f,s):
+  """The standard of the school: the fingers are long and closed, side by side. Direction of a finger so that it touches its neighbour."""
+  mid,acr,pr=hand_axes(s)
+  if f=='middle': return mid
+  L=sum((rj(f'{f}_0{k+1}_{s}')-rj(f'{f}_0{k}_{s}')).length for k in(1,2))+.012;at=(rj(f'{f}_01_{s}')-rj('middle_01_'+s)).dot(acr);to=GAP[f]*(1 if f=='index' else -1);x=max(-.5,min(.5,(to-at)/L));return (mid*math.sqrt(1-x*x)+acr*x).normalized()
+def bend_finger(f,s,b1,b2,b3):
+  mid,acr,pr=hand_axes(s);ax=acr*(1 if s=='r' else -1)*CURL;H=carried('hand_'+s);d=closed_dir(f,s);rd=lambda k:(rest[f'{f}_0{k}_{s}'].to_3x3()@V((0,1,0))).normalized();t=0
+  for k,b in((1,b1),(2,b2),(3,b3)): t+=b;setrot(f'{f}_0{k}_{s}',H@Q(ax,t)@rd(k).rotation_difference(d))
+def close_thumb(s,c=0,open_=0):
+  """The thumb lies beside the hand."""
+  mid,acr,pr=hand_axes(s);H=carried('hand_'+s)
+  d1=(mid*.86+acr*(.50+open_)+pr*.10).normalized();d2=(mid*.99+acr*(.06+open_)+pr*.07).normalized();d3=(mid*.97+acr*(-.22+open_)+pr*.07).normalized()
+  for k,d in((1,d1),(2,d2),(3,d3)): setrot(f'thumb_0{k}_{s}',H@(rest[f'thumb_0{k}_{s}'].to_3x3()@V((0,1,0))).normalized().rotation_difference(d))
 def curl_all(s,c,flat=0,only=None):
-  for f in('index','middle','ring','pinky','thumb'):
+  for f in('index','middle','ring','pinky'):
     if only and f not in only: continue
-    for k in(1,2,3):
-      n=f'{f}_0{k}_{s}';ax=(rj('index_01_'+s)-rj('pinky_01_'+s)).normalized();par=PB[n].parent;Rp=carried(par.name)
-      if f=='thumb':
-        if flat and k==1: mid=(rj('middle_01_'+s)-rj('hand_'+s)).normalized();rd=(rest[n].to_3x3()@V((0,1,0))).normalized();setrot(n,Rp@rd.rotation_difference(rd.lerp(mid,flat*.55).normalized()))
-        else: setrot(n,Rp)
-        continue
-      if flat:
-        rd=(rest[n].to_3x3()@V((0,1,0))).normalized();mid=(rj('middle_01_'+s)-rj('hand_'+s)).normalized();setrot(n,carried('hand_'+s)@rd.rotation_difference(rd.lerp(mid,flat).normalized()));continue
-      v=c if not isinstance(c,dict) else c.get(f,.12)
-      setrot(n,Rp@Q(ax*(CURL if s=='r' else -CURL),v*(1 if k<3 else .7)))
+    v=c if not isinstance(c,dict) else c.get(f,.12);v=max(v,.05);bend_finger(f,s,v*.9+.03,v*.8,v*.5)
+  if not only or 'thumb' in only: close_thumb(s)
 def reset():
   for b in PB: b.matrix_basis.identity()
   bpy.context.view_layer.update()

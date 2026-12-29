@@ -41,6 +41,7 @@ export function settings(root, busy = () => false) {
   const sel = root.querySelector('[data-voice]'), rate = root.querySelector('[data-rate]'), hear = root.querySelector('[data-hear]'), vol = root.querySelector('[data-vol]');
   // iPhones only allow volume to be set with the buttons on the phone
   audio.volume = 0.5; if (audio.volume !== 0.5) root.querySelector('[data-voll]').hidden = true; audio.volume = pref.vol; vol.value = pref.vol;
+  if (![...sel.options].some((o) => o.value === pref.voice)) pref.voice = sel.options[0].value; // this page has fewer voices
   sel.value = pref.voice; rate.value = String(pref.rate); if (!rate.value) rate.value = '0.9';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch {} }, sample = () => { unlock(); if (!busy()) say(SAMPLE); };
   sel.addEventListener('change', () => { pref.voice = sel.value; save(); sample(); }); rate.addEventListener('change', () => { pref.rate = +rate.value; save(); sample(); }); hear.addEventListener('click', sample); vol.addEventListener('input', () => { pref.vol = +vol.value; audio.volume = pref.vol; save(); });

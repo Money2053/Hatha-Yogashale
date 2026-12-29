@@ -26,9 +26,9 @@ function muscle(name, J, cls) {
   return `<g class="${cls}">` + lines.map(([a, b]) => { const flip = seg === 'spine' || seg === 'chest' ? -1 : 1, d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / d * side * flip, (b[0] - a[0]) / d * side * flip], o = side ? (seg === 'shin' ? 3.5 : seg === 'hip' ? 9 : 5.5) : 0, w = seg === 'shin' ? 4.4 : seg === 'hip' ? 8 : side ? 6 : 7; const m = (t) => [a[0] + (b[0] - a[0]) * t + n[0] * o, a[1] + (b[1] - a[1]) * t + n[1] * o]; return capsule(m(0.12), w, m(0.88), w * 0.78); }).join('') + '</g>';
 }
 export function figure(id, { label = '', ground = true, works = [], stretches = [], align = false, wide = false } = {}) {
-  const P = data[id]; if (!P) return '';
+  const P = data[id]; if (!P) return ''; if (P.above) ground = false; // seen from above: no mat
   // poses near the floor are shown closer, unless a picture places several people on one scale
-  const low = !wide && P.box[1] > 95 && P.box[0] > 48 && P.box[0] + P.box[2] < 352 && P.view.endsWith('400 250'), view = low ? '40 65 320 200' : P.view, [vx, , vw] = view.split(' ').map(Number), mx = Math.max(30, vx + 8), mw = Math.min(370, vx + vw - 8) - mx;
+  const low = !wide && !P.ast && P.box[1] > 95 && P.box[0] > 48 && P.box[0] + P.box[2] < 352 && P.view.endsWith('400 250'), view = low ? '40 65 320 200' : P.view, [vx, , vw] = view.split(' ').map(Number), mx = Math.max(30, vx + 8), mw = Math.min(370, vx + vw - 8) - mx;
   return `<svg class="fig" viewBox="${view}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>` +
     (ground ? `<rect class="mat" x="${mx}" y="${Y - 8}" width="${mw}" height="17" rx="6"/><path class="edge" d="M${mx + 5} ${Y + 8}h${mw - 10}"/>` : '') +
     picture(id, P.box) + stretches.map((m) => muscle(m, P, 'mst')).join('') + works.map((m) => muscle(m, P, 'mwk')).join('') + (align ? plumb(P) : '') + '</svg>';

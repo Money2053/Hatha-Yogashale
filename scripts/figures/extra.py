@@ -1,6 +1,6 @@
 # Close-ups: face, hands, feet, plain body for the anatomy pictures, side view of the seat.
 import sys;sys.path.insert(0,'/home/claude/h3')
-from poses import *
+from ashtanga import *
 from PIL import Image
 OUT='/home/claude/h3/out/';info={}
 def crop(n,q=84):

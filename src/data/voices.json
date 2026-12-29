@@ -1,6 +1,6 @@
 [
-  { "id": "calm-female", "label": "Calm and soothing, female" },
-  { "id": "calm-male", "label": "Calm and soothing, male" },
+  { "id": "calm-female", "label": "Calm and soothing, female", "series": true },
+  { "id": "calm-male", "label": "Calm and soothing, male", "series": true },
   { "id": "emma", "label": "Emma, female, British" },
   { "id": "heart", "label": "Heart, female, American" },
   { "id": "george", "label": "George, male, British" },

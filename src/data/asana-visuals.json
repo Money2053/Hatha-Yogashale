@@ -290,5 +290,661 @@
   "works": [],
   "stretches": [],
   "anatomy": "The floor carries the whole body, so the postural muscles can release. Raising the knees reduces the pull of the hip flexors on the lower back."
+ },
+ "ast-surya-namaskara-a": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Stand in Samasthiti, equal standing"
+   },
+   {
+    "figure": "urdhva-hastasana",
+    "text": "Inhale, raise the arms, palms together"
+   },
+   {
+    "figure": "uttanasana",
+    "text": "Exhale, fold, hands beside the feet"
+   },
+   {
+    "figure": "ardha-uttanasana",
+    "text": "Inhale, lengthen the back and look up"
+   },
+   {
+    "figure": "chaturanga",
+    "text": "Exhale, step or jump back, and lower"
+   },
+   {
+    "figure": "urdhva-mukha-svanasana",
+    "text": "Inhale, Upward-Facing Dog"
+   },
+   {
+    "figure": "adho-mukha-svanasana",
+    "text": "Exhale, Downward-Facing Dog, five breaths"
+   },
+   {
+    "figure": "ardha-uttanasana",
+    "text": "Inhale, jump or step forward, look up"
+   },
+   {
+    "figure": "uttanasana",
+    "text": "Exhale, fold"
+   },
+   {
+    "figure": "urdhva-hastasana",
+    "text": "Inhale, come up, palms together"
+   },
+   {
+    "figure": "tadasana",
+    "text": "Exhale, stand"
+   }
+  ]
+ },
+ "ast-surya-namaskara-b": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Stand in Samasthiti"
+   },
+   {
+    "figure": "utkatasana",
+    "text": "Inhale, bend the knees, palms together above"
+   },
+   {
+    "figure": "uttanasana",
+    "text": "Exhale, fold"
+   },
+   {
+    "figure": "ardha-uttanasana",
+    "text": "Inhale, look up"
+   },
+   {
+    "figure": "chaturanga",
+    "text": "Exhale, back and lower"
+   },
+   {
+    "figure": "urdhva-mukha-svanasana",
+    "text": "Inhale, Upward-Facing Dog"
+   },
+   {
+    "figure": "adho-mukha-svanasana",
+    "text": "Exhale, Downward-Facing Dog"
+   },
+   {
+    "figure": "virabhadrasana-1",
+    "text": "Inhale, right foot forward, Warrior I"
+   },
+   {
+    "figure": "chaturanga",
+    "text": "Exhale, back and lower. Then the two dogs, and Warrior I on the left"
+   },
+   {
+    "figure": "adho-mukha-svanasana",
+    "text": "After the second side, five breaths here"
+   },
+   {
+    "figure": "utkatasana",
+    "text": "Inhale, jump forward, fold, and rise through Utkaṭāsana"
+   },
+   {
+    "figure": "tadasana",
+    "text": "Exhale, stand"
+   }
+  ]
+ },
+ "ast-padangusthasana": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Stand with the feet hip-width apart"
+   },
+   {
+    "figure": "ardha-uttanasana",
+    "text": "Fold, hold the big toes, inhale and look up"
+   },
+   {
+    "figure": "padangusthasana",
+    "text": "Exhale and fold"
+   }
+  ]
+ },
+ "ast-padahastasana": {
+  "frames": [
+   {
+    "figure": "padangusthasana",
+    "text": "Begin from Big Toe Pose"
+   },
+   {
+    "figure": "padahastasana",
+    "text": "Slide the hands under the feet, palms up"
+   }
+  ]
+ },
+ "ast-utthita-trikonasana": {
+  "frames": [
+   {
+    "figure": "wide-arms",
+    "text": "Feet apart, arms at shoulder height"
+   },
+   {
+    "figure": "utthita-trikonasana",
+    "text": "Exhale, hold the big toe and look up"
+   }
+  ]
+ },
+ "ast-parivrtta-trikonasana": {
+  "frames": [
+   {
+    "figure": "wide-stand",
+    "text": "Feet about one leg-length apart"
+   },
+   {
+    "figure": "parivrtta-trikonasana",
+    "text": "Turn, left hand outside the right foot"
+   }
+  ]
+ },
+ "ast-utthita-parsvakonasana": {
+  "frames": [
+   {
+    "figure": "wide-arms",
+    "text": "Feet wide apart"
+   },
+   {
+    "figure": "utthita-parsvakonasana",
+    "text": "Bend the knee, one line from heel to fingers"
+   }
+  ]
+ },
+ "ast-parivrtta-parsvakonasana": {
+  "frames": [
+   {
+    "figure": "virabhadrasana-1",
+    "text": "From a deep step"
+   },
+   {
+    "figure": "parivrtta-parsvakonasana",
+    "text": "Arm outside the knee, the other over the ear"
+   }
+  ]
+ },
+ "ast-prasarita-padottanasana": {
+  "frames": [
+   {
+    "figure": "prasarita-a",
+    "text": "A: palms on the floor between the feet"
+   },
+   {
+    "figure": "prasarita-b",
+    "text": "B: hands on the waist"
+   },
+   {
+    "figure": "prasarita-c",
+    "text": "C: fingers interlaced, arms over the head"
+   },
+   {
+    "figure": "prasarita-d",
+    "text": "D: hold the big toes"
+   }
+  ]
+ },
+ "ast-parsvottanasana": {
+  "frames": [
+   {
+    "figure": "wide-stand",
+    "text": "Feet about one leg-length apart"
+   },
+   {
+    "figure": "parsvottanasana",
+    "text": "Palms together behind the back, fold"
+   }
+  ]
+ },
+ "ast-utthita-hasta-padangusthasana": {
+  "frames": [
+   {
+    "figure": "utthita-hasta-padangusthasana-a",
+    "text": "Hold the big toe, leg forward"
+   },
+   {
+    "figure": "utthita-hasta-padangusthasana-b",
+    "text": "Open the leg to the side, look the other way"
+   },
+   {
+    "figure": "utthita-hasta-padangusthasana-c",
+    "text": "Leg forward again, hands on the waist"
+   }
+  ]
+ },
+ "ast-ardha-baddha-padmottanasana": {
+  "frames": [
+   {
+    "figure": "tree-low",
+    "text": "Stand on one leg"
+   },
+   {
+    "figure": "ardha-baddha-padmottanasana",
+    "text": "Foot in half lotus, fold, palm on the floor"
+   }
+  ]
+ },
+ "ast-utkatasana": {
+  "frames": [
+   {
+    "figure": "tadasana",
+    "text": "Stand with the feet together"
+   },
+   {
+    "figure": "utkatasana",
+    "text": "Bend the knees, palms together above"
+   }
+  ]
+ },
+ "ast-virabhadrasana": {
+  "frames": [
+   {
+    "figure": "virabhadrasana-1",
+    "text": "I: hips forward, palms together above"
+   },
+   {
+    "figure": "virabhadrasana-2",
+    "text": "II: open the hips and the arms"
+   }
+  ]
+ },
+ "ast-dandasana": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Back upright, palms beside the hips"
+   }
+  ]
+ },
+ "ast-paschimottanasana-series": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Begin in Daṇḍāsana"
+   },
+   {
+    "figure": "paschimottanasana-a",
+    "text": "A: hold the big toes"
+   },
+   {
+    "figure": "paschimottanasana-d",
+    "text": "D: hold the wrist beyond the feet"
+   }
+  ]
+ },
+ "ast-purvottanasana": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Hands behind the hips"
+   },
+   {
+    "figure": "purvottanasana",
+    "text": "Inhale and lift the hips"
+   }
+  ]
+ },
+ "ast-ardha-baddha-padma-paschimottanasana": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Begin in Daṇḍāsana"
+   },
+   {
+    "figure": "ardha-baddha-padma-paschimottanasana",
+    "text": "Foot in half lotus, hand behind, fold"
+   }
+  ]
+ },
+ "ast-triang-mukha-eka-pada-paschimottanasana": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Begin in Daṇḍāsana"
+   },
+   {
+    "figure": "triang-mukha-eka-pada-paschimottanasana",
+    "text": "One leg folded back, fold over the other"
+   }
+  ]
+ },
+ "ast-janu-sirsasana": {
+  "frames": [
+   {
+    "figure": "janu-sirsasana-a",
+    "text": "A: sole against the inner thigh"
+   },
+   {
+    "figure": "janu-sirsasana-b",
+    "text": "B: sit on the heel"
+   },
+   {
+    "figure": "janu-sirsasana-c",
+    "text": "C: toes on the floor, heel up"
+   }
+  ]
+ },
+ "ast-marichyasana": {
+  "frames": [
+   {
+    "figure": "marichyasana-a",
+    "text": "A: knee up, arm round the leg, fold"
+   },
+   {
+    "figure": "marichyasana-b",
+    "text": "B: the other foot in half lotus, fold"
+   },
+   {
+    "figure": "marichyasana-c",
+    "text": "C: turn, arm round the knee"
+   },
+   {
+    "figure": "marichyasana-d",
+    "text": "D: half lotus and turn"
+   }
+  ]
+ },
+ "ast-navasana": {
+  "frames": [
+   {
+    "figure": "dandasana",
+    "text": "Begin seated"
+   },
+   {
+    "figure": "navasana",
+    "text": "Lift the legs, arms forward"
+   }
+  ]
+ },
+ "ast-bhujapidasana": {
+  "frames": [
+   {
+    "figure": "uttanasana",
+    "text": "Hands between and behind the feet"
+   },
+   {
+    "figure": "bhujapidasana",
+    "text": "Legs round the arms, feet crossed"
+   }
+  ]
+ },
+ "ast-kurmasana": {
+  "frames": [
+   {
+    "figure": "upavistha-konasana-a",
+    "text": "Legs apart, fold"
+   },
+   {
+    "figure": "kurmasana",
+    "text": "Arms under the legs, palms down"
+   },
+   {
+    "figure": "supta-kurmasana",
+    "text": "Feet crossed, hands clasped behind the back"
+   }
+  ]
+ },
+ "ast-garbha-pindasana": {
+  "frames": [
+   {
+    "figure": "padmasana",
+    "text": "Sit in lotus"
+   },
+   {
+    "figure": "garbha-pindasana",
+    "text": "Arms through the legs, hands at the ears"
+   },
+   {
+    "figure": "kukkutasana",
+    "text": "Stand on the hands"
+   }
+  ]
+ },
+ "ast-baddha-konasana-series": {
+  "frames": [
+   {
+    "figure": "baddha-konasana",
+    "text": "Soles together, back upright"
+   },
+   {
+    "figure": "baddha-konasana-fold",
+    "text": "Fold forward"
+   }
+  ]
+ },
+ "ast-upavistha-konasana": {
+  "frames": [
+   {
+    "figure": "upavistha-konasana-a",
+    "text": "A: legs wide, fold"
+   },
+   {
+    "figure": "upavistha-konasana-b",
+    "text": "B: balance, legs lifted"
+   }
+  ]
+ },
+ "ast-supta-konasana": {
+  "frames": [
+   {
+    "figure": "halasana",
+    "text": "Legs over the head"
+   },
+   {
+    "figure": "supta-konasana",
+    "text": "Legs wide, hold the big toes"
+   }
+  ]
+ },
+ "ast-supta-padangusthasana": {
+  "frames": [
+   {
+    "figure": "supta-padangusthasana-a",
+    "text": "Leg up, forehead towards the knee"
+   },
+   {
+    "figure": "supta-padangusthasana-b",
+    "text": "Leg to the side, look the other way"
+   }
+  ]
+ },
+ "ast-ubhaya-padangusthasana": {
+  "frames": [
+   {
+    "figure": "halasana",
+    "text": "Legs over the head, hold the toes"
+   },
+   {
+    "figure": "ubhaya-padangusthasana",
+    "text": "Roll up and balance"
+   }
+  ]
+ },
+ "ast-urdhva-mukha-paschimottanasana": {
+  "frames": [
+   {
+    "figure": "ubhaya-padangusthasana",
+    "text": "From the balance"
+   },
+   {
+    "figure": "urdhva-mukha-paschimottanasana",
+    "text": "Bring the legs and trunk together"
+   }
+  ]
+ },
+ "ast-setu-bandhasana": {
+  "frames": [
+   {
+    "figure": "supine-bent",
+    "text": "Lie down, knees bent, heels together"
+   },
+   {
+    "figure": "setu-bandha",
+    "text": "A safer choice: Bridge Pose on the shoulders"
+   },
+   {
+    "figure": "setu-bandhasana",
+    "text": "The full form: feet and crown of the head"
+   }
+  ]
+ },
+ "ast-urdhva-dhanurasana": {
+  "frames": [
+   {
+    "figure": "supine-bent",
+    "text": "Lie down, knees bent"
+   },
+   {
+    "figure": "setu-bandha",
+    "text": "Lift the hips first"
+   },
+   {
+    "figure": "urdhva-dhanurasana",
+    "text": "Press up"
+   }
+  ]
+ },
+ "ast-salamba-sarvangasana": {
+  "frames": [
+   {
+    "figure": "halasana",
+    "text": "Bring the legs over the head"
+   },
+   {
+    "figure": "salamba-sarvangasana",
+    "text": "Hands on the back, legs up"
+   }
+  ]
+ },
+ "ast-halasana": {
+  "frames": [
+   {
+    "figure": "salamba-sarvangasana",
+    "text": "From the shoulder stand"
+   },
+   {
+    "figure": "halasana",
+    "text": "Toes to the floor, hands clasped"
+   }
+  ]
+ },
+ "ast-karnapidasana": {
+  "frames": [
+   {
+    "figure": "halasana",
+    "text": "From the plough"
+   },
+   {
+    "figure": "karnapidasana",
+    "text": "Knees beside the ears"
+   }
+  ]
+ },
+ "ast-urdhva-padmasana": {
+  "frames": [
+   {
+    "figure": "salamba-sarvangasana",
+    "text": "From the shoulder stand"
+   },
+   {
+    "figure": "urdhva-padmasana",
+    "text": "Lotus, knees on the palms"
+   }
+  ]
+ },
+ "ast-pindasana": {
+  "frames": [
+   {
+    "figure": "urdhva-padmasana",
+    "text": "From the upward lotus"
+   },
+   {
+    "figure": "pindasana",
+    "text": "Legs to the chest, arms round them"
+   }
+  ]
+ },
+ "ast-matsyasana": {
+  "frames": [
+   {
+    "figure": "padmasana",
+    "text": "Legs in lotus, or simply crossed"
+   },
+   {
+    "figure": "matsyasana",
+    "text": "Arch the chest, hold the feet"
+   }
+  ]
+ },
+ "ast-uttana-padasana": {
+  "frames": [
+   {
+    "figure": "matsyasana",
+    "text": "From Fish Pose"
+   },
+   {
+    "figure": "uttana-padasana",
+    "text": "Lift the legs and arms, palms together"
+   }
+  ]
+ },
+ "ast-sirsasana": {
+  "frames": [
+   {
+    "figure": "kneel",
+    "text": "Kneel, forearms on the floor"
+   },
+   {
+    "figure": "adho-mukha-svanasana",
+    "text": "Lift the hips and walk in"
+   },
+   {
+    "figure": "sirsasana",
+    "text": "Legs up, weight on the forearms"
+   }
+  ]
+ },
+ "ast-baddha-padmasana": {
+  "frames": [
+   {
+    "figure": "padmasana",
+    "text": "Sit in lotus"
+   },
+   {
+    "figure": "baddha-padmasana",
+    "text": "Arms crossed behind, hold the toes"
+   },
+   {
+    "figure": "yoga-mudra",
+    "text": "Fold forward"
+   }
+  ]
+ },
+ "ast-padmasana": {
+  "frames": [
+   {
+    "figure": "sukhasana",
+    "text": "An easy cross-legged seat is just as good"
+   },
+   {
+    "figure": "padmasana",
+    "text": "Lotus, hands in Jñāna Mudrā"
+   }
+  ]
+ },
+ "ast-utplutih": {
+  "frames": [
+   {
+    "figure": "padmasana",
+    "text": "Sit in lotus, or with crossed legs"
+   },
+   {
+    "figure": "utpluti",
+    "text": "Press down and lift"
+   }
+  ]
  }
 }

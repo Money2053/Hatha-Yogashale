@@ -1,7 +1,7 @@
 ---
 import { figure, hasFigure } from '../lib/figure.js'; import { tile, hasTile } from '../lib/art.js'; import { t } from '../lib/site'; import { photo } from '../lib/photos'; import Photo from './Photo.astro';
 const { item } = Astro.props; const d = item.entry.data; const seq = item.kind === 'sequence', course = item.kind === 'course';
-const fig = seq ? ({ 10: 'vrksasana', 20: 'virabhadrasana-2', 30: 'trikonasana', 45: 'bhujangasana', 60: 'dhyana' } as any)[d.minutes] ?? 'tadasana' : item.figure;
+const fig = seq ? d.figure ?? ({ 10: 'vrksasana', 20: 'virabhadrasana-2', 30: 'trikonasana', 45: 'bhujangasana', 60: 'dhyana' } as any)[d.minutes] ?? 'tadasana' : item.figure;
 const ph = item.kind === 'practice' ? photo(item.key) : undefined;
 const flat = course ? d.modules.flatMap((m: any) => m.items) : [];
 ---

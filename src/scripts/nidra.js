@@ -10,7 +10,7 @@ async function play() { if (!a.src) load(); if (done) { a.currentTime = 0; done 
 $('ng').onclick = () => (a.paused ? play() : a.pause()); $('nk').onclick = () => go(now() - 15); bs.forEach((b, i) => (b.onclick = () => { go(at()[i]); play(); }));
 $('np').oninput = () => { drag = true; paint(); }; $('np').onchange = () => { drag = false; go(+$('np').value); };
 const label = () => { bs.forEach((b, i) => (b.lastElementChild.textContent = f(at()[i]))); $('nd').href = url(); };
-$('nv').value = pref.voice; $('nb').value = pref.back; label();
+if (!AT[pref.voice]) pref.voice = 'female'; $('nv').value = pref.voice; $('nb').value = pref.back; label();
 $('nv').onchange = () => { const i = at().findLastIndex((x) => now() >= x), r = now() - at()[Math.max(0, i)], run = !a.paused; pref.voice = $('nv').value; keep(); label(); want = i > 0 || r > 0 ? at()[Math.max(0, i)] : 0; if (a.src) { const t = want; a.src = url(); a.addEventListener('loadedmetadata', () => (a.currentTime = t), { once: true }); if (run) play(); } paint(); };
 $('nb').onchange = () => { pref.back = $('nb').value; keep(); back(); };
 for (const e of ['timeupdate', 'pause', 'play', 'seeked']) a.addEventListener(e, paint); a.addEventListener('play', back); a.addEventListener('pause', back); a.addEventListener('error', () => { if (a.src) err('The recording could not be loaded. Please check your connection and try again.'); });

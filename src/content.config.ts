@@ -8,7 +8,7 @@ const level = z.enum(['beginner', 'intermediate', 'advanced']);
 const base = { title: z.string(), summary: z.string(), draft: z.boolean().default(true) };
 export const collections = {
   practices: defineCollection({ loader: load('practices'), schema: z.object({ ...base,
-    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha']), nidra: z.number().optional(),
+    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha']), nidra: z.number().optional(), group: z.string().optional(),
     level, order: z.number().default(999), minutes: z.number(), figure: z.string().optional(), figure2: z.string().optional(), image: z.string().optional(), video: z.string().optional(),
     position: z.string().optional(), steps: list, breathing: z.string().optional(), anatomy: z.string().optional(), duration: z.string().optional(),
     pattern: z.array(z.object({ label: z.string(), seconds: z.number() })).default([]), rounds: z.number().optional(), objectives: list, pronunciation: z.string().optional(), phases: z.array(z.number()).optional(), diagram: z.string().optional(),
@@ -20,7 +20,7 @@ export const collections = {
     chapter: z.number().optional(), diagram: z.string().optional(), image: z.string().optional(), video: z.string().optional(), audio: z.string().optional(), pdf: z.string().optional(),
     verse: z.object({ ref: z.string(), devanagari: z.string(), iast: z.string(), pronunciation: z.string().optional(), commentary: z.object({ author: z.string(), work: z.string(), iast: z.string(), devanagari: z.string().optional(), summary: z.string() }).optional(), words: z.array(z.object({ s: z.string(), m: z.string() })), translation: z.string(), note: z.string().optional() }).optional(),
     objectives: list, practical: z.string().optional(), example: z.string().optional(), practices: list, lessons: list, references: refs, quiz: z.string().optional() }) }),
-  sequences: defineCollection({ loader: load('sequences'), schema: z.object({ ...base, minutes: z.number(), level, focus: z.string(),
+  sequences: defineCollection({ loader: load('sequences'), schema: z.object({ ...base, minutes: z.number(), level, focus: z.string(), figure: z.string().optional(),
     steps: z.array(z.object({ practice: z.string().optional(), label: z.string(), seconds: z.number(), cue: z.string(), figure: z.string().optional() })) }) }),
   courses: defineCollection({ loader: load('courses'), schema: z.object({ ...base, category: z.enum(['beginner', 'intermediate', 'advanced', 'specialised']),
     duration: z.string(), format: z.string(), price: z.number().default(0), final: z.string().optional(), objectives: list, prerequisites: list, audience: list, outcomes: list, reflection: list,
