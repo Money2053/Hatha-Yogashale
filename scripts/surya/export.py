@@ -32,8 +32,10 @@ wt=np.where((R[:,2]>1.12)&(R[:,2]<1.31)&(ax<.145),.25,1.)[fr];Bf=pb(r_[fr]);cf=n
 f_=sm((.150-ax)/.045)*sm((R[:,2]-1.04)/.08)*sm((1.36-R[:,2])/.07)*sm((-.0-R[:,1])/.05);f_[NB:]=0;dy=(pb(r_)@cf-r_[:,1])*f_*float(__import__('os').environ.get('FLAT','.8'));print('chest',round(float(dy.min()),4),round(float(dy.max()),4))
 for k in range(6): dy+=(AD@dy/DG-dy)*(f_>0)*.6
 r_[:,1]+=dy
+h_=sm((.060-ax)/.035)*sm((R[:,2]-.715)/.03)*sm((.86-R[:,2])/.06);h_[NB:]=0;r_[:,2]-=h_*float(__import__('os').environ.get('CR','.040'))   # no gap between the legs of the shorts
+g_=sm((R[:,2]-.60)/.08)*sm((.90-R[:,2])/.10)*sm((ax-.09)/.05)*(ax<.21);g_[NB:]=0;r_[:,0]-=np.sign(r_[:,0])*g_*.010   # the cloth lies closer to the thigh
 rest=r_.ravel()
 buf=ref+np.round(rest*16000).astype('<i2').tobytes()+wi+wb+tri+pq.tobytes()
-KJ=json.load(open('/tmp/skeys.json'));bn_=D['bones'];UVZ=np.load('/home/claude/hyp/uv.npz');buf+=UVZ['src'].tobytes()+UVZ['uv'].tobytes()+UVZ['ts'].tobytes();head=json.dumps(dict(ns=len(UVZ['src']),n=N,nb=NB,t=T,bones=bn_,ex=D['ex'],f=len(pq),steps=1,rest=[KJ['rest'][b] for b in bn_],par=[bn_.index(KJ['par'][b]) if KJ['par'][b] else -1 for b in bn_],keys=KJ['keys'],nolift=1),separators=(',',':')).encode();out=len(head).to_bytes(4,'little')+head+buf
+KJ=json.load(open('/tmp/skeys.json'));bn_=D['bones'];UVZ=np.load('/home/claude/hyp/uv.npz');buf+=UVZ['src'].tobytes()+UVZ['uv'].tobytes()+UVZ['ts'].tobytes();head=json.dumps(dict(ns=len(UVZ['src']),n=N,nb=NB,t=T,bones=bn_,ex=D['ex'],f=len(pq),steps=1,rest=[KJ['rest'][b] for b in bn_],par=[bn_.index(KJ['par'][b]) if KJ['par'][b] else -1 for b in bn_],keys=KJ['keys'],nolift=1,cap=json.loads(__import__('os').environ.get('CAP','[0.10,0.03,1.33,0.085,0.13,0.10,0.1]'))),separators=(',',':')).encode();out=len(head).to_bytes(4,'little')+head+buf
 z=gzip.compress(out,9);open('/home/claude/hatha-yogashale/public/surya/body.bin','wb').write(z);print(len(z),N,NB,T,B)
 np.save('/tmp/r1.npy',np.frombuffer(ref,'<i2').reshape(-1,3)/18000);np.save('/tmp/r2.npy',rest.reshape(-1,3));json.dump(D['bones'],open('/tmp/r3.json','w'))

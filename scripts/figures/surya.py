@@ -13,14 +13,16 @@ def floor_(x=XH,z=FLOOR_WRIST,pole=(-1,.5,.2),f=(1,0,0),p=(0,0,-1),c=.03,sh=0,y=
 def K_(hip,angs,r,l,arms): return dict(hip=hip,angs=angs,r=r,l=l,arms=arms)
 ST=((BF,.012),0,.05,(1,0,0));BK=lambda p=66,pole=(.5,0,-1),x=BB:((x,.012),p,.06,pole)
 tips=lambda a=42:floor_(XH+.160-.160*c_(a),.034+.150*s_(a),(-1,.35,.2),(c_(a),0,-s_(a)),(-s_(a),0,-c_(a)),.03)
-LUN=dict(hip=(-.310,.192),angs=(92,82,67,55,88,120));DOGF=lambda:((BB,.012),14,.043,(1,0,.1))
+LUN=dict(hip=(-.310,.192),angs=(92,82,67,55,88,120));DOGF=lambda:((BB,.012),0,.050,(1,0,.1))
+LG=(rj('calf_l')-rj('thigh_l')).length+(rj('foot_l')-rj('calf_l')).length
+def up_on(x,ax=BF-FH,az=.012+FZ,k=.9992): return (x,az+math.sqrt((LG*k)**2-(x-ax)**2-.0006))   # hips above straight legs
 KEY=[
- K_((-.06,.822),(90,90,90,90,90,90),ST,ST,heart_()),
- K_((.020,.808),(97,107,123,139,154,168),ST,ST,'raised'),
- K_((-.05,.800),(-8,-36,-66,-86,-94,-96),ST,ST,floor_()),
+ K_(up_on(-.062),(90,90,90,90,90,90),ST,ST,heart_()),
+ K_(up_on(.026),(97,107,122,137,152,166),ST,ST,'raised'),
+ K_(up_on(-.075),(-14,-42,-70,-87,-93,-94),ST,ST,floor_()),
  K_(LUN['hip'],LUN['angs'],BK(62),((BF,.012),0,.05,(.2,.26,1)),tips(46)),
- K_((-.695,.675),(-40,-41,-42,-42,-47,-52),DOGF(),DOGF(),floor_(pole=(-.2,1,.35),c=.02,sh=22)),
- K_((-.275,.255),(-37,-28,-17,2,24,46),BK(68,x=-.97),BK(68,x=-.97),floor_(pole=(-1,.15,1))),
+ K_(up_on(-.722,BB-FH),(-36,-39,-42,-43,-49,-56),DOGF(),DOGF(),floor_(pole=(-.2,1,.35),c=.02,sh=26)),
+ K_((-.285,.266),(-44,-34,-17,-1,-2,42),BK(68,x=-.97),BK(68,x=-.97),floor_(pole=(-1,.15,1))),
  K_((-.262,.138),(10,26,48,68,94,120),((-1.133,.084),170,.065,(0,.1,-1)),((-1.133,.084),170,.065,(0,.1,-1)),floor_(pole=(-1,.1,.15))),
 ]
 KEY+=[KEY[4],K_(KEY[3]['hip'],KEY[3]['angs'],KEY[3]['l'],KEY[3]['r'],KEY[3]['arms']),KEY[2],KEY[1],KEY[0]]

@@ -58,7 +58,14 @@ export async function yogi(cv, url = '/hatha/body.bin', skinUrl = '/hatha/skin.w
       pos[i * 3] = p0 + w * c0 + y * c2 - z * c1 + 2 * (w * X - x * W + y * Z - z * Y); pos[i * 3 + 1] = p1 + w * c1 + z * c0 - x * c2 + 2 * (w * Y - y * W + z * X - x * Z); pos[i * 3 + 2] = p2 + w * c2 + x * c1 - y * c0 + 2 * (w * Z - z * W + x * Y - y * X);
     }
     smooth(pos, smp); for (let i = 0; i < NB; i++) { if (mixv[i] < .01) continue; const a = rest[i * 3] - rsm[i * 3], b = rest[i * 3 + 1] - rsm[i * 3 + 1], c = rest[i * 3 + 2] - rsm[i * 3 + 2], w = rot[i * 4], x = rot[i * 4 + 1], y = rot[i * 4 + 2], z = rot[i * 4 + 3], c0 = 2 * (y * c - z * b), c1 = 2 * (z * a - x * c), c2 = 2 * (x * b - y * a); pos[i * 3] = smp[i * 3] + a + w * c0 + y * c2 - z * c1; pos[i * 3 + 1] = smp[i * 3 + 1] + b + w * c1 + z * c0 - x * c2; pos[i * 3 + 2] = smp[i * 3 + 2] + c + w * c2 + x * c1 - y * c0; }
-    normals(pos, nor); flex();
+    if (D.cap) cap(); normals(pos, nor); flex();
+  }
+  // When an arm is lifted, the skin between the neck and the shoulder stretches over the joint instead of folding into a hollow.
+  const CAP = D.cap ? ['_l', '_r'].map((e) => { const sd = [], w = new Float32Array(NB), g = e === '_l' ? 1 : -1, [cx, cy, cz, rx, ry, rz] = D.cap; for (let i = 0; i < NB; i++) { const v = 1 - ((ref[i * 3] * g - cx) / rx) ** 2 - ((ref[i * 3 + 1] - cy) / ry) ** 2 - ((ref[i * 3 + 2] - cz) / rz) ** 2; if (v > 0) { w[i] = Math.min(1, v * 2.2); sd.push(i); } } return { e, w, l: sd }; }) : [];
+  function cap() {
+    const up = along('spine_03', [0, 0, 1]);
+    for (const { e, w, l } of CAP) { const p = HP[bi['upperarm' + e]], q_ = HP[bi['lowerarm' + e]], d0 = [0, 1, 2].map((c) => q_[c] - p[c]), dl = Math.hypot(...d0) || 1, d = d0.map((x) => x / dl), k = Math.max(0, Math.min(1, (d[0] * up[0] + d[1] * up[1] + d[2] * up[2] - D.cap[6]) / .5)), f = k * k * (3 - 2 * k); if (f < .01) continue;
+      for (let n = 0; n < 60; n++) for (const i of l) { let a = 0, b = 0, c = 0; const s = nS[i], t = nS[i + 1], m = w[i] * f * .8; for (let j = s; j < t; j++) { const q = nA[j] * 3; a += pos[q]; b += pos[q + 1]; c += pos[q + 2]; } const u = m / (t - s); pos[i * 3] += a * u - pos[i * 3] * m; pos[i * 3 + 1] += b * u - pos[i * 3 + 1] * m; pos[i * 3 + 2] += c * u - pos[i * 3 + 2] * m; } }
   }
   // How strongly a muscle works follows from the angle of its joint: 0 relaxed, 1 tight.
   const bi = Object.fromEntries(BN.map((n, i) => [n, i])), along = (n, v) => { const o = bi[n] * 7, [w, x, y, z] = Qn.subarray(o, o + 4), [a, b, c] = v, p = 2 * (y * c - z * b), q = 2 * (z * a - x * c), r = 2 * (x * b - y * a); return [a + w * p + y * r - z * q, b + w * q + z * p - x * r, c + w * r + x * q - y * p]; };
