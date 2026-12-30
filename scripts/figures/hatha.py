@@ -15,8 +15,8 @@ def on_knee(s,palm,q,up,back,inw=.0):
   """Where the wrist lies when the hand rests on the knee; the hand points forward and a little outward."""
   h,k=headpos('thigh_'+s),headpos('calf_'+s);d=V((k.x-h.x,k.y-h.y,0)).normalized();f=(d*.75+V((0,-.62,0))).normalized();f=(f+V((0,0,-q))).normalized()
   w=V((k.x,k.y,0))-V((d.x,d.y,0))*back-V((sg(s)*inw,0,0));w.z=k.z+up;return w,f
-ELB=lambda s:(sg(s)*.55,1,-.25)
-def mudra_hand(s,q=.42,up=.088,back=.075,lift=0):
+ELB=lambda s:(sg(s)*-.42,1,0)   # seen from the front, shoulder, elbow and wrist make one line; the elbow points back, never outward
+def mudra_hand(s,q=.42,up=.086,back=.058,lift=0):
   """Thumb and index finger make a ring, the other three lie straight and together; the hand rests on the knee, a little down."""
   w,f=on_knee(s,1,q,up+lift,back);u=V((0,0,1));pl=(u-f*u.dot(f)).normalized();arm(s,w,ELB(s),f,pl,.05);ring_hand(s)
 def ring_hand(s):
@@ -25,7 +25,7 @@ def ring_hand(s):
   solve('ring_'+s,ring,(.62,.80,.10,.0,.0,.25),lambda s=s:((pad('index',s)-pad('thumb',s)).length-.0035)**2+.02*over(PB['index_01_'+s].z_axis.length,0,2))
 def mudras(**k):
   for s in 'lr': mudra_hand(s,**k)
-def palms_on_knees(spread=0,z=.075,back=.085):
+def palms_on_knees(spread=0,z=.073,back=.066):
   for s in 'lr':
     w,f=on_knee(s,-1,.38,z,back);arm(s,w,ELB(s),f,(0,0,-1),.05)
     if spread:
@@ -162,7 +162,7 @@ def _():
 def _():
   on_seat(.108)
   for s in 'lr': l=sg(s);lk(s,(.030*l,-.245,.056),(.36*l,-.09,.075),(.16*l,-1,.10),(l,.12,.22))
-  for s in 'lr': l=sg(s);t=headpos('ball_'+s);arm(s,t+V((.060*l,.060,.055)),(l*.7,1,-.1),(-.70*l,-.75,-.45),(-.2*l,.25,-1),.75)
+  for s in 'lr': l=sg(s);t=headpos('ball_'+s);arm(s,t+V((.060*l,.060,.055)),(l*.05,1,0),(-.70*l,-.75,-.45),(-.2*l,.25,-1),.75)
 @K('nadi-right',0,1)
 def _():
   X['nadi-r']();lk('r',(.075,-.205,.052),(-.36,-.20,.058),(1,-.10,-.03));lk('l',(-.075,-.285,.052),(.36,-.20,.058),(-1,-.06,-.03));mudra_hand('l')
