@@ -29,7 +29,7 @@ if (R) {
   let lvlOff = false;
   function paint(b) {
     const e = smooth(t), a = sw ? (e < .5 ? sw.a : sw.b) : A, z = sw ? a : B, k = sw ? 0 : e, fade = sw ? Math.abs(1 - 2 * e) : 1;
-    for (const v of V) { if (!v.see) continue; Y.draw({ a, b: z, t: k, yaw: VIEW[v.k] + (v.k === 'front' ? 0 : v.k === 'side' ? 0 : 0) + v.off, pitch: .1, mirror, breath: lvl * 1.35 * (me.breath || 1), jaw, half: G.half, wide: G.wide, aim: G.aim, mat: G.mat }); v.x.globalAlpha = 1; if (fade < 1) { v.x.fillStyle = '#DCEBFA'; v.x.fillRect(0, 0, v.c.width, v.c.height); v.x.globalAlpha = fade; } v.x.drawImage(gl, 0, 0); v.x.globalAlpha = 1; if (fade > .9) air(v, b, VIEW[v.k] + v.off); }
+    for (const v of V) { if (!v.see) continue; Y.draw({ a, b: z, t: k, yaw: VIEW[v.k] + (v.k === 'front' ? 0 : v.k === 'side' ? 0 : 0) + v.off, pitch: G.pitch, mirror, breath: lvl * 1.35 * (me.breath || 1), jaw, half: G.half, wide: G.wide, aim: G.aim, mat: G.mat }); v.x.globalAlpha = 1; if (fade < 1) { v.x.fillStyle = '#DCEBFA'; v.x.fillRect(0, 0, v.c.width, v.c.height); v.x.globalAlpha = fade; } v.x.drawImage(gl, 0, 0); v.x.globalAlpha = 1; if (fade > .9) air(v, b, VIEW[v.k] + v.off); }
   }
   let li = 0, lt = 0;
   function own(dt) { // without guidance: the pattern of the practice runs quietly by itself
@@ -42,7 +42,7 @@ if (R) {
     const dt = Math.min(.12, (now - last) / 1000); last = now; if (!Y) return;
     if (t < 1) { t = Math.min(1, t + dt / go.dur); dirty = true; } if (!guided && on) own(dt);
     const j = br.jaw || 0; jaw += (j - jaw) * Math.min(1, dt * 5); if (jaw < .01) jaw = 0;
-    let moving = false; for (const k of ['half', 'wide']) { const d = F[k] - G[k]; if (Math.abs(d) > .002) { G[k] += d * Math.min(1, dt * 3); moving = true; } } for (const k of ['aim', 'mat']) F[k].forEach((x, i) => { const d = x - G[k][i]; if (Math.abs(d) > .002) { G[k][i] += d * Math.min(1, dt * 3); moving = true; } });
+    let moving = false; for (const k of ['half', 'wide', 'pitch']) { const d = F[k] - G[k]; if (Math.abs(d) > .002) { G[k] += d * Math.min(1, dt * 3); moving = true; } } for (const k of ['aim', 'mat']) F[k].forEach((x, i) => { const d = x - G[k][i]; if (Math.abs(d) > .002) { G[k][i] += d * Math.min(1, dt * 3); moving = true; } });
     const live = on || guided || t < 1, b = live ? breath(dt) : { way: 0 }; if (live || moving || dirty) { const s = performance.now(); paint(b); dirty = false; const d = performance.now() - s; if (d > 40 && ++slow > 20 && cap > 1) { cap = Math.max(1, cap - .5); slow = 0; size(); } }
     if (live || moving || queue.length) requestAnimationFrame(tick); else run = false;
   }
