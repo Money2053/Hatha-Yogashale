@@ -50,7 +50,7 @@ yogi:
   - staff
   - matsyendra-1
   - matsyendra
-  yaw: -0.75
+  yaw: 0.25
   air: both
   breath: 1
   jaw: false

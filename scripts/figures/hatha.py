@@ -104,7 +104,7 @@ def _():
   for s in 'lr': l=sg(s);a=headpos('upperarm_'+s);arm(s,V((a.x+.480,a.y+.09*l,.040)),(-.1,l,.1),(1,.05*l,-.02),(0,0,-1),.08)
 @K('uttana-kurma',90,0)
 def _():
-  on_back((200,196,188,176,156,146),.063);lotus_up(.13,.22,.27,-.22)
+  on_back((190,187,182,172,150,138),.030);lotus_up(.075,.085,.31,-.285,-.045)
   for s in 'lr': l=sg(s);arm(s,headpos('neck_01')+carried('neck_01')@V((.070*l,.045,.055)),cd_(.55*l,-1,-.65),carried('neck_01')@V((-1*l,.55,.10)),carried('neck_01')@V((-.35*l,-1,0)),.35)
 @K('prone-text',90)
 def _():
@@ -122,14 +122,19 @@ def _():
   bow()
 def bow():
   for s in 'lr': l=sg(s);t=headpos('foot_'+s)+V((.0,.045*l,.015));a=headpos('upperarm_'+s);d=(t-a).normalized();arm(s,t-d*.060,(0,l,-.4),d,(0,-l,.15),.75)
+def twist_legs():
+  """Left leg folded on the floor, right foot outside the left knee, right knee up and clear of the chest."""
+  knee_floor('l',(SX+.045,-.165,.052),(1,.24,-.1),(-.9,-.42,-.05),(-.1,.45,-.9))
+  lk('r',(SX+.350,.125,.066),(SX+.262,-.050,.40),(1,.16,0),(0,0,1))
 @K('matsyendra-1',45)
 def _():
-  sit((88,90,90,90,90,90));knee_floor('l',(SX+.035,-.150,.052),(1,.30,-.1),(-.9,-.42,-.05),(-.1,.45,-.9));leg('r',(SX+.300,.110,.066),(.25,-.10,1),(1,.10,0));a='r';arm('r',(SX-.13,-.215,FLOOR_WRIST),(-1,-.6,0),(-.6,-1,0),DOWN,.03);k=headpos('calf_r');arm('l',(k.x+.045,k.y-.02,k.z-.045),(.2,1,-.3),(-.2,-1,-.1),(-1,0,-.2),.4)
-MT=tw(-4,-22,-42,-62,-78,-92)
+  sit((92,93,93,92,90,90));twist_legs();k=headpos('calf_r')
+  arm('r',(SX-.17,-.215,FLOOR_WRIST),(-1,-.6,0),(-.6,-1,0),DOWN,.03);arm('l',(k.x+.055,k.y+.062,k.z-.040),(.2,1,-.35),(-.25,-1,-.05),(-1,0,-.2),.55)
+MT=tw(-4,-18,-34,-50,-70,-86)
 @K('matsyendra',45)
 def _():
-  sit((86,89,90,90,90,90),MT);knee_floor('l',(SX+.035,-.150,.052),(1,.30,-.1),(-.9,-.42,-.05),(-.1,.45,-.9));leg('r',(SX+.300,.110,.066),(.25,-.10,1),(1,.10,0));k=headpos('calf_r');t=headpos('foot_r')
-  arm('l',(t.x+.012,t.y-.080,t.z+.080),(-.10,-1,.35),(.55,.35,-.8),(-.1,1,.1),.55);arm('r',(SX-.205,-.055,FLOOR_WRIST),(-.6,-1,.1),(-1,.12,0),DOWN,.03)
+  sit((92,94,94,93,90,90),MT);twist_legs();t=headpos('foot_r')
+  arm('l',(t.x-.022,t.y+.052,t.z+.072),(1,-.10,.35),(.86,-.16,-.42),(-.15,-.85,-.55),.42);arm('r',(SX-.235,-.075,FLOOR_WRIST),(-.6,-1,.1),(-1,.10,0),DOWN,.03)
 @K('fold-text',90)
 def _(): paschimottanasana_a()
 @K('mayura-1',90,0)
