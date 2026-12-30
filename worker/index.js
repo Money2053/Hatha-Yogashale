@@ -2,6 +2,7 @@
 //   /api/auth/*, /api/account/*, /api/accounts   student accounts   (worker/accounts.js)
 //   /api/book*                                   class calendar, bookings, payments (worker/book.js)
 //   /api/manage*                                 the admin: who may see what (worker/control.js), and the gate before every page
+//   /api/unlock                                  the front door while the school is being built (worker/closed.js)
 //   /api/yogi*                                   the AI assistant   (worker/yogi.js)
 //   /api/meet*                                   live meetings      (worker/meet.js)
 import { accounts, AccountStore } from './accounts.js';
@@ -9,6 +10,7 @@ import { yogi, YogiStore } from './yogi.js';
 import { meet, MeetRoom } from './meet.js';
 import { gate } from './control.js';
 import { store } from './accounts.js';
+import { closed } from './closed.js';
 export { AccountStore, YogiStore, MeetRoom };
 /** Sends the asked-for part of a sound file. iPhones play long recordings only from a server that can do this. */
 async function part(request, r) {
@@ -21,6 +23,7 @@ async function part(request, r) {
 export default {
   async fetch(request, env, ctx) {
     const p = new URL(request.url).pathname;
+    try { const shut = await closed(request, env, store(env)); if (shut) return shut; } catch (e) { console.log('door:', e.message); return new Response('Please try again in a moment.', { status: 503, headers: { 'retry-after': '5' } }); } // never open by mistake
     try {
       if (/^\/api\/(auth|account|accounts|book|manage)(\/|$)/.test(p)) return await accounts(request, env);
       if (/^\/api\/yogi(\/|$)/.test(p)) return await yogi(request, env, ctx);
