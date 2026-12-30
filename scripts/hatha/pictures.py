@@ -11,7 +11,7 @@ for f in glob.glob('src/content/practices/en/hp-*.md'):
 P['card']=dict(y=dict(keys=['padma'],yaw=.0,flip=False),jaw=0)
 with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page();g.goto('http://127.0.0.1:8794/package.json')
-  g.evaluate('''async()=>{const {yogi}=await import('/src/scripts/hatha/body.js');window.c=document.createElement('canvas');window.Y=await yogi(c,'/public/hatha/body.bin','/public/hatha/skin.webp')}''')
+  g.evaluate('''async()=>{const {yogi}=await import('/src/scripts/yogi/body.js');window.c=document.createElement('canvas');window.Y=await yogi(c,'/public/hatha/yogi.bin','/public/yogi/skin.webp');Object.assign(Y.look,{bot:'#2B5C9E',bg:'#DCEBFA',mat:'#B4CDE8'})}''')
   for s,v in P.items():
     r=g.evaluate('''([v])=>{const o={},k=v.y.keys.at(-1),all=Y.frame(v.y.keys),one=Y.frame([k]),q={a:k,breath:.7,mirror:v.y.flip,jaw:v.jaw};c.width=c.height=960;for(const [n,y] of [['front',0],['side',Math.PI/2],['back',Math.PI]]){Y.draw({...q,yaw:y,...all});o[n]=c.toDataURL()}c.width=1280;c.height=800;Y.draw({...q,yaw:v.y.yaw,...one});o.card=c.toDataURL();return o}''',[v])
     for n,d in r.items():

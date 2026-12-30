@@ -1,18 +1,17 @@
 // Moves the yogi: key positions, breath, the air at the nose, and three views of the same moment.
 // The voice guidance and the session player send 'hys:step' {pose, exit, breath, air, quick, jaw, hum, seconds, label, second, yogi} and 'hys:stop'.
-import { yogi } from './body.js';
+import { yogi } from '../yogi/body.js';
 const R = document.getElementById('hy');
 if (R) {
   const $ = (q) => R.querySelector(q), cvs = [...R.querySelectorAll('canvas')], session = !!R.dataset.session, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let me = JSON.parse(R.dataset.yogi), moves = JSON.parse(R.dataset.moves), loop = JSON.parse(R.dataset.loop); if (!moves.length) moves = me.keys;
-  // positions of one family pass into each other; between families the picture fades
-  const FAM = { 'prone-text': 'p', 'dhanur-1': 'p', dhanur: 'p', 'kneel-text': 'k', 'kurma-text': 'k', simha: 'k', 'mayura-1': 'm', mayura: 'm', lie: 's', sava: 's', 'uttana-1': 's', 'uttana-kurma': 's', 'viparita-1': 's', viparita: 's', 'udd-1': 'u', udd: 'u' }, fam = (k) => FAM[k] || 'f';
+  // where a movement between two positions has been worked out he moves; otherwise the picture fades
   const VIEW = { front: 0, side: Math.PI / 2, back: Math.PI }, V = cvs.map((c) => ({ c, x: c.getContext('2d'), k: c.dataset.view, off: 0, see: true }));
   let Y, gl, on = !calm, A = me.keys.at(-1), B = A, t = 1, mirror = me.flip, sw = null, clock = 0, last = 0, guided = false, idle = 0, F = null, G = null, queue = [], hold = 0, jaw = 0, lvl = .5, ease = 0, dirty = true;
   let br = { mode: 'auto', at: 0, len: 9 }; const air0 = () => me.air;
   const smooth = (x) => x * x * (3 - 2 * x), setFrame = (keys) => { F = Y.frame(keys); G ??= { ...F, aim: [...F.aim], mat: [...F.mat] }; };
   const word = (w) => { const e = $('[data-breath]'); if (e.textContent !== w) e.textContent = w; };
-  function go(k, dur = 2.2) { if (!k || !Y || !Y.keys.includes(k)) return; if (k === B) return; if (t < 1 && !sw) { A = t > .5 ? B : A; } else A = B; B = k; t = 0; go.dur = calm ? .01 : dur; sw = fam(A) !== fam(B) ? { a: A, b: B } : null; dirty = true; }
+  function go(k, dur = 2.2) { if (!k || !Y || !Y.keys.includes(k)) return; if (k === B) return; if (t < 1 && !sw) { A = t > .5 ? B : A; } else A = B; B = k; t = 0; go.dur = calm ? .01 : dur; sw = !Y.near(A, B) ? { a: A, b: B } : null; dirty = true; }
   /** What the breath does: level 0 (empty) to 1 (full), and the way of the air. */
   function breath(dt) {
     br.at += dt; const x = br.at; let q = null, way = 0, ph = 0, name = '';
@@ -62,7 +61,7 @@ if (R) {
   addEventListener('hys:stop', () => { guided = false; br = { mode: 'auto', at: br.at || 0 }; li = 0; lt = 0; if (!queue.length && t >= 1) go(me.keys.at(-1)); kick(); });
   (async () => {
     try {
-      gl = document.createElement('canvas'); gl.width = gl.height = 300; Y = await yogi(gl); setFrame(me.keys); size(); addEventListener('resize', () => { size(); kick(); });
+      gl = document.createElement('canvas'); gl.width = gl.height = 300; Y = await yogi(gl, '/hatha/yogi.bin'); Object.assign(Y.look, { bot: '#2B5C9E', bg: '#DCEBFA', mat: '#B4CDE8' }); setFrame(me.keys); size(); addEventListener('resize', () => { size(); kick(); });
       paint({ way: 0 }); cvs.forEach((c) => c.classList.add('on')); const io = new IntersectionObserver((l) => { l.forEach((x) => { const v = V.find((y) => y.c === x.target); v.see = x.isIntersecting; if (v.see) dirty = true; }); kick(); }); cvs.forEach((c) => io.observe(c)); label(); kick(); R.dataset.ready = '1';
     } catch (e) { console.warn(e); R.querySelectorAll('button, .hyh').forEach((x) => { x.hidden = true; }); word('Front, side and back view'); }
   })();

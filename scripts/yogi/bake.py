@@ -29,7 +29,9 @@ def sculpt(q):
   return o
 def inv(M,p): return np.linalg.solve(M[...,:3],(p-M[...,3])[...,None])[...,0]
 bl=lambda f:(MT[f][SI]*W[...,None,None]).sum(1)
-B0=bl(0);sc=np.linalg.solve(B0[:,:,:3],sculpt(hd)[...,None])[...,0]
+import os
+if os.path.exists('sc.npy') and 'keys' in FM.files: sc=np.load('sc.npy')   # the face shape was made on the standing yogi
+else: B0=bl(0);sc=np.linalg.solve(B0[:,:,:3],sculpt(hd)[...,None])[...,0];np.save('sc.npy',sc)
 base=np.load('assets/lod1.npz')['base_shape'].astype(float);O=np.zeros((nf,N,3),'f4');k_=np.nonzero(cw>0)[0]
 for f in range(nf):
   p=v[f].copy();p0=p.copy();n0=normals(p0)
@@ -46,8 +48,27 @@ TC=L['texcoords'];TF=L['texcoord_faces'];key=F.astype(np.int64)*100000+TF;uq,inv
 ti=np.stack([h,st[:,2],st[:,0],st[:,1]],1)   # below the waistband, height, side, depth: for the cloth pattern
 JN=[str(x) for x in Z['joint_names']];JP=(s[:,:,:3]/100)@C.T
 hdj={k:int(re_[JN.index(j)]) for k,j in(('head','c_head'),('chest','c_spine3'),('pelvis','root'))}
-head=dict(v=1,n=N,t=len(F),m=len(sv),b=len(used),f=nf,c=len(o),joints=hdj)
+head=dict(v=1,**({'keys':[dict(n=str(k),cushion=int(c)) for k,c in zip(FM['keys'],FM['cu'])]} if 'keys' in FM.files else {}),n=N,t=len(F),m=len(sv),b=len(used),f=nf,c=len(o),joints=hdj)
 parts=[np.round(mean*16000).astype('<i2'),re_[SI].astype('u1'),np.round(W*255).astype('u1'),inv_.reshape(-1,3).astype('<u2'),sv,su,np.round(ti*20000).astype('<i2'),BI,CO.astype('<f4'),MT[:,used].astype('<f4')]
+if 'keys' in FM.files:   # positions far apart: the viewer moves the joints and needs the skeleton
+  from scipy.spatial.transform import Rotation as Ro
+  par=Z['joint_parents'];need=set()
+  for j in list(used)+[JN.index('c_jaw'),JN.index('c_head')]:
+    while j>=0: need.add(int(j));j=int(par[j])
+  od=sorted(need);assert all(par[j]<j for j in od);ix_={j:i for i,j in enumerate(od)}
+  G=s[:,od];qg=np.stack([(Ro.from_matrix(C)*Ro.from_quat(G[f,:,3:7])*Ro.from_matrix(C.T)).as_quat() for f in range(nf)]);pg=G[...,:3]/100@C.T;sc_=G[0,:,7]
+  LQ=np.zeros((nf,len(od),7))
+  for f in range(nf):
+    for i,j in enumerate(od):
+      R=Ro.from_quat(qg[f,i])
+      if par[j]<0: LQ[f,i]=np.r_[R.as_quat(),pg[f,i]]
+      else: k=ix_[int(par[j])];Rp=Ro.from_quat(qg[f,k]);LQ[f,i]=np.r_[(Rp.inv()*R).as_quat(),Rp.inv().apply(pg[f,i]-pg[f,k])]
+  IBM=mats(np.tile([0,0,0,0,0,0,1,1.],(127,1)));bind=eng(IBM)*1.;CJ=np.stack([bind[u]*G[0,od.index(u),7] for u in used])
+  # test: skeleton gives the same matrices
+  f=min(5,nf-1);R=np.stack([Ro.from_quat(qg[f,ix_[int(u)]]).as_matrix() for u in used]);t2=np.stack([pg[f,ix_[int(u)]] for u in used]);M2=np.concatenate([R@CJ[...,:3],(R@CJ[...,3:])+t2[...,None]],-1);print('skeleton check',np.abs(M2-MT[f][used]).max())
+  h0=(Ro.from_matrix(C)*Ro.from_quat(S['s'][JN.index('c_head'),3:7])*Ro.from_matrix(C.T)).as_quat()
+  head.update(j=len(od),par=[ix_.get(int(par[j]),-1) for j in od],ub=[ix_[int(u)] for u in used],head=ix_[JN.index('c_head')],jaw=ix_[JN.index('c_jaw')],h0=[round(float(x),5) for x in h0])
+  LQ[...,:4]*=32767;LQ[...,4:]*=15000;assert np.abs(LQ).max()<32768;head.update(paths={str(p):len(FM['keys'])+i*int(FM['m']) for i,p in enumerate(FM['pairs'])},pm=int(FM['m'])) if 'pairs' in FM.files else 0;parts+=[np.round(LQ).astype('<i2'),CJ.astype('<f4')];parts[9]=np.zeros(1,'<f4')
 off=0;ix=[]
 buf=b''
 for a in parts:

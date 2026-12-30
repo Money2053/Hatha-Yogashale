@@ -106,9 +106,9 @@ Sources:
 ## Haṭha Yoga Pradīpikā section
 - `/practice/hatha-pradipika/` lists 30 practices (`src/content/practices/en/hp-*.md`) and three guided sessions. The complete course is `/courses/hatha-yoga-pradipika/`: 29 lessons (`lessons/en/hyp-*.md`), five tests and a final exam. The short course `hatha-pradipika-study` is separate and unchanged.
 - These files are written by `python3 scripts/hatha/practices.py` and `python3 scripts/hatha/course.py`. Edit the scripts, or edit the pages in the CMS and then stop using the scripts: running a script overwrites its pages.
-- The yogi is drawn live (`src/scripts/hatha/body.js`, WebGL2) and moved by `viewer.js`, always from the front, the side and the back. `public/hatha/body.bin` holds the body and 38 key positions; the positions are written in `scripts/figures/hatha.py`. The voice guidance tells him what to do with the browser events `hys:step` and `hys:stop`.
+- The yogi is drawn live (`src/scripts/yogi/body.js`, WebGL2) and moved by `src/scripts/hatha/viewer.js`, always from the front, the side and the back. `public/hatha/yogi.bin` holds the body, 46 key positions and the movements between them; it is made by `hfit.py`, `fingers.py`, `paths.py` and `bake.py` in `scripts/yogi/`. The voice guidance tells him what to do with the browser events `hys:step` and `hys:stop`.
 - The yogi has no beard, no shirt and no trousers, only shorts. Hand gesture: thumb and index finger make a ring, the other three fingers are long and together, the hand rests on the knee.
-- The skin (`public/hatha/skin.webp`) is mixed from two photographic MakeHuman skins (CC0, from the npm package `ara3d-data`). `scripts/hatha/uv.py` joins the skin map to the body. The Sun Salutation has its own, newer body (`src/scripts/yogi/`).
+- The skin is `public/yogi/skin.webp`, painted by `scripts/yogi/skin.py` and `paint.py`. Its first source is the CC0 MakeHuman skin that was in `public/hatha/skin.webp` until commit 1753c7b.
 - `python3 scripts/hatha/pictures.py` takes the still pictures in `public/fig/hatha/`.
 - No practice in this section holds the breath. Dhauti, basti, thread neti, khecarī, vajrolī, mūrcchā, plāvinī, mahābandha, mahāvedha and śakticālana are explained and not taught.
 - The explanations are our own words. The Bihar School edition was used for study only. Never copy text or pictures from it.

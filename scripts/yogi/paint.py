@@ -25,6 +25,8 @@ EY,EX,MY=1.5275,.0303,1.4655
 # lips
 wx=np.clip(ax/.0225,0,1);up=.0068*(1-wx**2.2)*(1-.28*np.exp(-(ax/.0035)**2));lo=.0085*(1-wx**2.4);dy=y-MY+.0010*wx**2
 k=np.where(dy>0,1-S(up*.7,up*1.15+1e-5,dy),1-S(lo*.65,lo*1.15+1e-5,-dy))*(ax<.0232)*(z>.09);c=mix(c,body*[.95,.74,.72],k*.62);c=mix(c,body*[.50,.30,.30],np.exp(-(dy/.0011)**2)*(ax<.0225)*(z>.09)*.9)
+# inside of the mouth: everything behind the lips
+fz=np.interp(ax,np.linspace(0,.026,14),[np.percentile(z[(np.abs(ax-q)<.0025)&(np.abs(y-MY)<.010)],99.5) for q in np.linspace(0,.026,14)]);ins_=(ax<.0215)&(np.abs(y-MY)<.0080)&(z<fz-.0050)&(z>.03);print('mouth texels',ins_.sum());c=mix(c,[132,52,50],ins_*1.)
 # eyes: white, iris, pupil, light, lids, lashes
 ex=(ax-EX)/.0132;ey=y-EY;top=.0047*np.clip(1-ex**2,0,1)**.62;bot=.0040*np.clip(1-ex**2,0,1)**.75;ins=np.minimum(top-ey,ey+bot);fr=(z>.075)&(np.abs(ex)<1.15)
 o=S(-.0002,.0005,ins)*fr*(np.abs(ex)<1);wh=np.array([208,199,192.]);d=np.hypot(ax-EX+.0002,ey-.0004)
