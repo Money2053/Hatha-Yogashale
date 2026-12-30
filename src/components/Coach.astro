@@ -2,9 +2,9 @@
 import VoiceSettings from './VoiceSettings.astro'; import { figure } from '../lib/figure.js';
 const { item } = Astro.props; const d = item.entry.data, g = d.guide; const opts = [...new Set([3, 5, 8, 15, 30, g.breaths])].sort((a, b) => a - b);
 ---
-<section class="tool" id="coach" data-guide={JSON.stringify(g)} data-name={d.title} data-key={item.key}><h2>Practise with voice guidance</h2><div class="cfig" set:html={figure(d.figure) + (d.figure2 ? figure(d.figure2) : '')} />
+<section class="tool" id="coach" data-guide={JSON.stringify(g)} data-name={d.title} data-key={item.key}><h2>Practise with voice guidance</h2>{!d.yogi && <div class="cfig" set:html={figure(d.figure) + (d.figure2 ? figure(d.figure2) : '')} />}
 <p class="phase soft" style="margin:0 0 4px;min-height:1.6em">{d.position}</p><p class="line" aria-live="off">Put your phone where you can hear it, then press Start. The voice will lead you into the posture, count your breaths and bring you out.</p><div class="bar" style="margin:18px 0"><i></i></div>
 <div class="row" style="align-items:end"><button class="btn" id="cgo">Start voice guidance</button><label style="width:150px">Hold for<select id="cbr">{opts.map((n) => <option value={n} selected={n === g.breaths}>{n} {g.loop ? 'rounds' : 'breaths'}</option>)}</select></label></div>
 <div class="row ctl" hidden style="margin-top:12px"><button class="btn line" id="crep">Repeat</button><button class="btn line" id="cskip">Skip ahead</button><button class="btn line" id="cend">Stop</button></div>
-<p class="novoice small" role="status" hidden style="margin:14px 0 0">No sound could be played. Turn up the media volume and check your connection. You can still follow the words on the screen.</p><p class="small soft" style="margin:16px 0 0">Read the precautions first.</p><VoiceSettings series={d.category === 'ashtanga'} /></section>
+<p class="novoice small" role="status" hidden style="margin:14px 0 0">No sound could be played. Turn up the media volume and check your connection. You can still follow the words on the screen.</p><p class="small soft" style="margin:16px 0 0">Read the precautions first.</p><VoiceSettings series={d.category === 'ashtanga' || d.category === 'hatha-pradipika'} /></section>
 <script>import '../scripts/coach.js';</script>

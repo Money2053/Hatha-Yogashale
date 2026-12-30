@@ -1,0 +1,9 @@
+---
+// The verses of the Haṭha Pradīpikā that a practice comes from, exactly as in the verse data.
+import { VERSES, verseUrl } from '../lib/verses'; const { ids } = Astro.props; const V = ids.map((x: string) => VERSES['hatha-pradipika'].find((v) => v.id === x)!).filter(Boolean);
+const one = V.length === 1, span = one ? V[0].id : `${V[0].id} to ${V.at(-1)!.id}`;
+---
+<section class="hv"><h2>{one ? 'The verse' : 'The verses'}</h2><p class="small soft">Haṭha Pradīpikā {span}. Translation: Pancham Sinh, 1914.</p>
+{V.map((v, i) => { const body = <><p class="deva" lang="sa">{v.dev.map((l) => <>{l}<br /></>)}</p><p class="ia" lang="sa-Latn">{v.iast.map((l) => <>{l}<br /></>)}</p>{v.tr && <p>{v.tr}</p>}<p class="small"><a href={verseUrl('hatha-pradipika', v)}>Verse {v.id} in its chapter</a></p></>; return i < 1 ? <div class="hv1">{body}</div> : <details><summary>Verse {v.id}</summary>{body}</details>; })}
+<p class="small soft">The verses describe the old practice. The instructions on this page are our own words, and are gentler.</p></section>
+<style>.hv{margin:34px 0;padding:22px 24px;border-left:3px solid var(--terra);background:var(--card);border-radius:0 var(--r) var(--r) 0}.hv h2{margin:0 0 4px}.hv .deva{font-size:1.35rem;line-height:1.7;margin:14px 0 8px}.ia{font-style:italic;margin:0 0 12px}.hv details{border-top:1px solid var(--line)}.hv summary{padding:12px 0;font-weight:600;cursor:pointer;min-height:48px}</style>

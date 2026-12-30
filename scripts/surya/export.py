@@ -1,6 +1,6 @@
 import json,base64,gzip,sys,numpy as np
 from playwright.sync_api import sync_playwright
-A=dict(sex='male',height=175,weight=70,muscle=100,skin='#96694C',hair='short',hairColor='#1b1412',beard='short',top='none',topColor='#5D7F93',bottom='shorts',bottomColor='#263F34');A.update(json.loads(sys.argv[1]) if len(sys.argv)>1 else {})
+A=dict(sex='male',height=175,weight=70,muscle=100,skin='#96694C',hair='short',hairColor='#1b1412',beard='none',top='none',topColor='#5D7F93',bottom='shorts',bottomColor='#263F34');A.update(json.loads(sys.argv[1]) if len(sys.argv)>1 else {})
 D=json.load(open('/home/claude/builder/d.json'));N,NB,T,B=D['n'],D['nb'],D['t'],len(D['bones']);raw=gzip.decompress(base64.b64decode(D['data']))
 o=21*N*6;ref=raw[o:o+N*6];o+=N*6;wi=raw[o:o+N*4];o+=N*4;wb=raw[o:o+N*4];o+=N*4;o+=len(D['poses'])*B*14;tri=raw[o:o+T*6]
 # softer passage of the skin from trunk to arm and from trunk to thigh, so that wide movements do not fold it

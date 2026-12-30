@@ -1,6 +1,6 @@
 // The complete texts. Data: src/data/verses/*.json. Sources and licences: README, "Classical texts".
 import ys from '../data/verses/yoga-sutras.json'; import hp from '../data/verses/hatha-pradipika.json'; import bg from '../data/verses/bhagavad-gita.json'; import texts from '../data/texts.json';
-export type Verse = { id: string; dev: string[]; iast: string[]; tr: string; mean?: string; words?: string[][]; sp?: string; head?: string; hdev?: string; note?: string; risk?: string; with?: string; study?: string; slip?: [string, string, string][] };
+export type Verse = { id: string; dev: string[]; iast: string[]; tr: string; mean?: string; words?: string[][]; sp?: string; head?: string; hdev?: string; note?: string; risk?: string; with?: string; study?: string; slip?: [string, string, string][]; fix?: [string, string][] };
 export const VERSES: Record<string, Verse[]> = { 'yoga-sutras': ys as Verse[], 'hatha-pradipika': hp as Verse[], 'bhagavad-gita': bg as Verse[] };
 export const chapters = (id: string) => (texts as any)[id].chapters as any[];
 export const inChapter = (id: string, n: number) => VERSES[id].filter((v) => +v.id.split('.')[0] === n);

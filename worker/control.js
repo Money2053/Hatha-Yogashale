@@ -14,7 +14,7 @@
 //   POST /api/manage/settings   {start | on | guests}
 export const LEVELS = ['open', 'approved', 'subscriber', 'chosen', 'hidden'];
 const json = (b, status = 200) => Response.json(b, { status, headers: { 'cache-control': 'no-store' } }), no = (error, status = 400) => json({ error }, status);
-const PRACTICE = ['asana', 'surya-namaskara', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha', 'sequences'];
+const PRACTICE = ['asana', 'surya-namaskara', 'hatha-pradipika', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha', 'sequences'];
 const KEY = /^(g:)?[a-z][a-z0-9:-]{1,120}$/;
 
 export const control = {
@@ -23,6 +23,7 @@ export const control = {
     this.sql.exec('CREATE TABLE IF NOT EXISTS rules (k TEXT PRIMARY KEY, level TEXT NOT NULL)'); this.sql.exec('CREATE TABLE IF NOT EXISTS grants (uid INTEGER, k TEXT, PRIMARY KEY (uid, k))');
     // a section that is added later follows the choice the admin has made for āsana
     if (this.controlOn() && this.conf('surya', '0') !== '1') { const r = this.sql.exec("SELECT level FROM rules WHERE k = 'g:asana'").toArray()[0]; if (r) this.sql.exec("INSERT OR IGNORE INTO rules (k, level) VALUES ('g:surya-namaskara', ?)", r.level); this.setConf('surya', '1'); }
+    if (this.controlOn() && this.conf('hathap', '0') !== '1') { const r = this.sql.exec("SELECT level FROM rules WHERE k = 'g:asana'").toArray()[0]; if (r) this.sql.exec("INSERT OR IGNORE INTO rules (k, level) VALUES ('g:hatha-pradipika', ?)", r.level); this.setConf('hathap', '1'); }
   },
   adminMail(e) { return String(this.env.ADMIN_EMAIL || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean).includes(e); },
   /** The account with the admin's email address gets the admin's rights. Where the site can send email, the address must be

@@ -96,7 +96,6 @@ if(y>.9){float d=length(vec2(R.x,R.z-.0005));c=y>1.2?skin:d<.0026?vec3(.07,.05,.
   float t=(x-(EX-.017))/.040;if(y<-.06&&t>0.&&t<1.){float bz=1.5002+.0052*sin(3.14*min(1.,t))-.0045*t;float h=.0040*(1.-.62*t);c=mix(hair*.8,c,S(h*.7,h*1.2,abs(z-bz)));}
   t=(x-(EX-.0135))/.0285;if(y<-.05&&t>0.&&t<1.){float lz=1.4752-.0035*sin(3.14*t);c=mix(vec3(.05,.03,.03),c,S(.0006,.0015,abs(z-lz)));}
   if(y<-.09&&x<.022)c=mix(skin*.45,c,S(.0004,.0014,abs(z-(1.4125+5.*x*x))));
-  {float low=1.366+.03*S(-.105,-.05,y),tz=1.428+.03*S(.03,.066,x);bool a=z<tz&&z>low&&y<-.045&&x<.062;if(x<.034&&z>1.4205&&z<1.432&&y<-.085)a=true;if(length(vec2(x/.027,(z-1.4132)/.0105))<1.05)a=false;if(a)c=mix(c,hair,.70);}
   {float e=x>.034?length(vec2((y+.041)/.024,(z-1.46)/.034)):9.;if(e>1.&&z>ln(R.x,y)){float s=sin(atan(R.x,z-1.556)*34.+y*30.);c=hair*(1.+.10*s);sp=.10;}}}
  vec3 q0=vec3(x,y,z);float al=dot(q0-vec3(.1539,-.0207,1.2532),vec3(.6776,-.0167,-.7353));bool arm=x>(z<1.02?.2:.165)&&al>0.&&z>.7,cloth=false;
  if(y<.9&&!arm&&z<.952&&z>.655){c=bot;sp=.02;cloth=true;if(z>.925)c=bot*.82;if(z<.664)c=bot*.86;}

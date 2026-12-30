@@ -63,8 +63,11 @@ const T = {
   'reading-the-classics': () => wrap('#EFE6D4', `<text x="160" y="122" text-anchor="middle" font-family="Noto Serif Devanagari, serif" font-size="62" fill="${G}">सूत्र</text><path d="M70 152H250" stroke="${O}" stroke-width="2"/>`),
 };
 T.pranayama = T['nadi-shodhana']; T.meditation = T['breath-awareness']; T.mudra = T['jnana-mudra']; T.bandha = T['mula-bandha'];
-export const hasTile = (k) => !!T[k];
-export const tile = (k) => T[k]().replaceAll('url(#ah)', `url(#ah-${k})`).replaceAll('id="ah"', `id="ah-${k}"`);
+const live = (n) => () => wrap('#DCEBFA', `<image href="/fig/hatha/${n}.webp" x="0" y="0" width="320" height="200"/>`); // the 3D yogi of the Haṭha Yoga Pradīpikā section
+Object.assign(T, { 'hatha-pradipika': live('card'), 'hatha-yoga-pradipika': live('hp-siddhasana'), 'hatha-pradipika-postures': live('hp-matsyendrasana'), 'hatha-pradipika-breath': live('hp-nadi-shodhana'), 'hatha-pradipika-complete': live('hp-mahamudra') });
+const get = (k) => T[k] ?? (/^hp-(?!chapter)/.test(k) ? live(k) : undefined);
+export const hasTile = (k) => !!get(k);
+export const tile = (k) => get(k)().replaceAll('url(#ah)', `url(#ah-${k})`).replaceAll('id="ah"', `id="ah-${k}"`);
 // The breathing hand on the face, in the same frame as the face picture: 'r' closes the right nostril, 'l' the left.
 const hand = (c) => { const [x, w] = c === 'r' ? [-0.2116, 0.4342] : [-0.2121, 0.4347]; return pic('nadi-' + c, 160 + x * 526, 20, w * 526, 0.3905 * 526); };
 /** Four faces showing one round of alternate-nostril breathing. side is the side of the picture where the air moves. */

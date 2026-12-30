@@ -9,10 +9,10 @@ chapter: 1
 summary: Enthusiasm, courage, patience, knowledge, resolve and quiet.
 verse:
   ref: Haṭha Pradīpikā 1.16
-  devanagari: 'उत्साहात्साहसाद्धैर्यात्तत्त्वज्ञानाश्च निश्चयात्
+  devanagari: 'उत्साहात्साहसाद्धैर्यात्तत्त्वज्ञानाच्च निश्चयात्
 
     जनसङ्गपरित्यागात्षड्भिर्योगः प्रसिद्ध्यति'
-  iast: 'utsāhāt sāhasād dhairyāt tattvajñānāś ca niścayāt
+  iast: 'utsāhāt sāhasād dhairyāt tattvajñānāc ca niścayāt
 
     janasaṅgaparityāgāt ṣaḍbhir yogaḥ prasiddhyati'
   words:
@@ -23,7 +23,7 @@ verse:
   - s: dhairyāt
     m: through steadiness, patience
   - s: tattvajñānāt
-    m: through knowledge of what is true (our source has a likely slip here)
+    m: through knowledge of what is true (the electronic text had jñānāś; corrected after the 1882 edition)
   - s: niścayāt
     m: through resolve
   - s: janasaṅga

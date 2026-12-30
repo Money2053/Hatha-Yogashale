@@ -8,11 +8,12 @@ const level = z.enum(['beginner', 'intermediate', 'advanced']);
 const base = { title: z.string(), summary: z.string(), draft: z.boolean().default(true) };
 export const collections = {
   practices: defineCollection({ loader: load('practices'), schema: z.object({ ...base,
-    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'surya-namaskara', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha']), nidra: z.number().optional(), group: z.string().optional(),
+    sanskrit: z.string(), devanagari: z.string().optional(), category: z.enum(['asana', 'surya-namaskara', 'hatha-pradipika', 'ashtanga', 'pranayama', 'meditation', 'yoga-nidra', 'mudra', 'bandha']), nidra: z.number().optional(), group: z.string().optional(),
     level, order: z.number().default(999), minutes: z.number(), figure: z.string().optional(), figure2: z.string().optional(), image: z.string().optional(), video: z.string().optional(),
     position: z.string().optional(), steps: list, breathing: z.string().optional(), anatomy: z.string().optional(), duration: z.string().optional(),
     pattern: z.array(z.object({ label: z.string(), seconds: z.number() })).default([]), rounds: z.number().optional(), objectives: list, pronunciation: z.string().optional(), phases: z.array(z.number()).optional(), diagram: z.string().optional(),
-    guide: z.object({ care: z.string(), setup: z.array(z.object({ say: z.string(), wait: z.number() })), cues: list, exit: list, breaths: z.number(), sides: z.boolean().default(false), loop: z.array(z.object({ label: z.string(), seconds: z.number() })).optional() }).optional(),
+    guide: z.object({ care: z.string(), setup: z.array(z.object({ say: z.string(), wait: z.number(), pose: z.string().optional() })), exitPose: z.string().optional(), cues: list, exit: list, breaths: z.number(), sides: z.boolean().default(false), loop: z.array(z.object({ label: z.string(), seconds: z.number(), pose: z.string().optional(), breath: z.enum(['in', 'out', 'easy']).optional(), air: z.enum(['both', 'left', 'right', 'mouth']).optional(), quick: z.number().optional(), jaw: z.number().optional(), hum: z.number().optional() })).optional() }).optional(),
+    verses: list, yogi: z.object({ keys: list, yaw: z.number().default(0), air: z.string().default('both'), breath: z.number().default(1), jaw: z.boolean().default(false), flip: z.boolean().default(false) }).optional(),
     alignment: list, benefits: list, precautions: list, modifications: list, mistakes: list,
     lessons: list, practices: list, references: refs, quiz: z.string().optional() }) }),
   lessons: defineCollection({ loader: load('lessons'), schema: z.object({ ...base,
