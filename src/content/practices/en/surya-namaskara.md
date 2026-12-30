@@ -21,7 +21,7 @@ steps:
 - Pādahastāsana. Exhale, bring the feet together and fold.
 - Hasta Uttānāsana. Inhale, raise the arms and bend back.
 - Praṇāmāsana. Stand straight with the palms joined.
-breathing: Breathe in as you raise the arms and bend back. Breathe out as you fold forward. In every posture, breathe normally. Do not hold the breath.
+breathing: Every posture has its breath, from the first to the last. Breathe in when the chest opens (postures 2, 4, 7, 9 and 11). Breathe out when the body folds or the hips lift (3, 5, 8, 10 and 12). In posture 1, breathe in and chant as you breathe out. In posture 6, breathe in, then out as you lower. The breaths of 2, 3, 10 and 11 follow our teacher’s notes, which let you breathe normally in the others. The breaths of the others are a common modern way. If you need another breath, take it. Never hold the breath.
 objectives:
 - Learn the twelve postures and the breath that belongs to each
 - Learn the twelve mantras and the names of the sun in them

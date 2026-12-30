@@ -11,22 +11,22 @@ def foot(s,ball,p,w,pole):
 def heart_(x=.150,z=1.150): return {s:dict(w=(x,.0245*sg(s),z),pole=(-.1,sg(s),-.75),f=(.18,-.055*sg(s),1),p=(0,-sg(s),-.055),c=.03,sh=0) for s in 'lr'}
 def floor_(x=XH,z=FLOOR_WRIST,pole=(-1,.5,.2),f=(1,0,0),p=(0,0,-1),c=.03,sh=0,y=YH): return {s:dict(w=(x,y*sg(s),z),pole=(pole[0],pole[1]*sg(s),pole[2]),f=f,p=p,c=c,sh=sh) for s in 'lr'}
 def K_(hip,angs,r,l,arms): return dict(hip=hip,angs=angs,r=r,l=l,arms=arms)
-ST=((BF,.012),0,.05,(1,0,0));BK=lambda p=66,pole=(.5,0,-1),x=BB:((x,.012),p,.06,pole)
+ST=((BF,.012),0,.040,(1,0,0));BK=lambda p=66,pole=(.5,0,-1),x=BB:((x,.012),p,.06,pole)
 tips=lambda a=42:floor_(XH+.160-.160*c_(a),.034+.150*s_(a),(-1,.35,.2),(c_(a),0,-s_(a)),(-s_(a),0,-c_(a)),.03)
-LUN=dict(hip=(-.310,.192),angs=(92,82,67,55,88,120));DOGF=lambda:((BB,.012),0,.050,(1,0,.1))
+LUN=dict(hip=(-.300,.150),angs=(82,73,64,66,104,142));DOGF=lambda:((BB,.012),0,.040,(1,0,.1))
 LG=(rj('calf_l')-rj('thigh_l')).length+(rj('foot_l')-rj('calf_l')).length
 def up_on(x,ax=BF-FH,az=.012+FZ,k=.9992): return (x,az+math.sqrt((LG*k)**2-(x-ax)**2-.0006))   # hips above straight legs
 KEY=[
  K_(up_on(-.062),(90,90,90,90,90,90),ST,ST,heart_()),
- K_(up_on(.026),(97,107,122,137,152,166),ST,ST,'raised'),
- K_(up_on(-.075),(-14,-42,-70,-87,-93,-94),ST,ST,floor_()),
- K_(LUN['hip'],LUN['angs'],BK(62),((BF,.012),0,.05,(.2,.26,1)),tips(46)),
+ K_(up_on(.075),(101,116,136,155,170,182),ST,ST,'raised'),
+ K_(up_on(-.082),(-14,-43,-71,-91,-103,-114),ST,ST,floor_()),
+ K_(LUN['hip'],LUN['angs'],BK(62),((BF,.012),0,.040,(.6,.20,1)),floor_(pole=(-1,.25,.1))),
  K_(up_on(-.722,BB-FH),(-36,-39,-42,-43,-49,-56),DOGF(),DOGF(),floor_(pole=(-.2,1,.35),c=.02,sh=26)),
  K_((-.285,.266),(-44,-34,-17,-1,-2,42),BK(68,x=-.97),BK(68,x=-.97),floor_(pole=(-1,.15,1))),
- K_((-.262,.138),(10,26,48,68,94,120),((-1.133,.084),170,.065,(0,.1,-1)),((-1.133,.084),170,.065,(0,.1,-1)),floor_(pole=(-1,.1,.15))),
+ K_((-.262,.132),(9,29,55,78,112,146),((-1.133,.084),170,.065,(0,.1,-1)),((-1.133,.084),170,.065,(0,.1,-1)),floor_(pole=(-1,.1,.15))),
 ]
 KEY+=[KEY[4],K_(KEY[3]['hip'],KEY[3]['angs'],KEY[3]['l'],KEY[3]['r'],KEY[3]['arms']),KEY[2],KEY[1],KEY[0]]
-BACK=(-.80,0,.60)
+BACK=(-.985,0,.17)
 def ease(t): return t*t*t*(t*(6*t-15)+10)
 mix=lambda a,b,t:tuple(x+(y-x)*t for x,y in zip(a,b))
 def put_arms(a):
@@ -48,11 +48,11 @@ def rel():
 def between(i,t):
   A,B=KEY[i],KEY[i+1];e=ease(t);h=mix(A['hip'],B['hip'],e);ang=mix(A['angs'],B['angs'],e);lift={}
   w_=math.sin(math.pi*e)
-  if i==2: h=(h[0],h[1]+.03*w_)
+  if i==2: h=(h[0],h[1]+.05*w_)
   if i==3: h=(h[0],h[1]+.06*w_)
   if i==4: ang=tuple(x+22*w_ for x in ang[:4])+tuple(x+30*w_ for x in ang[4:])
   if i==5: h=(h[0],h[1]+.035*w_)
-  if i in(7,8): h=(h[0],h[1]+(.10 if i==7 else .02)*w_)
+  if i in(7,8): h=(h[0],h[1]+(.10 if i==7 else .05)*w_)
   if i in(1,9): h=(h[0]-.06*w_,h[1])
   T((h[0],0,h[1]),ang)
   for s in 'rl':

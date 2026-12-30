@@ -3,7 +3,7 @@
   {
    "name": "Prayer",
    "sa": "Praṇāmāsana",
-   "breath": "easy",
+   "breath": "chant",
    "how": "Begin in stillness. Your feet meet, your legs are straight, and your palms rest against each other at the heart.",
    "body": "The whole body stands at ease."
   },
@@ -24,7 +24,7 @@
   {
    "name": "Left foot in front",
    "sa": "Vāma Aśvasañcālanāsana",
-   "breath": "easy",
+   "breath": "in",
    "how": "Send the right leg a long way behind you. The back knee and the tucked toes carry the weight behind you. In front, foot and hands do not move, and the bent knee stays between the arms. Open the chest and lift your gaze.",
    "body": "The front of the right hip lengthens. The left thigh works.",
    "other": [
@@ -35,35 +35,35 @@
   {
    "name": "Mountain",
    "sa": "Parvatāsana",
-   "breath": "easy",
+   "breath": "out",
    "how": "Let the left leg join the right one. Your body becomes a mountain, with the hips as its peak. Press the hands down, bring the heels together and let them grow heavy. The gaze rests on the knees or the navel.",
    "body": "The shoulders and the back work. The calves and the backs of the legs lengthen."
   },
   {
    "name": "Eight points",
    "sa": "Sāṣṭāṅgāsana",
-   "breath": "easy",
+   "breath": "both",
    "how": "Come down slowly until eight points carry you: two sets of toes, two knees, two palms, the chest and the chin. Leave a small space under the belly, so the hips stay higher than the chest.",
    "body": "The chest and the backs of the arms lower you slowly."
   },
   {
    "name": "Cobra",
    "sa": "Bhujaṅgāsana",
-   "breath": "easy",
+   "breath": "in",
    "how": "Slide the heart forward between the hands and let it rise. Knees and feet stay down, with the soles facing up, and the elbows keep a soft bend. The curve travels up the spine until your eyes meet the ceiling.",
    "body": "The muscles along the spine lift you. The belly and the chest lengthen."
   },
   {
    "name": "Mountain",
    "sa": "Parvatāsana",
-   "breath": "easy",
+   "breath": "out",
    "how": "Turn the toes under and push back. Your body becomes a mountain, with the hips as its peak. Press the hands down, bring the heels together and let them grow heavy. The gaze rests on the knees or the navel.",
    "body": "The shoulders and the back work. The calves and the backs of the legs lengthen."
   },
   {
    "name": "Right foot in front",
    "sa": "Dakṣiṇa Aśvasañcālanāsana",
-   "breath": "easy",
+   "breath": "in",
    "how": "Step the right foot forward to the hands, and leave the left leg behind. The back knee and the tucked toes carry the weight behind you. In front, foot and hands do not move, and the bent knee stays between the arms. Open the chest and lift your gaze.",
    "body": "The belly lifts the leg forward. The front of the left hip lengthens.",
    "other": [
@@ -88,7 +88,7 @@
   {
    "name": "Prayer",
    "sa": "Praṇāmāsana",
-   "breath": "easy",
+   "breath": "out",
    "how": "Return to where you began: tall, quiet, palms at the heart. Notice your breath before the next round.",
    "body": "The whole body comes back to rest."
   }
@@ -170,9 +170,9 @@
  "speeds": {
   "slow": {
    "name": "Slow",
-   "move": 4.2,
-   "hold": 4.4,
-   "about": "To learn it. A full breath in every posture."
+   "move": 4.8,
+   "hold": 5.6,
+   "about": "To learn it. In, out and in again in every posture."
   },
   "medium": {
    "name": "Medium",
