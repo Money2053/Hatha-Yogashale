@@ -32,7 +32,7 @@ function paint() { const p = plan(); R.classList.toggle('run', on); $('si').styl
 // ---------- the picture ----------
 let full = false, slow = 0, cap = Math.min(2, devicePixelRatio || 1);
 function size() { const b = cv.getBoundingClientRect(), k = full ? Math.min(1, 1500 / Math.max(1, Math.max(b.width, b.height) * cap)) : 1, w = Math.max(300, Math.round(b.width * cap * k)), h = full ? Math.max(300, Math.round(b.height * cap * k)) : w; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; drawn = ''; } }
-let lvl = .3; function show(place, mirror) { if (!Y) return; const k = [place.toFixed(3), mirror, view.yaw.toFixed(3), view.pitch.toFixed(3), lvl.toFixed(2)].join(); if (k === drawn) return; drawn = k; const a = performance.now(); if (Y.draw(place, { ...view, mirror, breath: lvl * 1.9 })) $('sp').hidden = true; const d = performance.now() - a; if (d > 28 && ++slow > 30 && cap > 1) { cap = Math.max(1, cap - 0.5); slow = 0; size(); } }
+let lvl = .3; function show(place, mirror) { if (!Y) return; const k = [place.toFixed(3), mirror, view.yaw.toFixed(3), view.pitch.toFixed(3), lvl.toFixed(2)].join(); if (k === drawn && Y.still()) return; drawn = k; const a = performance.now(); if (Y.draw(place, { ...view, mirror, breath: lvl * 1.9 })) $('sp').hidden = true; const d = performance.now() - a; if (d > 28 && ++slow > 30 && cap > 1) { cap = Math.max(1, cap - 0.5); slow = 0; size(); } }
 let from = 0, spin = false;
 function tick(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now; let busy = on || !!moved;
@@ -41,7 +41,7 @@ function tick(now) {
     t += dt; const p = plan(); if (t >= p.all) finish(); else { const w = where(), b = air(w), s = w.r * 100 + w.i * 5 + b.n; lvl = b.lvl; if (s !== seg) { seg = s; words(w); const a = $('sd').value; if (w.i === 1) { if (!b.n) { ahead(w.r); if (w.r + 1 < p.rounds) setTimeout(() => ahead(w.r + 1), 4000); if (a === 'all') say('slow-in'); } else if (a !== 'off') say(`mantra-${(w.r % 12) + 1}`); } else if (a === 'all') { if (!b.n) say(clip(w.r, w.i)); else if (w.x >= p.s.move && radio() === 'slow') say('slow-' + b.d); } } show(w.i > 1 ? w.i - 2 + w.k : 0, !right(w.r)); }
     paint();
   } else if (moved) { moved.k = Math.min(1, moved.k + dt / 1.6); show(moved.a + (moved.b - moved.a) * moved.k, false); if (moved.k >= 1) moved = null; } else show(from, t > 0 && !ended ? !right(where().r) : false);
-  if (busy || on) requestAnimationFrame(tick); else spin = false;
+  if (busy || on || (Y && !Y.still())) requestAnimationFrame(tick); else spin = false;
 }
 const near = () => full || R.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 const run = () => { if (!spin) { spin = true; last = performance.now(); requestAnimationFrame(tick); } };
