@@ -100,7 +100,7 @@ Sources:
 ## Sūrya Namaskāra
 
 - `/practice/surya-namaskara/` is one page with its own player (`src/scripts/surya/player.js`) and a live 3D figure (`body.js`, WebGL2). Texts, mantras and paces are in `src/data/surya.json`, the spoken lines in `src/data/surya-lines.json`.
-- `public/surya/body.bin` holds the body and 154 positions, from the first to the twelfth posture. The postures are written in `scripts/figures/surya.py`; `scripts/surya/` holds the export, the recorder and the still pictures. These scripts need Blender's Python module, MakeHuman (CC0) and the Kokoro voice model.
+- The yogi is a learned human body (MHR by Meta, Apache License 2.0, `public/yogi/LICENSE.txt`). `src/scripts/yogi/body.js` draws him, `public/surya/yogi.bin` holds the body and 154 positions, `public/yogi/skin.webp` his skin. How they are made: `scripts/yogi/README.md`. `scripts/surya/` holds the recorder and the still pictures.
 - To use another voice, replace the files in `public/surya/voice/male` or `female` and keep the names. A mantra may last up to 5.9 seconds.
 
 ## Haṭha Yoga Pradīpikā section
@@ -108,7 +108,7 @@ Sources:
 - These files are written by `python3 scripts/hatha/practices.py` and `python3 scripts/hatha/course.py`. Edit the scripts, or edit the pages in the CMS and then stop using the scripts: running a script overwrites its pages.
 - The yogi is drawn live (`src/scripts/hatha/body.js`, WebGL2) and moved by `viewer.js`, always from the front, the side and the back. `public/hatha/body.bin` holds the body and 38 key positions; the positions are written in `scripts/figures/hatha.py`. The voice guidance tells him what to do with the browser events `hys:step` and `hys:stop`.
 - The yogi has no beard, no shirt and no trousers, only shorts. Hand gesture: thumb and index finger make a ring, the other three fingers are long and together, the hand rests on the knee.
-- The skin (`public/hatha/skin.webp`) is mixed from two photographic MakeHuman skins (CC0, from the npm package `ara3d-data`). `scripts/hatha/uv.py` joins the skin map to the body. The Sun Salutation uses the same body, skin and light (`src/scripts/surya/body.js` is a thin layer over `src/scripts/hatha/body.js`).
+- The skin (`public/hatha/skin.webp`) is mixed from two photographic MakeHuman skins (CC0, from the npm package `ara3d-data`). `scripts/hatha/uv.py` joins the skin map to the body. The Sun Salutation has its own, newer body (`src/scripts/yogi/`).
 - `python3 scripts/hatha/pictures.py` takes the still pictures in `public/fig/hatha/`.
 - No practice in this section holds the breath. Dhauti, basti, thread neti, khecarī, vajrolī, mūrcchā, plāvinī, mahābandha, mahāvedha and śakticālana are explained and not taught.
 - The explanations are our own words. The Bihar School edition was used for study only. Never copy text or pictures from it.
