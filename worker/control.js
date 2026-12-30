@@ -88,12 +88,15 @@ export async function rules(db, now = false) { if (!now && Date.now() - state.at
 export const plainPath = (p) => { try { p = decodeURIComponent(p); } catch {} p = p.replace(/\/{2,}/g, '/').replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); return /\.[a-z0-9]{2,5}$/i.test(p) || p.endsWith('/') ? p : p + '/'; };
 
 /** Stands in front of the files. `send` delivers the file itself. */
-export async function gate(request, env, db, send) {
+export async function gate(request, env, db, send, door = false) {
   const url = new URL(request.url), p = plainPath(url.pathname), cookie = request.headers.get('Cookie') || '';
   if (p === '/yogi/knowledge.json') return new Response('Not found', { status: 404 });
-  let s, v = null; try { s = await rules(db); } catch (e) { console.log('rules', e.message); return new Response('Please try again in a moment.', { status: 503, headers: { 'retry-after': '5' } }); } // never open by mistake
+  let s, v = null; try { s = await rules(db); } catch (e) {
+    console.log('rules', e.message); if (door && !p.startsWith('/manage/')) return send(bare(request)); // the front door has already decided: an āsana page, or somebody with the password
+    return new Response('Please try again in a moment.', { status: 503, headers: { 'retry-after': '5' } }); // never open by mistake
+  }
   const mine = p.startsWith('/manage/'); if (!s.on && !mine) return send(request);
-  const M = await map(env); if (/hys_session=/.test(cookie)) v = await db.viewer(cookie);
+  const M = await map(env); if (/hys_session=/.test(cookie)) { try { v = await db.viewer(cookie); } catch (e) { console.log('viewer', e.message); if (door && !mine) return send(bare(request)); } }
   const refuse = async (why, item) => {
     const r = await env.ASSETS.fetch(new Request(new URL('/locked/', url), { headers: { accept: 'text/html' } })), h = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }); for (const k of ['content-security-policy', 'x-frame-options', 'referrer-policy', 'permissions-policy', 'x-content-type-options']) if (r.headers.get(k)) h.set(k, r.headers.get(k));
     return new HTMLRewriter().on('#lock', { element(e) { e.setAttribute('data-why', why); } }).on('[data-title]', { element(e) { if (item) e.setInnerContent(item.t); } }).on('a[data-next]', { element(e) { e.setAttribute('href', `/account/?next=${/^\/[a-z][\w/-]*$/.test(p) ? p : '/'}`); } }).transform(new Response(r.body, { status: 403, headers: h }));

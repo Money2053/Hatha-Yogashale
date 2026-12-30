@@ -16,15 +16,21 @@ const page = (to, note = '', status = 403, ready = true) => new Response(`<!doct
 <h1>Hatha Yogashale</h1><p>We are still preparing this part of the school. It will open when it is ready.</p><p><a class="b" href="/practice/asana/">Open the āsana practice</a></p>
 ${ready ? `<form method="post" action="/api/unlock"><input type="hidden" name="next" value="${to.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">${note && `<p class="n" role="alert">${note}</p>`}<label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="200" required><button>Open</button></form>` : ''}</main></body></html>`, { status, headers: HEAD });
 
+// When the account database does not answer (Cloudflare's daily allowance, for example), wrong passwords are counted here instead.
+const tries = new Map();
+const slow = (ip) => { const now = Date.now(), t = (tries.get(ip) || []).filter((x) => now - x < 900_000); t.push(now); if (tries.size > 5000) tries.clear(); tries.set(ip, t); return t.length > 5; };
+export const doorOn = (env) => String(env.SITE_LOCK || '').trim().toLowerCase() !== 'off';
+
 /** Returns an answer when the door is closed for this request, or null when it may go on. `db` is the AccountStore. */
 export async function closed(request, env, db) {
-  if (String(env.SITE_LOCK || '').trim().toLowerCase() === 'off') return null;
+  if (!doorOn(env)) return null;
   const url = new URL(request.url), p = clean(url.pathname), key = secret(env), cookie = request.headers.get('Cookie') || '';
   if (p === '/api/unlock') {
     if (request.method !== 'POST') return Response.redirect(new URL('/', url), 303);
     let from = ''; try { from = new URL(request.headers.get('Origin')).host; } catch {} if (from !== url.host) return page('/', 'Please try again from this page.');
     const f = await request.formData().catch(() => new FormData()), to = next(String(f.get('next') || '/')); if (!key) return page(to, '', 403, false);
-    if (await db.limited('door:' + (request.headers.get('CF-Connecting-IP') || 'local'), 10, 900_000)) return page(to, 'Too many attempts. Please wait 15 minutes.', 429);
+    const ip = request.headers.get('CF-Connecting-IP') || 'local'; let many; try { many = await db.limited('door:' + ip, 10, 900_000); } catch (e) { console.log('door', e.message); many = slow(ip); }
+    if (many) return page(to, 'Too many attempts. Please wait 15 minutes.', 429);
     if (!(await same(String(f.get('password') || '').slice(0, 200), key))) return page(to, 'That password is not correct.');
     const end = Date.now() + DAYS * 864e5; return new Response(null, { status: 303, headers: { location: to, 'cache-control': 'no-store', 'set-cookie': `${NAME}=${end}.${await sign(key, 'door:' + end)}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Lax` } });
   }
