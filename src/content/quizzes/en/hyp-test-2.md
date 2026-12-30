@@ -34,7 +34,7 @@ questions:
   - Kneeling between the heels
   - Standing with one knee bent
   - Lying on the back
-  - One foot on and one foot under the opposite thigh
+  - One foot on the opposite thigh and one foot under the thigh
   answer: 3
   why: The modern posture of that name is different (1.23).
 - q: What does 1.34 say about Śavāsana?

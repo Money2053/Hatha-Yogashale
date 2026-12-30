@@ -7,24 +7,25 @@ group: 'Āsana: chapter 1'
 level: intermediate
 order: 304
 minutes: 4
-summary: A kneeling seat on crossed ankles. The tortoise of this text sits upright.
+summary: A kneeling seat on the heels, with the feet turned outward. The tortoise of this text sits upright.
 position: Kneeling.
 steps:
-- Kneel with the knees comfortably apart.
-- Lift the hips and cross the ankles under you, the right ankle to the left and the left ankle to the right.
-- Lower the seat slowly onto the crossed heels, or onto a folded blanket between them.
+- Kneel with the knees together.
+- Lift the hips and turn the feet outward, heels close together, toes to the sides.
+- Lower the seat slowly onto the heels, or onto a folded blanket laid over them.
 - Rest the palms on the knees.
-- Sit upright and still, then change the crossing of the ankles.
+- Sit upright and still. Come out slowly.
 breathing: Quiet and even. Let the breath be smaller than usual if the seat is new to you.
 alignment:
-- The knees are apart and rest on the floor
+- The knees are together and rest on the floor
 - The weight is spread, not dropped onto one ankle
 - The head balances over the pelvis
 precautions:
 - Leave this posture out with an injury of the ankle or the knee. If a knee hurts, come out at once.
 modifications:
 - Sit on a block or a cushion between the feet.
-- Kneel with the ankles uncrossed.
+- Kneel with the feet pointing straight back.
+- Let the heels lie further apart.
 mistakes:
 - Dropping the weight suddenly
 - Staying when the feet go numb
@@ -58,11 +59,11 @@ draft: false
 guide:
   care: Leave this posture out with an injury of the ankle or the knee. If a knee hurts, come out at once.
   setup:
-  - say: Kneel, with your knees apart.
+  - say: Kneel, with your knees together.
     wait: 4
     pose: kneel-text
-  - say: Lift your hips, and cross your ankles under you.
-    wait: 6
+  - say: Lift your hips, and turn your feet outward, with the heels close together.
+    wait: 7
   - say: Lower your seat slowly. Use a folded blanket if you need it.
     wait: 6
     pose: kurma-text
@@ -72,12 +73,14 @@ guide:
   - Gather your attention inward.
   - Let your breath be small and quiet.
   exit:
-  - Lift your hips, uncross your ankles, and stretch your legs.
+  - Lift your hips, bring your feet back, and stretch your legs.
   breaths: 5
   sides: false
   exitPose: kneel-text
 ---
 
-Many people know *kūrmāsana* as a deep forward bend with the arms under the legs. That posture belongs to later teaching. The verse in the *Haṭha Pradīpikā* asks for something quieter: the ankles are crossed under the pelvis, and the yogin sits on them, collected like a tortoise.
+Many people know *kūrmāsana* as a deep forward bend with the arms under the legs. That posture belongs to later teaching. The verse in the *Haṭha Pradīpikā* asks for something quieter: the ankles are placed under the pelvis in opposite directions, and the yogin sits on them, collected like a tortoise.
+
+Some teachers cross the ankles. Here the heels stay together under the seat and the toes point out to the sides.
 
 Because the ankles carry weight, a folded blanket under the seat makes a large difference.

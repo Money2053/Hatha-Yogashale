@@ -7,12 +7,12 @@ group: 'Āsana: chapter 1'
 level: beginner
 order: 303
 minutes: 5
-summary: One foot on the opposite thigh, the other under the opposite thigh. The text’s hero sits in what we now call half lotus.
+summary: One foot on the opposite thigh, the other leg folded back under its own thigh. The text’s hero does not kneel between the heels.
 position: Seated, legs long.
 steps:
-- Bend the left leg and slide the left foot under the right thigh.
+- Bend the left leg and fold it back, so that the left foot lies beside the left hip.
 - Hold the right foot with both hands and lay it high on the left thigh, sole turned up.
-- Let the right knee sink by its own weight.
+- Keep the knees wide, and let the right knee sink by its own weight.
 - Rest the hands on the knees with thumb and index finger joined.
 - Stay, then change the legs.
 breathing: Slow and natural, through the nose.
@@ -23,7 +23,8 @@ alignment:
 precautions:
 - Never pull the foot against resistance. If a knee hurts, come out at once.
 modifications:
-- Leave the upper foot on the calf or on the floor.
+- Slide the lower foot under the opposite thigh instead of folding the leg back.
+- Leave the upper foot on the floor.
 - Put a cushion under the lifted knee.
 mistakes:
 - Twisting the knee to lift the foot
@@ -46,7 +47,7 @@ yogi:
   - staff
   - vira-1
   - vira
-  yaw: 0.0
+  yaw: 0.5
   air: both
   breath: 1
   jaw: false
@@ -62,8 +63,8 @@ guide:
   - say: Sit with your legs long in front of you.
     wait: 3
     pose: staff
-  - say: Slide your {l} foot under the other thigh.
-    wait: 6
+  - say: Fold your {l} leg back, so that the foot lies beside your hip.
+    wait: 7
     pose: vira-1
   - say: Lift your {r} foot with both hands, and lay it high on the other thigh, or leave it on the floor.
     wait: 8
@@ -81,6 +82,8 @@ guide:
   exitPose: staff
 ---
 
-The name *vīrāsana*, the hero’s posture, is used today for kneeling between the heels. The *Haṭha Pradīpikā* means something else by it. One foot rests on the opposite thigh and the other foot lies under the opposite thigh. In a modern class this is half lotus.
+The name *vīrāsana*, the hero’s posture, is used today for kneeling between the heels. The *Haṭha Pradīpikā* means something else by it. One foot rests on the opposite thigh, and the other foot lies under the thigh.
+
+Teachers read the second half of the verse in more than one way. Here the lower leg is folded back, with the foot beside the hip, and the knees are wide. If that is hard for your knee, slide the foot under the opposite thigh instead, as in half lotus.
 
 It is a good example of why old names have to be read together with their verses.

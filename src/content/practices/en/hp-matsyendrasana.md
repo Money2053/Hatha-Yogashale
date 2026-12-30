@@ -14,7 +14,7 @@ steps:
 - Set the right foot on the floor outside the left knee.
 - Grow tall on the in-breath.
 - Turn to the right on the out-breath. The left arm passes outside the right knee, and the hand holds the foot or the shin.
-- Place the right hand on the floor behind you.
+- Bring the right arm behind your back, and rest the back of the hand against the waist.
 - Turn the head last. Stay, come back to the centre, and change sides.
 breathing: Lengthen as you breathe in. Turn a little more, or simply stay, as you breathe out.
 alignment:
@@ -26,6 +26,7 @@ precautions:
 modifications:
 - Keep the lower leg straight.
 - Hug the raised knee instead of passing the arm outside it.
+- Place the back hand on the floor behind you.
 - Sit on a folded blanket.
 mistakes:
 - Pulling hard with the arm

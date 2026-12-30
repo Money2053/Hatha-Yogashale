@@ -39,8 +39,8 @@ The author will describe postures that were accepted by sages such as Vasiṣṭ
 |---|---|---|
 | Svastikāsana | soles between thighs and calves, upright | [1.21](/knowledge/hatha-pradipika/chapter-1/#v21) |
 | Gomukhāsana | ankles beside the opposite hips | [1.22](/knowledge/hatha-pradipika/chapter-1/#v22) |
-| Vīrāsana | one foot on, one foot under the opposite thigh | [1.23](/knowledge/hatha-pradipika/chapter-1/#v23) |
-| Kūrmāsana | seated on crossed ankles | [1.24](/knowledge/hatha-pradipika/chapter-1/#v24) |
+| Vīrāsana | one foot on the opposite thigh, the other under the thigh | [1.23](/knowledge/hatha-pradipika/chapter-1/#v23) |
+| Kūrmāsana | seated on the heels, ankles in opposite directions | [1.24](/knowledge/hatha-pradipika/chapter-1/#v24) |
 | Kukkuṭāsana | lotus, hands through the legs, lifted | [1.25](/knowledge/hatha-pradipika/chapter-1/#v25) |
 | Uttāna Kūrmāsana | the same bond, lying on the back | [1.26](/knowledge/hatha-pradipika/chapter-1/#v26) |
 | Dhanurāsana | feet drawn towards the ears like a bow | [1.27](/knowledge/hatha-pradipika/chapter-1/#v27) |

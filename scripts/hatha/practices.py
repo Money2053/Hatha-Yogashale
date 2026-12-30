@@ -43,29 +43,33 @@ Modern classes often add an arm position with the hands clasped behind the back.
  ['staff','gomukha-1','gomukha'],[('Sit with your legs long in front of you.',3,'staff'),('Bend your {l} leg along the floor, and bring the heel beside the other hip.',7,'gomukha-1'),('Cross your {r} leg over it, until one knee lies above the other.',7,'gomukha'),('Rest your hands on the upper knee, and sit tall.',4,None)],
  ['Let the outer hips soften.','Share your weight between both sides.','Keep your face relaxed.'],['Lift the upper leg away, and stretch both legs.'],sides=True,ben=['Stretches the outer hips and the buttocks'],pr=['hp-virasana','hp-svastikasana'],lessons=['hatha-pradipika-1-17'])
 p('virasana','Hero’s Seat','Vīrāsana','वीरासन','vee-RAA-sa-na',A,b,5,['1.23'],
- 'One foot on the opposite thigh, the other under the opposite thigh. The text’s hero sits in what we now call half lotus.',
- '''The name *vīrāsana*, the hero’s posture, is used today for kneeling between the heels. The *Haṭha Pradīpikā* means something else by it. One foot rests on the opposite thigh and the other foot lies under the opposite thigh. In a modern class this is half lotus.
+ 'One foot on the opposite thigh, the other leg folded back under its own thigh. The text’s hero does not kneel between the heels.',
+ '''The name *vīrāsana*, the hero’s posture, is used today for kneeling between the heels. The *Haṭha Pradīpikā* means something else by it. One foot rests on the opposite thigh, and the other foot lies under the thigh.
+
+Teachers read the second half of the verse in more than one way. Here the lower leg is folded back, with the foot beside the hip, and the knees are wide. If that is hard for your knee, slide the foot under the opposite thigh instead, as in half lotus.
 
 It is a good example of why old names have to be read together with their verses.''',
  'Seated, legs long.',
- ['Bend the left leg and slide the left foot under the right thigh.','Hold the right foot with both hands and lay it high on the left thigh, sole turned up.','Let the right knee sink by its own weight.','Rest the hands on the knees with thumb and index finger joined.','Stay, then change the legs.'],
+ ['Bend the left leg and fold it back, so that the left foot lies beside the left hip.','Hold the right foot with both hands and lay it high on the left thigh, sole turned up.','Keep the knees wide, and let the right knee sink by its own weight.','Rest the hands on the knees with thumb and index finger joined.','Stay, then change the legs.'],
  'Slow and natural, through the nose.',
  ['The turn comes from the hip, not from the knee','The upper foot lies high on the thigh','The back is long'],
- ['Never pull the foot against resistance. '+KNEE],['Leave the upper foot on the calf or on the floor.','Put a cushion under the lifted knee.'],['Twisting the knee to lift the foot','Letting the chest sink'],
- ['staff','vira-1','vira'],[('Sit with your legs long in front of you.',3,'staff'),('Slide your {l} foot under the other thigh.',6,'vira-1'),('Lift your {r} foot with both hands, and lay it high on the other thigh, or leave it on the floor.',8,'vira'),('Rest your hands on your knees, and sit tall.',4,None)],
- ['Let the knee sink by its own weight.','Breathe into your lower ribs.','Rest your eyes.'],['Lower the foot with your hands, and stretch your legs.'],sides=True,ben=['Prepares the hips for the lotus seat'],pr=['hp-padmasana','hp-gomukhasana'],lessons=['hatha-pradipika-1-17'])
+ ['Never pull the foot against resistance. '+KNEE],['Slide the lower foot under the opposite thigh instead of folding the leg back.','Leave the upper foot on the floor.','Put a cushion under the lifted knee.'],['Twisting the knee to lift the foot','Letting the chest sink'],
+ ['staff','vira-1','vira'],[('Sit with your legs long in front of you.',3,'staff'),('Fold your {l} leg back, so that the foot lies beside your hip.',7,'vira-1'),('Lift your {r} foot with both hands, and lay it high on the other thigh, or leave it on the floor.',8,'vira'),('Rest your hands on your knees, and sit tall.',4,None)],
+ ['Let the knee sink by its own weight.','Breathe into your lower ribs.','Rest your eyes.'],['Lower the foot with your hands, and stretch your legs.'],sides=True,yaw=.5,ben=['Prepares the hips for the lotus seat'],pr=['hp-padmasana','hp-gomukhasana'],lessons=['hatha-pradipika-1-17'])
 p('kurmasana','Tortoise Seat','Kūrmāsana','कूर्मासन','koor-MAA-sa-na',A,i,4,['1.24'],
- 'A kneeling seat on crossed ankles. The tortoise of this text sits upright.',
- '''Many people know *kūrmāsana* as a deep forward bend with the arms under the legs. That posture belongs to later teaching. The verse in the *Haṭha Pradīpikā* asks for something quieter: the ankles are crossed under the pelvis, and the yogin sits on them, collected like a tortoise.
+ 'A kneeling seat on the heels, with the feet turned outward. The tortoise of this text sits upright.',
+ '''Many people know *kūrmāsana* as a deep forward bend with the arms under the legs. That posture belongs to later teaching. The verse in the *Haṭha Pradīpikā* asks for something quieter: the ankles are placed under the pelvis in opposite directions, and the yogin sits on them, collected like a tortoise.
+
+Some teachers cross the ankles. Here the heels stay together under the seat and the toes point out to the sides.
 
 Because the ankles carry weight, a folded blanket under the seat makes a large difference.''',
  'Kneeling.',
- ['Kneel with the knees comfortably apart.','Lift the hips and cross the ankles under you, the right ankle to the left and the left ankle to the right.','Lower the seat slowly onto the crossed heels, or onto a folded blanket between them.','Rest the palms on the knees.','Sit upright and still, then change the crossing of the ankles.'],
+ ['Kneel with the knees together.','Lift the hips and turn the feet outward, heels close together, toes to the sides.','Lower the seat slowly onto the heels, or onto a folded blanket laid over them.','Rest the palms on the knees.','Sit upright and still. Come out slowly.'],
  'Quiet and even. Let the breath be smaller than usual if the seat is new to you.',
- ['The knees are apart and rest on the floor','The weight is spread, not dropped onto one ankle','The head balances over the pelvis'],
- ['Leave this posture out with an injury of the ankle or the knee. '+KNEE],['Sit on a block or a cushion between the feet.','Kneel with the ankles uncrossed.'],['Dropping the weight suddenly','Staying when the feet go numb'],
- ['kneel-text','kurma-text'],[('Kneel, with your knees apart.',4,'kneel-text'),('Lift your hips, and cross your ankles under you.',6,None),('Lower your seat slowly. Use a folded blanket if you need it.',6,'kurma-text'),('Rest your palms on your knees, and be still.',4,None)],
- ['Gather your attention inward.','Let your breath be small and quiet.'],['Lift your hips, uncross your ankles, and stretch your legs.'],ben=['A compact, collected seat'],pr=['hp-uttana-kurmasana','hp-simhasana'],lessons=['hatha-pradipika-1-17'])
+ ['The knees are together and rest on the floor','The weight is spread, not dropped onto one ankle','The head balances over the pelvis'],
+ ['Leave this posture out with an injury of the ankle or the knee. '+KNEE],['Sit on a block or a cushion between the feet.','Kneel with the feet pointing straight back.','Let the heels lie further apart.'],['Dropping the weight suddenly','Staying when the feet go numb'],
+ ['kneel-text','kurma-text'],[('Kneel, with your knees together.',4,'kneel-text'),('Lift your hips, and turn your feet outward, with the heels close together.',7,None),('Lower your seat slowly. Use a folded blanket if you need it.',6,'kurma-text'),('Rest your palms on your knees, and be still.',4,None)],
+ ['Gather your attention inward.','Let your breath be small and quiet.'],['Lift your hips, bring your feet back, and stretch your legs.'],ben=['A compact, collected seat'],pr=['hp-uttana-kurmasana','hp-simhasana'],lessons=['hatha-pradipika-1-17'])
 p('kukkutasana','Cockerel Pose','Kukkuṭāsana','कुक्कुटासन','kuk-ku-TAA-sa-na',A,a,4,['1.25'],
  'From lotus the hands pass between thighs and calves, and the arms lift the whole body.',
  '''*Kukkuṭa* means cockerel. The verse starts from *padmāsana*. The hands are pushed through between the thighs and the calves, planted on the ground, and the yogin stands in the air.
@@ -108,10 +112,10 @@ p('matsyendrasana','Lord of the Fishes Twist','Matsyendrāsana','मत्स्
 
 The next verse praises it: it feeds the fire of digestion, and regular practice is said to awaken Kuṇḍalinī. The picture shows the half form, *ardha matsyendrāsana*, in which the lower foot rests on the floor.''',
  'Seated, legs long.',
- ['Bend the left leg and lay the left foot beside the right hip.','Set the right foot on the floor outside the left knee.','Grow tall on the in-breath.','Turn to the right on the out-breath. The left arm passes outside the right knee, and the hand holds the foot or the shin.','Place the right hand on the floor behind you.','Turn the head last. Stay, come back to the centre, and change sides.'],
+ ['Bend the left leg and lay the left foot beside the right hip.','Set the right foot on the floor outside the left knee.','Grow tall on the in-breath.','Turn to the right on the out-breath. The left arm passes outside the right knee, and the hand holds the foot or the shin.','Bring the right arm behind your back, and rest the back of the hand against the waist.','Turn the head last. Stay, come back to the centre, and change sides.'],
  'Lengthen as you breathe in. Turn a little more, or simply stay, as you breathe out.',
  ['Both sitting bones stay heavy','The turn begins at the waist and ends at the neck','The raised knee points up'],
- ['Do not twist with a slipped disc or after abdominal or spinal surgery. In pregnancy turn gently, and away from the raised leg.'],['Keep the lower leg straight.','Hug the raised knee instead of passing the arm outside it.','Sit on a folded blanket.'],['Pulling hard with the arm','Rounding the back to reach the foot'],
+ ['Do not twist with a slipped disc or after abdominal or spinal surgery. In pregnancy turn gently, and away from the raised leg.'],['Keep the lower leg straight.','Hug the raised knee instead of passing the arm outside it.','Place the back hand on the floor behind you.','Sit on a folded blanket.'],['Pulling hard with the arm','Rounding the back to reach the foot'],
  ['staff','matsyendra-1','matsyendra'],[('Sit with your legs long.',3,'staff'),('Bend your {l} leg along the floor. Set your {r} foot on the floor, outside the other knee.',9,'matsyendra-1'),('Breathe in, and grow tall.',3,None),('Breathe out, and turn to the {r}. Bring your {l} arm around, or outside, the raised knee.',7,'matsyendra')],
  ['Grow tall as you breathe in.','Soften your belly as you breathe out.','Keep both sides of your seat heavy.'],['Turn back to the centre, and stretch your legs.'],sides=True,yaw=.25,ben=['Moves the spine and the hips','Traditionally said to strengthen digestion'],pr=['hp-paschimottanasana','ast-marichyasana'],lessons=['hatha-pradipika-1-17'],spoken='Do not twist with a slipped disc, or after abdominal or spinal surgery.')
 p('paschimottanasana','Stretch of the Back','Paścimottānāsana','पश्चिमोत्तानासन','push-chi-mot-TAA-naa-sa-na',A,b,6,['1.30','1.31'],

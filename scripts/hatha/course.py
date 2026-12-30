@@ -154,8 +154,8 @@ The author will describe postures that were accepted by sages such as Vasiṣṭ
 |---|---|---|
 | Svastikāsana | soles between thighs and calves, upright | [1.21] |
 | Gomukhāsana | ankles beside the opposite hips | [1.22] |
-| Vīrāsana | one foot on, one foot under the opposite thigh | [1.23] |
-| Kūrmāsana | seated on crossed ankles | [1.24] |
+| Vīrāsana | one foot on the opposite thigh, the other under the thigh | [1.23] |
+| Kūrmāsana | seated on the heels, ankles in opposite directions | [1.24] |
 | Kukkuṭāsana | lotus, hands through the legs, lifted | [1.25] |
 | Uttāna Kūrmāsana | the same bond, lying on the back | [1.26] |
 | Dhanurāsana | feet drawn towards the ears like a bow | [1.27] |
@@ -631,7 +631,7 @@ quiz('hyp-test-2',T+'chapter 1','module',[
  ('What does the text ask of the place of practice?','Small, clean, quiet and in a peaceful land',['Large and decorated','On a mountain top','In a crowded temple'],'See 1.12 and 1.13.'),
  ('Which of these destroys yoga according to 1.15?','Exhausting yourself',['Courage','Resolve','Enthusiasm'],'Haṭha asks for persistence, not violence.'),
  ('Which three fruits of posture does 1.19 name?','Steadiness, health and lightness',['Fame, wealth and strength','Sleep, hunger and heat','Speed, height and beauty'],'It is a modest list.'),
- ('What is Vīrāsana in this text?','One foot on and one foot under the opposite thigh',['Kneeling between the heels','Standing with one knee bent','Lying on the back'],'The modern posture of that name is different (1.23).'),
+ ('What is Vīrāsana in this text?','One foot on the opposite thigh and one foot under the thigh',['Kneeling between the heels','Standing with one knee bent','Lying on the back'],'The modern posture of that name is different (1.23).'),
  ('What does 1.34 say about Śavāsana?','It removes tiredness and rests the mind',['It is for the dead only','It must be held for an hour','It burns fat'],'It is one of the simplest verses of the book.'),
  ('Which seat does the author praise above all?','Siddhāsana',['Padmāsana','Mayūrāsana','Kukkuṭāsana'],'See 1.36 and 1.40 to 1.45.'),
  ('What does measured eating mean in 1.60?','Leaving a quarter of the stomach empty',['Eating once a week','Eating only fruit','Eating as much as possible'],'The principle matters more than the lists of foods.'),
