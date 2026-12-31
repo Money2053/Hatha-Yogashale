@@ -9,6 +9,8 @@ const audio = new Audio(); audio.preload = 'auto'; const have = {}, blobs = new 
 const list = (id) => (have[id] ??= fetch(`/voice/${id}/index.json`).then((r) => (r.ok ? r.json() : [])).then((a) => new Set(a)).catch(() => new Set()));
 if (pref.voice !== DEVICE) list(pref.voice);
 const english = () => (synth?.getVoices() ?? []).filter((v) => /^en/i.test(v.lang)), guess = (t) => 700 + (t.split(/\s+/).length * 390) / pref.rate;
+/** The pace of a whole practice also sets the pace of the voice. */
+export const speed = (r) => { pref.rate = r; }; export const takes = guess;
 let release = null;
 export function hush() { audio.pause(); synth?.cancel(); const r = release; release = null; r?.(); }
 /** Call inside a tap: phones only allow sound that begins with one. */
