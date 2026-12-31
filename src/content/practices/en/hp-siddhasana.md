@@ -8,7 +8,7 @@ level: intermediate
 order: 312
 minutes: 8
 summary: 'The seat that the text places above all others: heels in line at the centre of the body.'
-position: Seated on a cushion, legs long.
+position: Seated on the mat, legs long.
 steps:
 - Bend the left leg and bring the heel close to the pelvic floor.
 - Bend the right leg and set the right ankle in front of or on top of the left one, heel towards the pubic bone.
@@ -19,11 +19,12 @@ steps:
 breathing: Slow and soundless. After some minutes let it do as it likes.
 alignment:
 - The two heels lie in one line in the middle of the body
-- The seat is higher than the knees
+- The spine is straight, and the head rests on top of it
 - The hands rest on the knees
 precautions:
 - There must be no pressure that hurts or numbs. If a knee hurts, come out at once.
 modifications:
+- Sit on a cushion if your knees stay higher than your hips.
 - Place one shin in front of the other on the floor.
 - Sit on a chair.
 mistakes:
@@ -68,16 +69,26 @@ draft: false
 guide:
   care: There must be no pressure that hurts or numbs. If a knee hurts, come out at once.
   setup:
-  - say: Sit on your cushion. Bend your {l} leg, and bring the heel close to the centre of your body.
+  - say: Sit on your mat. Bend your {l} leg, and bring the heel close to the centre of your body.
     wait: 7
     pose: siddha-1
-  - say: Bend your {r} leg, and lay the ankle in front of the other one.
+    view: front
+  - say: Bend your {r} leg, and lay the foot on top of the other one, with the heel at the centre.
     wait: 7
     pose: siddha
+    view: feet
+  - say: Tuck the toes between the thigh and the calf.
+    wait: 5
+    view: feet
   - say: Rest your hands on your knees. Thumb and index finger make a ring.
     wait: 4
+    view: hand
+  - say: Sit up tall, and let your spine be straight.
+    wait: 4
+    view: side
   - say: Close your eyes. Let your attention rest between your eyebrows.
     wait: 4
+    view: head
   cues:
   - Sit straight and at ease.
   - Let the breath become quiet.
