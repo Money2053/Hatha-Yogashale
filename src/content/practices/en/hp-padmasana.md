@@ -70,14 +70,21 @@ guide:
   - say: Sit with your legs long.
     wait: 3
     pose: staff
+    view: front
   - say: Turn your {r} thigh outward, and lay the foot high on the other thigh.
     wait: 8
     pose: lotus-1
+    view: feet
   - say: Lay the other foot on the opposite thigh, or leave it on the floor.
     wait: 8
     pose: padma
-  - say: Rest your hands on your knees, and sit tall.
+    view: feet
+  - say: Rest your hands on your knees. Thumb and index finger make a ring.
     wait: 4
+    view: hand
+  - say: Sit up tall, and let your spine be straight.
+    wait: 4
+    view: side
   cues:
   - Let your knees sink by themselves.
   - Soften your face.
