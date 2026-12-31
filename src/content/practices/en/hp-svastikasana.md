@@ -8,7 +8,7 @@ level: beginner
 order: 301
 minutes: 5
 summary: 'The first posture of the text: legs crossed, feet tucked between thigh and calf, back straight.'
-position: Seated on a cushion, legs long.
+position: Seated on the mat, legs long.
 steps:
 - Bend the right knee and place the right sole against the inside of the left thigh.
 - Bend the left knee and slide the left foot between the right thigh and calf.
@@ -61,16 +61,20 @@ draft: false
 guide:
   care: If a knee hurts, come out at once.
   setup:
-  - say: Sit on your cushion. Bend your {r} knee, and place the sole against the inside of your other thigh.
+  - say: Sit on your mat. Bend your {r} knee, and place the sole against the inside of your other thigh.
     wait: 6
     pose: svastika-1
+    view: front
   - say: Bend your {l} knee, and slide the foot between the thigh and the calf.
     wait: 7
     pose: svastika
+    view: feet
   - say: Rest your hands on your knees. Thumb and index finger make a ring.
     wait: 4
-  - say: Grow tall through the crown of your head.
-    wait: 3
+    view: hand
+  - say: Sit up tall, and let your spine be straight.
+    wait: 4
+    view: side
   cues:
   - Let your shoulders grow heavy.
   - Feel your belly widen as you breathe in.
