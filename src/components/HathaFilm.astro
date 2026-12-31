@@ -1,0 +1,13 @@
+---
+// A posture of the Haṭha Yoga Pradīpikā section in ready-made realistic pictures: thirty sides to turn him, and three close pictures.
+// The pictures are made with scripts/yogi/film and lie in public/fig/hatha/film/<slug>/. See src/scripts/hatha/film.js.
+const { slug, title, guide } = Astro.props; const at = `/fig/hatha/film/${slug}/`;
+const views = [['Front', '0'], ['Side', '7.5'], ['Back', '15'], ['Hands', 'hand'], ['Feet', 'feet'], ['Face', 'head']];
+---
+<section class="hy hf" id="hf" data-at={at} aria-label={`The yogi in ${title}, from every side`}>
+<div class="hfs"><img src={`${at}front.webp`} alt={`${title}, front view`} width="1000" height="1000" decoding="async" fetchpriority="high" /><canvas tabindex="0" role="img" aria-label={`The yogi in ${title}. Left and right arrow keys turn him.`}></canvas></div>
+<p class="hys hfb" aria-live="off"><b data-breath>Breathe naturally</b></p>
+<div class="hfv" role="group" aria-label="Views">{views.map(([n, v], i) => <button class="btn line" type="button" data-v={v} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}{guide?.sides && <button class="btn line" type="button" data-other aria-pressed="false">Other side</button>}</div>
+<p class="small soft hyh">Turn him with one finger.</p></section>
+<script>import '../scripts/hatha/film.js';</script>
+<style is:global>.hf{background:#D6DEE6!important;text-align:center;padding:0 0 16px!important;overflow:hidden;margin:0 0 30px;border-radius:var(--r);color:#14345C;--soft:#35557C}.hfs{position:relative;aspect-ratio:1;max-width:760px;margin:0 auto}.hfs img,.hfs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.hfs canvas{opacity:0;touch-action:pan-y;cursor:grab}.hfs canvas.on{opacity:1}.hfb{min-width:0;margin:12px 0 0;font-size:1.3rem;min-height:1.5em;line-height:1.5}.hfv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 8px}.hf .btn.line{border-color:#2F5E9E;color:#14345C;background:#fff}.hf .btn.line[aria-pressed=true]{background:#2F5E9E;color:#fff}.hf .hyh{margin:0}.hf :focus-visible{outline-color:#14345C}</style>
