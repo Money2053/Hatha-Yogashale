@@ -1,9 +1,10 @@
-// The front door while the school is being built: everything is closed except the āsana pages.
+// The front door while the school is being built: everything is closed except the āsana pages and the sign-up (account, terms, privacy).
 //   SITE_PASSWORD  a secret in Cloudflare, at least 10 characters. Without it nobody gets in: the site stays closed.
 //   SITE_LOCK      a variable in Cloudflare. The value "off" opens the whole site again. The rules of /manage/ are not touched.
 // Whoever gives the password gets a signed cookie for 30 days. A new password ends all earlier cookies.
 const DAYS = 30, NAME = '__Host-hys_door', enc = new TextEncoder();
-const OPEN = [/^\/practice\/asana(\/|$)/], FILES = ['/favicon.svg', '/share.png', '/robots.txt'];
+// An account alone opens no lesson: the door stays shut for it until the school opens.
+const OPEN = [/^\/practice\/asana(\/|$)/, /^\/(account|terms|privacy)\/?$/, /^\/api\/auth\/(me|signup|login|logout|verify|forgot|reset)$/, /^\/api\/account\/(resend|password|code|delete|export|profile|learning)$/], FILES = ['/favicon.svg', '/share.png', '/robots.txt'];
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const sign = async (key, text) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), enc.encode(text)));
 const same = async (a, b) => { const k = crypto.getRandomValues(new Uint8Array(32)), q = await crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']); return crypto.subtle.verify('HMAC', q, await crypto.subtle.sign('HMAC', q, enc.encode(a)), enc.encode(b)); };
@@ -38,7 +39,6 @@ export async function closed(request, env, db) {
   const c = new RegExp(`(?:^|;\\s*)${NAME}=(\\d{13})\\.([0-9a-f]{64})(?:;|$)`).exec(cookie);
   if (key && c && +c[1] > Date.now() && (await same(await sign(key, 'door:' + c[1]), c[2]))) return null;
   if (/hys_session=/.test(cookie)) { try { if ((await db.viewer(cookie))?.admin) return null; } catch (e) { console.log('door', e.message); } }
-  if (p === '/api/auth/me' && request.method === 'GET') return Response.json({ user: null, mail: false }, { headers: { 'cache-control': 'no-store' } });
   if (p.startsWith('/api/')) return Response.json({ error: 'This part of the school is not open yet.' }, { status: 403, headers: { 'cache-control': 'no-store' } });
   if (/\.[a-z0-9]{2,5}$/i.test(p) && !/\.html$/i.test(p)) return new Response('Not open yet', { status: 403, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   return page(next(url.pathname + url.search), '', 403, !!key);
